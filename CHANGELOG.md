@@ -1,3 +1,7 @@
+## [1.3.27] - 2026-11-05
+### Changed
+- Re-architected desktop Bento Grid layout: positioned `Support Systems` and `Quote` directly beneath the compact `Historic Italian Internet brands` and `Digital Archives` cards on desktop (`4-column grid with 2x2 side stack`), aligning harmoniously with `WebProjectsShowcase` on the left.
+
 ## [1.3.26] - 2026-11-05
 ### Changed
 - Made `Historic Italian Internet brands` and `Digital Archives` Bento cards compact (`.bento-compact` with `align-self: start; min-height: auto;`) so they only take up their natural content height at the top instead of stretching to match the large web projects card on the left.

@@ -325,7 +325,7 @@ export default function Home({ onNavigate }) {
                             </a>
                         </div>
 
-                        <div className="bento-card bento-tall">
+                        <div className="bento-card">
                             <div className="bento-icon">🛠️</div>
                             <h3 className="bento-title">{t('expertise', 'card_support').title}</h3>
                             <p className="bento-description">
