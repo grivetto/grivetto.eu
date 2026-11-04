@@ -1,3 +1,7 @@
+## [1.3.26] - 2026-11-05
+### Changed
+- Made `Historic Italian Internet brands` and `Digital Archives` Bento cards compact (`.bento-compact` with `align-self: start; min-height: auto;`) so they only take up their natural content height at the top instead of stretching to match the large web projects card on the left.
+
 ## [1.3.25] - 2026-11-04
 ### Added
 - Added `L'Essenza Salon` (`https://lessenza-salon-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).

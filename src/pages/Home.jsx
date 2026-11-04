@@ -300,7 +300,7 @@ export default function Home({ onNavigate }) {
                             <WebProjectsShowcase />
                         </div>
 
-                        <div className="bento-card">
+                        <div className="bento-card bento-compact">
                             <div className="bento-icon">🧘</div>
                             <h3 className="bento-title">{t('expertise', 'card_history').title}</h3>
                             <p className="bento-description">
@@ -314,7 +314,7 @@ export default function Home({ onNavigate }) {
                             </button>
                         </div>
 
-                        <div className="bento-card">
+                        <div className="bento-card bento-compact">
                             <div className="bento-icon">📜</div>
                             <h3 className="bento-title">{t('expertise', 'card_archives').title}</h3>
                             <p className="bento-description">

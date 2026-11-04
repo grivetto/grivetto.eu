@@ -593,6 +593,11 @@
   grid-row: span 2;
 }
 
+.bento-card.bento-compact {
+  align-self: start;
+  min-height: auto;
+}
+
 .bento-accent {
   background: linear-gradient(135deg, hsl(195, 70%, 50%), hsl(175, 60%, 55%));
   color: white;
