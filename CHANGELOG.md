@@ -1,3 +1,7 @@
+## [1.3.25] - 2026-11-04
+### Added
+- Added `L'Essenza Salon` (`https://lessenza-salon-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.24] - 2026-10-31
 ### Fixed & Redesigned
 - Fixed critical mobile viewport clipping and invisible sections ("si vede mezza pagina"):

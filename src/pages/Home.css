@@ -66,13 +66,16 @@
 }
 
 @keyframes float {
+
   0%,
   100% {
     transform: translate(0, 0) scale(1);
   }
+
   33% {
     transform: translate(50px, -50px) scale(1.05);
   }
+
   66% {
     transform: translate(-30px, 30px) scale(0.95);
   }
@@ -260,11 +263,13 @@
 }
 
 @keyframes pulse {
+
   0%,
   100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.6;
     transform: scale(0.85);
@@ -1061,6 +1066,7 @@
 }
 
 @media (max-width: 768px) {
+
   /* GPU optimization for ambient orbs on mobile */
   .orb-1,
   .orb-2,

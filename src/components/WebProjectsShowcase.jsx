@@ -38,6 +38,22 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'lessenza',
+        title: "L'Essenza Salon",
+        icon: '💇‍♀️',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://lessenza-salon-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Salone di parrucchieri di lusso e prenotazioni online',
+            en: 'Luxury hair salon & online booking experience',
+            es: 'Salón de peluquería de lujo y reservas online',
+            th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
+        }
+    },
+    {
         id: 'ristoai',
         title: 'RistoAI',
         icon: '👨‍🍳',
