@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'grivetto_pages',
+        title: 'Grivetto Editorial',
+        icon: '🐧',
+        category: 'showcase',
+        badge: 'CF Pages',
+        badgeType: 'cloud',
+        url: 'https://grivetto-eu.pages.dev/',
+        featured: true,
+        desc: {
+            it: 'Portfolio editoriale minimalista: infrastrutture, sistemi e frontend',
+            en: 'Minimalist editorial portfolio: infrastructure, systems & frontend',
+            es: 'Portfolio editorial minimalista: infra, sistemas y frontend',
+            th: 'พอร์ตโฟลิโอสไตล์เอดิทอเรียล ระบบ โครงสร้างพื้นฐาน และฟรอนต์เอนด์'
+        }
+    },
+    {
         id: 'drpaws',
         title: 'Dr. Paws',
         icon: '🐾',

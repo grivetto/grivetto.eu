@@ -1,3 +1,7 @@
+## [1.3.28] - 2026-12-02
+### Added
+- Added `Grivetto Editorial` (`https://grivetto-eu.pages.dev/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.27] - 2026-11-05
 ### Changed
 - Re-architected desktop Bento Grid layout: positioned `Support Systems` and `Quote` directly beneath the compact `Historic Italian Internet brands` and `Digital Archives` cards on desktop (`4-column grid with 2x2 side stack`), aligning harmoniously with `WebProjectsShowcase` on the left.
