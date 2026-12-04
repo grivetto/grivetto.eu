@@ -1,3 +1,7 @@
+## [1.3.30] - 2026-12-04
+### Added
+- Added `Il Tuo Ristorante (Demo)` (`https://risto-generico-1001602950918.europe-west1.run.app/`) and `Ristorante — Personalizza` (`https://risto-generico-1001602950918.europe-west1.run.app/personalizza`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.29] - 2026-12-04
 ### Added
 - Added `Pizza da Omar` (`https://pizza-da-omar-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).

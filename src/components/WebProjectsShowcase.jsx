@@ -6,6 +6,38 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'risto_generico_demo',
+        title: 'Il Tuo Ristorante (Demo)',
+        icon: '🍝',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Demo web app ordinazioni ristorante: menù, carrello e consegna',
+            en: 'Restaurant ordering web app demo: menu, cart & delivery',
+            es: 'Demo web app de pedidos para restaurantes: menú, carrito y envío',
+            th: 'เดโมเว็บแอปสั่งอาหารร้านอาหาร เมนู ตะกร้า และการจัดส่ง'
+        }
+    },
+    {
+        id: 'risto_generico_personalizza',
+        title: 'Ristorante — Personalizza',
+        icon: '🎛️',
+        category: 'business',
+        badge: 'Configurator',
+        badgeType: 'cloud',
+        url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
+        featured: true,
+        desc: {
+            it: 'Configuratore live per personalizzare brand, menù e stile del ristorante',
+            en: 'Live configurator to customize restaurant brand, menu & style',
+            es: 'Configurador en vivo para personalizar marca, menú y estilo',
+            th: 'เครื่องมือปรับแต่งแบรนด์ เมนู และสไตล์ร้านอาหารแบบเรียลไทม์'
+        }
+    },
+    {
         id: 'pizza_da_omar',
         title: 'Pizza da Omar',
         icon: '🍕',
