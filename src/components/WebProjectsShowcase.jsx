@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'oscar_calzature',
+        title: 'Oscar Calzature',
+        icon: '👞',
+        category: 'business',
+        badge: 'AI Studio',
+        badgeType: 'ai',
+        url: 'https://oscar-calzature.ai.studio/',
+        featured: true,
+        desc: {
+            it: 'Calzature artigianali, scarpe eleganti e comfort quotidiano',
+            en: 'Artisanal footwear, classic shoes & everyday comfort boutique',
+            es: 'Calzado artesanal, zapatos elegantes y confort diario',
+            th: 'ร้านรองเท้างานฝีมือ รองเท้าสุภาพ และความสบายสำหรับทุกวัน'
+        }
+    },
+    {
         id: 'risto_generico_demo',
         title: 'Il Tuo Ristorante (Demo)',
         icon: '🍝',
