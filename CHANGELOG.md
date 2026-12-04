@@ -1,3 +1,7 @@
+## [1.3.32] - 2026-12-04
+### Added
+- Added `Farmacia Lessona` (`https://farmacia-lessona.ai.studio/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.31] - 2026-12-04
 ### Added
 - Added `Oscar Calzature` (`https://oscar-calzature.ai.studio/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).

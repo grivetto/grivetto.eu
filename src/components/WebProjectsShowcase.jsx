@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'farmacia_lessona',
+        title: 'Farmacia Lessona',
+        icon: '💊',
+        category: 'business',
+        badge: 'AI Studio',
+        badgeType: 'ai',
+        url: 'https://farmacia-lessona.ai.studio/',
+        featured: true,
+        desc: {
+            it: 'Servizi sanitari, diagnostica, prevenzione e prenotazioni online',
+            en: 'Healthcare services, diagnostics, prevention & online booking',
+            es: 'Servicios sanitarios, diagnóstico, prevención y citas online',
+            th: 'บริการด้านสุขภาพ การตรวจวินิจฉัย ป้องกันโรค และจองคิวออนไลน์'
+        }
+    },
+    {
         id: 'oscar_calzature',
         title: 'Oscar Calzature',
         icon: '👞',
