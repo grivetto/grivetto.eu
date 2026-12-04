@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'pizza_da_omar',
+        title: 'Pizza da Omar',
+        icon: '🍕',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://pizza-da-omar-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Ordini online pizza, tegamino e kebab a domicilio a Torino',
+            en: 'Online ordering for pizza, tegamino & kebab delivery in Turin',
+            es: 'Pedidos online de pizza, tegamino y kebab a domicilio en Turín',
+            th: 'สั่งพิซซ่าและเคบับออนไลน์พร้อมบริการจัดส่งในตูริน'
+        }
+    },
+    {
         id: 'grivetto_pages',
         title: 'Grivetto Editorial',
         icon: '🐧',

@@ -1,3 +1,7 @@
+## [1.3.29] - 2026-12-04
+### Added
+- Added `Pizza da Omar` (`https://pizza-da-omar-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.28] - 2026-12-02
 ### Added
 - Added `Grivetto Editorial` (`https://grivetto-eu.pages.dev/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
