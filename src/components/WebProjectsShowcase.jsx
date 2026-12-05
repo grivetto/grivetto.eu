@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'farmacia_rinetti',
+        title: 'Farmacia Rinetti',
+        icon: '🩺',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://farmacia-rinetti-moderno-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Esami strumentali, analisi, prenotazioni e ordini farmaci a Torino',
+            en: 'Diagnostics, lab tests, online bookings & pharmacy orders in Turin',
+            es: 'Análisis clínicos, pruebas, citas y pedidos de farmacia en Turín',
+            th: 'บริการตรวจสุขภาพ ตรวจเลือด จองคิว และสั่งยาออนไลน์ในตูริน'
+        }
+    },
+    {
         id: 'farmacia_lessona',
         title: 'Farmacia Lessona',
         icon: '💊',
