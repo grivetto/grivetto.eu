@@ -95,6 +95,9 @@ const QuizApp = ({ onNavigate }) => {
 
     const renderSetup = () => (
         <div className="quiz-card glass">
+            <div style={{ marginBottom: '1rem' }}>
+                <button type="button" onClick={() => onNavigate('home')} className="quiz-back-btn">← Home</button>
+            </div>
             <h2>Configurazione Quiz</h2>
             {error && <div className="error-msg">{error}</div>}
 

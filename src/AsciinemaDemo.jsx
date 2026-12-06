@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-function AsciinemaDemo() {
+function AsciinemaDemo({ onNavigate }) {
     useEffect(() => {
         // Load the asciinema player script for Method 3 with autoplay
         const script = document.createElement('script');
@@ -28,16 +28,36 @@ function AsciinemaDemo() {
 
     return (
         <div style={{
-            minHeight: '100vh',
+            minHeight: '100dvh',
             background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            padding: '40px 20px',
+            padding: '20px 14px',
             fontFamily: 'system-ui, -apple-system, sans-serif'
         }}>
             <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                {onNavigate && (
+                    <div style={{ marginBottom: '16px' }}>
+                        <button
+                            type="button"
+                            onClick={() => onNavigate('home')}
+                            style={{
+                                minHeight: '44px',
+                                padding: '8px 18px',
+                                borderRadius: '999px',
+                                border: '1px solid rgba(255,255,255,0.4)',
+                                background: 'rgba(255,255,255,0.2)',
+                                color: 'white',
+                                fontWeight: 'bold',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            ← Back to Home
+                        </button>
+                    </div>
+                )}
                 <h1 style={{
                     color: 'white',
                     textAlign: 'center',
-                    fontSize: '2.5rem',
+                    fontSize: 'clamp(1.6rem, 6vw, 2.5rem)',
                     marginBottom: '20px',
                     textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
                 }}>

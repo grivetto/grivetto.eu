@@ -1,26 +1,49 @@
 .curiosity-container {
     max-width: 800px;
+    width: 100%;
     margin: 0 auto;
-    padding: 2rem;
-    height: 80vh;
+    padding: 1.5rem 1rem;
+    min-height: calc(100dvh - 2rem);
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
+.hero-compact {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-compact .back-btn {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #2575fc;
+    border: 1px solid rgba(37, 117, 252, 0.25);
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .cosmic-title {
     font-family: 'Outfit', sans-serif;
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 7vw, 3rem);
+    text-align: center;
     background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 .spark-chamber {
     width: 100%;
-    min-height: 400px;
+    min-height: 320px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -97,12 +120,13 @@
 
 .revelation {
     text-align: center;
-    padding: 2rem;
+    padding: 1.5rem 1rem;
     max-width: 600px;
+    width: 100%;
 }
 
 .did-you-know {
-    font-size: 1.5rem;
+    font-size: clamp(1.1rem, 4.5vw, 1.5rem);
     color: #2575fc;
     margin-bottom: 1rem;
     text-transform: uppercase;
@@ -110,17 +134,18 @@
 }
 
 .spark-content {
-    font-size: 1.8rem;
-    line-height: 1.4;
+    font-size: clamp(1.15rem, 4.8vw, 1.75rem);
+    line-height: 1.45;
     font-weight: 300;
     color: #333;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
     font-style: italic;
 }
 
 .btn-again {
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
+    min-height: 44px;
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
     border: 2px solid #2575fc;
     background: transparent;
     color: #2575fc;

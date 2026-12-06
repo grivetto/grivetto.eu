@@ -4,8 +4,10 @@ import './RubiksCube.css';
 const RubiksCube = ({ onBack, onNavigate }) => {
     return (
         <div className="rubiks-container fade-in">
-            <button className="back-button" onClick={onBack}>← Back</button>
-            <button className="back-button" onClick={() => onNavigate('home')} style={{ left: '100px' }}>🏠 Home</button>
+            <div className="rubiks-topbar">
+                <button className="rubiks-nav-btn" onClick={onBack}>← Back</button>
+                <button className="rubiks-nav-btn" onClick={() => onNavigate('home')}>🏠 Home</button>
+            </div>
             <div className="scene">
                 <div className="cube">
                     {/* We need 27 mini-cubes to look realistic, or just 6 faces if it's a solid block. 

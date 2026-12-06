@@ -47,8 +47,10 @@ const NeonTicTacToe = ({ onBack, onNavigate }) => {
 
     return (
         <div className="ttt-container fade-in">
-            <button className="back-button" onClick={onBack}>← Back</button>
-            <button className="back-button" onClick={() => onNavigate('home')} style={{ left: '100px' }}>🏠 Home</button>
+            <div className="ttt-topbar">
+                <button className="ttt-nav-btn" onClick={onBack}>← Back</button>
+                <button className="ttt-nav-btn" onClick={() => onNavigate('home')}>🏠 Home</button>
+            </div>
             <h2 className="ttt-title">NEON TIC-TAC-TOE</h2>
 
             <div className="status">

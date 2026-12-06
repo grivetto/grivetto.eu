@@ -47,7 +47,7 @@ const LinksView = ({ isVisible, handleNavigate }) => {
   return (
     <>
       <header className={`hero ${isVisible ? 'fade-in' : ''}`}>
-        <div style={{ position: 'absolute', top: '2rem', right: '2rem', zIndex: 1000 }}>
+        <div className="links-topbar">
           <LanguageSelector />
         </div>
         <div className="hero-content">
@@ -466,7 +466,7 @@ function App() {
 
   }, [view, lang]);
 
-  const isFullWidth = ['home', 'portfolio', 'grid', 'vintage', 'terminal'].includes(view);
+  const isFullWidth = ['home', 'portfolio', 'grid', 'vintage', 'terminal', 'hesk', 'terminal-demo', 'quiz', 'asciinema-demo'].includes(view);
 
   return (
     <LanguageProvider initialLanguage={lang} onLanguageChange={handleLanguageChange}>

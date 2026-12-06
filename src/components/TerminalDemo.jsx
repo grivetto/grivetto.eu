@@ -32,19 +32,24 @@ const TerminalDemo = ({ onNavigate }) => {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            minHeight: '100vh',
+            minHeight: '100dvh',
+            width: '100%',
             background: '#0a0a0a',
-            padding: '20px'
+            padding: '16px'
         }}>
             <h2 style={{
                 color: '#00f2ff',
                 marginBottom: '20px',
                 fontFamily: '"Courier New", monospace',
+                textAlign: 'center',
+                fontSize: 'clamp(1.25rem, 5vw, 1.75rem)',
                 textShadow: '0 0 10px rgba(0, 242, 255, 0.5)'
             }}>Terminal Session Demo</h2>
 
             <div id="asciinema-container-demo" style={{
-                width: '95vw',
+                width: '100%',
+                maxWidth: '960px',
+                overflowX: 'auto',
                 border: '1px solid #00f2ff',
                 boxShadow: '0 0 20px rgba(0, 242, 255, 0.2)',
                 background: '#121314' // Default asciinema bg match

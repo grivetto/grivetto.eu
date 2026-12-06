@@ -1,0 +1,543 @@
+/* ============================================================
+   1992 DIAL-UP MODEM & LYNX 2.0 TERMINAL SIMULATOR
+   Mobile-first VT100 CRT styling (zero horizontal overflow)
+   ============================================================ */
+
+.lynx92-wrapper {
+    margin: 1.25rem 0 2rem;
+    width: 100%;
+    max-width: 100%;
+}
+
+.lynx92-bezel {
+    background: #2b2b2b;
+    border: 3px outset #9e9e9e;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #e5e5e5;
+    font-family: "Courier New", Courier, ui-monospace, monospace;
+}
+
+.lynx92-hw-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #444;
+    font-size: 0.78rem;
+}
+
+.lynx92-hw-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #d8d8d8;
+    letter-spacing: 0.03em;
+    min-width: 0;
+}
+
+.lynx92-led {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.lynx92-led.led-on {
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.lynx92-led.led-blink {
+    background: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+    animation: lynxBlink 0.6s steps(1) infinite;
+}
+
+.lynx92-led.led-off {
+    background: #ef4444;
+    box-shadow: 0 0 6px #ef4444;
+}
+
+@keyframes lynxBlink {
+    50% { opacity: 0.2; }
+}
+
+.lynx92-phosphor-switch {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.lynx92-ph-btn {
+    background: #1a1a1a;
+    color: #bdbdbd;
+    border: 1px solid #555;
+    padding: 5px 10px;
+    min-height: 32px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.lynx92-ph-btn.active {
+    background: #e5e5e5;
+    color: #111;
+    border-color: #fff;
+}
+
+/* CRT Screen Themes */
+.lynx92-crt {
+    position: relative;
+    border: 3px inset #111;
+    border-radius: 4px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-size: clamp(0.75rem, 2.6vw, 0.9rem);
+    line-height: 1.5;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+.lynx92-crt.theme-vga {
+    --lynx-bg: #000018;
+    --lynx-fg: #d4d4d4;
+    --lynx-heading: #ffffff;
+    --lynx-accent: #55ffff;
+    --lynx-link: #55ffff;
+    --lynx-sel-bg: #ffff55;
+    --lynx-sel-fg: #000000;
+    --lynx-bar-bg: #0000aa;
+    --lynx-bar-fg: #ffffff;
+    --lynx-status-bg: #111128;
+    --lynx-status-fg: #ffff55;
+    background-color: var(--lynx-bg);
+    color: var(--lynx-fg);
+}
+
+.lynx92-crt.theme-green {
+    --lynx-bg: #031205;
+    --lynx-fg: #39ff14;
+    --lynx-heading: #8aff73;
+    --lynx-accent: #39ff14;
+    --lynx-link: #8aff73;
+    --lynx-sel-bg: #39ff14;
+    --lynx-sel-fg: #031205;
+    --lynx-bar-bg: #0a3310;
+    --lynx-bar-fg: #8aff73;
+    --lynx-status-bg: #061c09;
+    --lynx-status-fg: #8aff73;
+    background-color: var(--lynx-bg);
+    color: var(--lynx-fg);
+}
+
+.lynx92-crt.theme-amber {
+    --lynx-bg: #140b00;
+    --lynx-fg: #ffb000;
+    --lynx-heading: #ffd266;
+    --lynx-accent: #ffb000;
+    --lynx-link: #ffd266;
+    --lynx-sel-bg: #ffb000;
+    --lynx-sel-fg: #140b00;
+    --lynx-bar-bg: #3d2200;
+    --lynx-bar-fg: #ffd266;
+    --lynx-status-bg: #221300;
+    --lynx-status-fg: #ffd266;
+    background-color: var(--lynx-bg);
+    color: var(--lynx-fg);
+}
+
+/* Dial-up Phase */
+.lynx92-dial-screen {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 360px;
+}
+
+.lynx92-dial-log {
+    word-break: break-word;
+    white-space: pre-wrap;
+}
+
+.lynx92-dial-line {
+    margin-bottom: 2px;
+}
+
+.lynx92-dial-cmd {
+    color: var(--lynx-heading);
+    font-weight: bold;
+}
+
+.lynx92-dial-ok,
+.lynx92-dial-connect {
+    color: var(--lynx-accent);
+    font-weight: bold;
+}
+
+.lynx92-dial-dim {
+    opacity: 0.78;
+}
+
+.lynx92-cursor {
+    display: inline-block;
+    animation: lynxBlink 0.7s steps(1) infinite;
+    color: var(--lynx-accent);
+}
+
+.lynx92-dial-actions,
+.lynx92-disc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.lynx92-crt-action-btn {
+    background: transparent;
+    color: var(--lynx-heading);
+    border: 1px solid var(--lynx-accent);
+    padding: 8px 14px;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.lynx92-crt-action-btn:hover,
+.lynx92-crt-action-btn:active {
+    background: var(--lynx-sel-bg);
+    color: var(--lynx-sel-fg);
+}
+
+/* Lynx Browser Phase */
+.lynx92-browser {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 360px;
+}
+
+.lynx92-topbar {
+    background: var(--lynx-bar-bg);
+    color: var(--lynx-bar-fg);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: bold;
+    font-size: 0.8em;
+}
+
+.lynx92-topbar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lynx92-topbar-meta {
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+/* Inline G)o URL Prompt */
+.lynx92-go-bar {
+    background: var(--lynx-status-bg);
+    border-bottom: 1px solid var(--lynx-accent);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lynx92-go-label {
+    color: var(--lynx-status-fg);
+    font-weight: bold;
+    font-size: 0.82rem;
+}
+
+.lynx92-go-input {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    border: 1px solid var(--lynx-accent);
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 16px; /* Prevents iOS Safari auto-zoom */
+    min-height: 44px;
+    outline: none;
+}
+
+.lynx92-go-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.lynx92-go-submit,
+.lynx92-go-cancel {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: 1px solid var(--lynx-accent);
+    background: var(--lynx-bar-bg);
+    color: var(--lynx-bar-fg);
+}
+
+.lynx92-go-cancel {
+    background: transparent;
+    color: var(--lynx-fg);
+}
+
+.lynx92-quick-urls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lynx92-quick-url-chip {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--lynx-link);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 10px;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.74rem;
+    cursor: pointer;
+}
+
+/* Lynx Document Body */
+.lynx92-body {
+    flex: 1;
+    padding: 14px 12px;
+    max-height: 430px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: opacity 0.15s ease;
+}
+
+.lynx92-body.is-fetching {
+    opacity: 0.45;
+}
+
+.lynx92-doc-heading {
+    color: var(--lynx-heading);
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 1px dashed var(--lynx-accent);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    overflow-wrap: break-word;
+}
+
+.lynx92-doc-subheading {
+    color: var(--lynx-accent);
+    font-weight: bold;
+    margin: 10px 0 6px;
+}
+
+.lynx92-doc-p {
+    margin: 0 0 10px;
+    color: var(--lynx-fg);
+    overflow-wrap: break-word;
+}
+
+.lynx92-doc-pre {
+    margin: 8px 0 12px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 2px solid var(--lynx-accent);
+    color: var(--lynx-fg);
+    font-family: inherit;
+    font-size: 0.92em;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.lynx92-link-row {
+    margin: 4px 0;
+}
+
+.lynx92-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--lynx-link);
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.45;
+    padding: 7px 6px;
+    min-height: 40px;
+    cursor: pointer;
+    text-decoration: underline;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.lynx92-link.is-selected {
+    background: var(--lynx-sel-bg);
+    color: var(--lynx-sel-fg);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.lynx92-link-num {
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Authentic Lynx Bottom Status & Command Lines */
+.lynx92-status-line {
+    background: var(--lynx-status-bg);
+    color: var(--lynx-status-fg);
+    padding: 6px 10px;
+    font-size: 0.8em;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    overflow-wrap: break-word;
+}
+
+.lynx92-cmd-line {
+    background: var(--lynx-bar-bg);
+    color: var(--lynx-bar-fg);
+    padding: 5px 10px;
+    font-size: 0.78em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Disconnected Screen */
+.lynx92-disconnected {
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.lynx92-disc-title {
+    color: var(--lynx-status-fg);
+    font-weight: bold;
+    margin: 10px 0 4px;
+}
+
+/* Mobile-First VT100 Touch Keypad */
+.lynx92-keypad {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lynx92-keypad-row {
+    display: grid;
+    gap: 6px;
+}
+
+.lynx92-keypad-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lynx92-keypad-cmds {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.lynx92-key {
+    background: #3a3a3a;
+    color: #f3f4f6;
+    border: 2px outset #6b7280;
+    border-radius: 4px;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    touch-action: manipulation;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lynx92-key:active:not(:disabled) {
+    border-style: inset;
+    background: #262626;
+}
+
+.lynx92-key:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.lynx92-key-primary {
+    background: #1d4ed8;
+    border-color: #60a5fa;
+    color: #ffffff;
+}
+
+.lynx92-key-danger {
+    background: #7f1d1d;
+    border-color: #f87171;
+    color: #ffffff;
+}
+
+@media (max-width: 640px) {
+    .lynx92-bezel {
+        padding: 8px;
+    }
+
+    .lynx92-hw-bar {
+        font-size: 0.7rem;
+    }
+
+    .lynx92-body {
+        padding: 10px 8px;
+        max-height: 360px;
+    }
+
+    .lynx92-keypad-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lynx92-keypad-cmds {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lynx92-key {
+        font-size: 0.74rem;
+        padding: 6px;
+    }
+
+    .lynx92-cmd-line {
+        display: none; /* Touch keypad replaces keyboard legend on mobile */
+    }
+}

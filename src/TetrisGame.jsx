@@ -314,9 +314,12 @@ const TetrisGame = ({ onBack, onNavigate }) => {
     };
 
     return (
-        <div className="tetris-container">
-            <button className="back-button" onClick={onBack} style={{ position: 'absolute', top: '20px', left: '20px', zIndex: 100 }}>← Back</button>
-            <button className="back-button" onClick={() => onNavigate('home')} style={{ position: 'absolute', top: '20px', left: '120px', zIndex: 100 }}>🏠 Home</button>
+        <div className="tetris-shell">
+            <div className="tetris-topbar">
+                <button className="tetris-nav-btn" onClick={onBack}>← Back</button>
+                <button className="tetris-nav-btn" onClick={() => onNavigate('home')}>🏠 Home</button>
+            </div>
+            <div className="tetris-container">
             <div className="game-area">
                 <canvas
                     ref={canvasRef}
@@ -365,10 +368,11 @@ const TetrisGame = ({ onBack, onNavigate }) => {
                     </div>
                 </div>
 
-                <div style={{ marginTop: '2rem', textAlign: 'center' }}>
+                <div style={{ marginTop: '1.25rem', textAlign: 'center' }}>
                     <button onClick={() => onNavigate('home')} className="btn">Back to Home</button>
                 </div>
             </div>
+        </div>
         </div>
     );
 };

@@ -139,6 +139,10 @@ li {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 0.8rem 1.5rem;
   background: white;
   border-radius: 50px;
@@ -147,6 +151,7 @@ li {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
   border: 1px solid transparent;
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -162,9 +167,15 @@ li {
 }
 
 /* Links Grid */
+.links-topbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
 .links-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
   margin-top: 1rem;
 }
@@ -183,6 +194,12 @@ li {
   padding: 1rem;
   border-radius: 12px;
   transition: transform 0.2s ease;
+  min-width: 0;
+}
+
+.link-item > div {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .link-item:hover {
@@ -364,5 +381,23 @@ li {
   .card p {
     font-size: 0.96rem;
     line-height: 1.65;
+  }
+
+  .link-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .mini-apps-buttons {
+    gap: 10px;
+  }
+
+  .app-btn {
+    min-height: 44px;
+    flex: 1 1 calc(50% - 10px);
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.92rem;
   }
 }

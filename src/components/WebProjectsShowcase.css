@@ -490,3 +490,13 @@
     border-radius: 12px;
   }
 }
+
+@media (max-width: 360px) {
+  .wps-filter-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wps-tab-btn {
+    padding: 0.45rem 0.75rem;
+  }
+}

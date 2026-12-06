@@ -72,6 +72,22 @@ export default function Home({ onNavigate }) {
         };
     }, []);
 
+    useEffect(() => {
+        if (!isMenuOpen) {
+            document.body.style.overflow = '';
+            return undefined;
+        }
+        document.body.style.overflow = 'hidden';
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') setIsMenuOpen(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = '';
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [isMenuOpen]);
+
     return (
         <div className={`modern-home ${theme} lang-${language}`}>
             {/* Ambient Background */}
@@ -134,6 +150,10 @@ export default function Home({ onNavigate }) {
                             <span className="nav-link-icon">🐧</span>
                             <span>{t('services', 'title')}</span>
                         </a>
+                        <button type="button" onClick={() => { onNavigate('vintage'); setIsMenuOpen(false); }} className="nav-link">
+                            <span className="nav-link-icon">🖥️</span>
+                            <span>1992 Lynx</span>
+                        </button>
                         <button onClick={() => { onNavigate('resume'); setIsMenuOpen(false); }} className="nav-link-btn">
                             <span>📄 {t('nav', 'resume')}</span>
                         </button>

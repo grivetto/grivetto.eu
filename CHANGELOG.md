@@ -1,3 +1,9 @@
+## [1.3.35] - 2026-12-06
+### Added
+- Added interactive **1992 Internet Dial-Up & Lynx 2.0 Simulator** (`src/components/Lynx1992Simulator.jsx`, `src/components/Lynx1992Simulator.css`) on `/vintage` featuring V.32bis 9600 bps modem handshake (with optional Web Audio API synthesized modem sound), SunOS GARR Torino login, 3 CRT phosphor modes (`VGA`, `P31 Green`, `Amber`), 7 browsable 1992 historical hypertext/Gopher/Finger pages (`info.cern.ch`, W3 Servers, GARR Italia, Gopher UMN, Veronica, `.plan`), full keyboard shortcuts, and a mobile touch VT100 keypad.
+### Changed
+- Comprehensive mobile-friendly UX overhaul across all routes and components: added `viewport-fit=cover` and safe-area padding, body scroll lock & `Escape` close on the mobile navigation drawer (plus quick access to `1992 Lynx`), `>= 44px` touch targets, `16px` select inputs to prevent iOS auto-zoom, eliminated `100vw` overflow bugs and overlapping absolute headers across `App`, `Home`, `VintagePortal`, `WebTerminal` (with mobile quick-command chips & resize fit), `TetrisGame`, `NeonTicTacToe`, `RubiksCube`, `CuriositySpark`, `ImageGrid`, `QuizApp`, `TerminalDemo`, `AsciinemaDemo`, `HeskWrapper`, `DenaroMachine`, `WebProjectsShowcase`, and `Portfolio`.
+
 ## [1.3.34] - 2026-12-06
 ### Added
 - Added `Ottica Ferrari` (`https://otticaferrari-demo-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).

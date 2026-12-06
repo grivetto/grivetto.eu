@@ -2,14 +2,13 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
-    height: 100vh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100%;
     background-color: #1a202c;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 100;
-    /* Above everything else */
 }
 
 .grid-cell {
@@ -113,10 +112,11 @@
     backdrop-filter: blur(4px);
     color: white;
     border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 8px 12px;
+    padding: 8px 14px;
+    min-height: 44px;
     border-radius: 20px;
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 16px;
     cursor: pointer;
     z-index: 3;
     outline: none;
@@ -139,13 +139,12 @@
         grid-template-columns: 1fr;
         grid-template-rows: repeat(4, 1fr);
         height: auto;
-        min-height: 100vh;
+        min-height: 100dvh;
         position: relative;
-        /* Allow scrolling on mobile */
+        padding-bottom: 72px;
     }
 
     .grid-cell {
-        height: 50vh;
-        /* Each cell takes half screen height on mobile */
+        height: 45dvh;
     }
 }

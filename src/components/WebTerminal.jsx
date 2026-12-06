@@ -20,25 +20,35 @@ const WebTerminal = ({ onNavigate }) => {
 
     useEffect(() => {
         // Initialize Terminal
+        const isNarrow = window.innerWidth < 600;
         const term = new Terminal({
             cursorBlink: true,
             fontFamily: '"Fira Code", monospace',
-            fontSize: 14,
+            fontSize: isNarrow ? 12 : 14,
             theme: {
                 background: '#0d1117',
                 foreground: '#00ff41', // Matrix Green
                 cursor: '#00ff41',
             },
-            rows: 24,
-            cols: 80,
+            rows: isNarrow ? 18 : 24,
+            cols: isNarrow ? 42 : 80,
         });
 
         const fitAddon = new FitAddon();
         term.loadAddon(fitAddon);
 
+        const handleResize = () => {
+            try {
+                fitAddon.fit();
+            } catch {
+                // ignore fit errors during teardown
+            }
+        };
+
         if (terminalRef.current) {
             term.open(terminalRef.current);
             fitAddon.fit();
+            window.addEventListener('resize', handleResize);
             xtermRef.current = term;
             fitAddonRef.current = fitAddon;
 
@@ -74,6 +84,7 @@ const WebTerminal = ({ onNavigate }) => {
 
         // Cleanup
         return () => {
+            window.removeEventListener('resize', handleResize);
             term.dispose();
         };
     }, []);
@@ -149,11 +160,34 @@ const WebTerminal = ({ onNavigate }) => {
         prompt(term);
     };
 
+    const runQuickCommand = (cmd) => {
+        const term = xtermRef.current;
+        if (!term) return;
+        term.write(cmd + '\r\n');
+        commandRef.current = '';
+        handleCommand(cmd, term);
+    };
+
+    const quickCommands = ['help', 'ls', 'cat readme.txt', 'whoami', 'neofetch', 'clear', 'exit'];
+
     return (
         <div className="terminal-wrapper fade-in">
             <div className="monitor-frame">
                 <div className="screen-glare"></div>
                 <div className="terminal-container" ref={terminalRef}></div>
+            </div>
+
+            <div className="terminal-quick-bar" aria-label="Quick terminal commands">
+                {quickCommands.map(cmd => (
+                    <button
+                        key={cmd}
+                        type="button"
+                        className="terminal-quick-chip"
+                        onClick={() => runQuickCommand(cmd)}
+                    >
+                        $ {cmd}
+                    </button>
+                ))}
             </div>
 
             <div className="terminal-controls">

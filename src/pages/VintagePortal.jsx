@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import LanguageSelector from '../components/LanguageSelector';
+import Lynx1992Simulator from '../components/Lynx1992Simulator';
 import './VintagePortal.css';
 
 const VintagePortal = ({ onNavigate }) => {
@@ -29,6 +31,13 @@ const VintagePortal = ({ onNavigate }) => {
     return (
         <div className="vintage-body">
             <div className="vintage-container">
+                <div className="vintage-topbar">
+                    <button onClick={() => onNavigate('home')} className="vintage-button vintage-topbar-btn">
+                        [ ← {t('vintage', 'back')} ]
+                    </button>
+                    <LanguageSelector />
+                </div>
+
                 <header className="vintage-header">
                     <h1 className="vintage-h1">{t('vintage', 'welcome')}</h1>
                     <p><em>{t('vintage', 'subtitle')}</em></p>
@@ -36,6 +45,8 @@ const VintagePortal = ({ onNavigate }) => {
                 </header>
 
                 <main className="vintage-main">
+                    <Lynx1992Simulator onNavigate={onNavigate} />
+
                     <section className="vintage-section">
                         <h2 className="vintage-h2">What is Peace?</h2>
                         <p>

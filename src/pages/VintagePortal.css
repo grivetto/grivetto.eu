@@ -9,30 +9,49 @@
 }
 
 .vintage-container {
-    max-width: 800px;
+    max-width: 860px;
+    width: 100%;
     margin: 0 auto;
     background-color: #c0c0c0;
 }
 
+.vintage-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.vintage-topbar-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .vintage-header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .vintage-h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.5rem, 6.2vw, 2.5rem);
     font-weight: bold;
     margin-bottom: 0.5rem;
+    overflow-wrap: break-word;
 }
 
 .vintage-h2 {
-    font-size: 1.8rem;
+    font-size: clamp(1.15rem, 4.5vw, 1.75rem);
     font-weight: bold;
     margin-top: 1.5rem;
     margin-bottom: 1rem;
     background-color: #808080;
     color: white;
-    padding: 5px 10px;
+    padding: 6px 10px;
+    overflow-wrap: break-word;
 }
 
 .vintage-hr {
@@ -65,6 +84,8 @@
     padding: 10px;
     border: 3px inset #808080;
     margin: 1rem 0;
+    overflow-x: auto;
+    max-width: 100%;
 }
 
 .vintage-gifs {
@@ -75,12 +96,16 @@
 .vintage-gif {
     border: 2px solid #000;
     margin-bottom: 1rem;
+    max-width: 100%;
+    height: auto;
 }
 
 .vintage-button {
     background-color: #c0c0c0;
+    color: #000000;
     border: 2px outset #ffffff;
-    padding: 5px 15px;
+    padding: 8px 16px;
+    min-height: 44px;
     font-family: "Times New Roman", Times, serif;
     font-size: 1rem;
     cursor: pointer;
@@ -93,16 +118,18 @@
 .vintage-footer {
     text-align: center;
     margin-top: 3rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
     font-size: 0.85rem;
 }
 
-ul {
+.vintage-body ul {
     list-style-type: square;
-    margin-left: 2rem;
+    margin-left: 1.5rem;
 }
 
-li {
+.vintage-body li {
     margin-bottom: 0.5rem;
+    display: list-item;
 }
 
 /* ===================================
@@ -138,4 +165,19 @@ li {
     color: #0f0 !important;
     font-weight: bold;
     text-shadow: 1px 1px #000;
+}
+
+@media (max-width: 640px) {
+    .vintage-body {
+        padding: 12px 10px;
+    }
+
+    .y2k-section {
+        padding: 1rem !important;
+    }
+
+    .vintage-nav .vintage-button {
+        width: 100%;
+        max-width: 340px;
+    }
 }

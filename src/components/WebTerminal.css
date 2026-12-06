@@ -3,9 +3,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100dvh;
     background-color: #111;
-    padding: 20px;
+    padding: 16px 12px max(20px, env(safe-area-inset-bottom));
 }
 
 .monitor-frame {
@@ -37,8 +37,35 @@
     box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
 }
 
+.terminal-quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 1rem;
+}
+
+.terminal-quick-chip {
+    background: #161b22;
+    color: #00ff41;
+    border: 1px solid rgba(0, 255, 65, 0.35);
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-height: 40px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.terminal-quick-chip:active {
+    background: rgba(0, 255, 65, 0.2);
+}
+
 .terminal-controls {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
 }
 
 .btn-retro {
@@ -68,16 +95,17 @@
 @media (max-width: 768px) {
     .terminal-wrapper {
         height: auto;
-        min-height: 100vh;
-        padding: 10px;
+        min-height: 100dvh;
+        padding: 12px 8px max(20px, env(safe-area-inset-bottom));
     }
 
     .monitor-frame {
-        width: 95%;
-        padding: 10px;
+        width: 100%;
+        padding: 8px;
     }
 
     .terminal-container {
-        height: 400px;
+        height: 52dvh;
+        min-height: 300px;
     }
 }
