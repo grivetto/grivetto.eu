@@ -1,3 +1,7 @@
+## [1.3.34] - 2026-12-06
+### Added
+- Added `Ottica Ferrari` (`https://otticaferrari-demo-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).
+
 ## [1.3.33] - 2026-12-05
 ### Added
 - Added `Farmacia Rinetti` (`https://farmacia-rinetti-moderno-1001602950918.europe-west1.run.app/`) to the Web Project Examples showcase in `src/components/WebProjectsShowcase.jsx` with multilingual descriptions (`it`, `en`, `es`, `th`).

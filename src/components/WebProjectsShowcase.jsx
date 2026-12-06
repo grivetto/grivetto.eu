@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- AI & Cloud Run ---
     {
+        id: 'ottica_ferrari',
+        title: 'Ottica Ferrari',
+        icon: '👓',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
+            en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',
+            es: 'Centro optométrico en Turín desde 1983: análisis visual y gafas a medida',
+            th: 'ศูนย์ทัศนมาตรในตูรินตั้งแต่ปี 1983 ตรวจสายตาและแว่นตาเฉพาะบุคคล'
+        }
+    },
+    {
         id: 'farmacia_rinetti',
         title: 'Farmacia Rinetti',
         icon: '🩺',
