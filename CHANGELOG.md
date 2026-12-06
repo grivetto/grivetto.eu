@@ -1,3 +1,10 @@
+## [1.3.36] - 2026-12-06
+### Changed
+- Replaced outdated "Denaro Fleet (v6 Predictive)" section with the current **Money & Biondo's LAB** cockpit (`#money`, preserving `#denaro` anchor alias).
+- Connected live telemetry directly to `https://agents.grivetto.eu/operai.json` (open CORS) displaying the 5 real hosts (`andromeda`, `mc2`, `omarchy`, `nuvola`, `marcodg1`) and live worker daemons (`hermes`, `a0`, `dsh`, `agy`), removing static `/denaro-live.json` fossil metrics and fake profit simulators.
+- Added interactive live browser switcher between `web.grivetto.eu`, `web.grivetto.eu/lab.html`, and `eurobet.grivetto.eu`, plus a full `*.grivetto.eu` working URLs directory (`PUBBLICO` vs `ACCESS OTP`) and `money` module inspector (`cancello.py`, `costi.py`, `rischio.py`).
+- Updated all 4 languages (`it`, `en`, `es`, `th`) in `src/translations.js` (cockpit copy + FAQ), `Home.jsx` quick navigation, and added **Biondo's LAB (Money)** and **Eurobet EV Scanner** to `WebProjectsShowcase.jsx`.
+
 ## [1.3.35] - 2026-12-06
 ### Added
 - Added interactive **1992 Internet Dial-Up & Lynx 2.0 Simulator** (`src/components/Lynx1992Simulator.jsx`, `src/components/Lynx1992Simulator.css`) on `/vintage` featuring V.32bis 9600 bps modem handshake (with optional Web Audio API synthesized modem sound), SunOS GARR Torino login, 3 CRT phosphor modes (`VGA`, `P31 Green`, `Amber`), 7 browsable 1992 historical hypertext/Gopher/Finger pages (`info.cern.ch`, W3 Servers, GARR Italia, Gopher UMN, Veronica, `.plan`), full keyboard shortcuts, and a mobile touch VT100 keypad.

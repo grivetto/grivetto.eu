@@ -18,28 +18,28 @@ class SplineErrorBoundary extends React.Component {
 const QUICK_NAV_LABELS = {
     it: {
         work: 'Progetti Web',
-        denaro: 'Trading Fleet',
+        denaro: 'Money & Lab',
         services: 'Servizi IT',
         resume: 'Curriculum',
         menuTitle: 'Navigazione Rapida'
     },
     en: {
         work: 'Web Projects',
-        denaro: 'Trading Fleet',
+        denaro: 'Money & Lab',
         services: 'IT Services',
         resume: 'Resume / CV',
         menuTitle: 'Quick Navigation'
     },
     es: {
         work: 'Proyectos Web',
-        denaro: 'Trading Fleet',
+        denaro: 'Money & Lab',
         services: 'Servicios IT',
         resume: 'Currículum',
         menuTitle: 'Navegación Rápida'
     },
     th: {
         work: 'โปรเจกต์เว็บ',
-        denaro: 'ระบบเทรด',
+        denaro: 'Money & Lab',
         services: 'บริการไอที',
         resume: 'เรซูเม่',
         menuTitle: 'เมนูนำทาง'
@@ -142,8 +142,8 @@ export default function Home({ onNavigate }) {
                             <span className="nav-link-icon">🚀</span>
                             <span>{t('nav', 'work')}</span>
                         </a>
-                        <a href="#denaro" className="nav-link" onClick={() => setIsMenuOpen(false)}>
-                            <span className="nav-link-icon">📈</span>
+                        <a href="#money" className="nav-link" onClick={() => setIsMenuOpen(false)}>
+                            <span className="nav-link-icon">⚡</span>
                             <span>{quickNav.denaro}</span>
                         </a>
                         <a href="#services" className="nav-link" onClick={() => setIsMenuOpen(false)}>
@@ -209,8 +209,8 @@ export default function Home({ onNavigate }) {
                             <span className="quick-dock-icon">🚀</span>
                             <span>{quickNav.work}</span>
                         </a>
-                        <a href="#denaro" className="quick-dock-pill quick-dock-pill-accent">
-                            <span className="quick-dock-icon">📈</span>
+                        <a href="#money" className="quick-dock-pill quick-dock-pill-accent">
+                            <span className="quick-dock-icon">⚡</span>
                             <span>{quickNav.denaro}</span>
                         </a>
                         <a href="#services" className="quick-dock-pill">
@@ -375,7 +375,7 @@ export default function Home({ onNavigate }) {
                 </div>
             </section>
 
-            {/* Denaro Bot Dashboard Section */}
+            {/* Money & Biondo's LAB Live Cockpit Section */}
             <DenaroMachine />
 
             {/* Services Section */}

@@ -4,6 +4,23 @@ import { useLanguage } from '../contexts/LanguageContext';
 import './WebProjectsShowcase.css';
 
 const PROJECTS_DATA = [
+    // --- Money & Biondo's LAB Live Ecosystem ---
+    {
+        id: 'biondos_lab',
+        title: "Biondo's LAB (Money)",
+        icon: '⚡',
+        category: 'ai',
+        badge: 'Cyberdesk',
+        badgeType: 'cloud',
+        url: 'https://web.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Cabina di comando operativa, ecosistema Money e telemetria live della flotta su operai.json',
+            en: 'Operational cyberdesk, Money quant ecosystem & live multi-node fleet telemetry via operai.json',
+            es: 'Cyberdesk operativo, ecosistema Money y telemetría en vivo de la flota vía operai.json',
+            th: 'ศูนย์ควบคุม Cyberdesk ระบบ Money และเทเลเมทรีโหนดแบบเรียลไทม์ผ่าน operai.json'
+        }
+    },
     // --- AI & Cloud Run ---
     {
         id: 'ottica_ferrari',
@@ -131,6 +148,22 @@ const PROJECTS_DATA = [
             en: 'Minimalist editorial portfolio: infrastructure, systems & frontend',
             es: 'Portfolio editorial minimalista: infra, sistemas y frontend',
             th: 'พอร์ตโฟลิโอสไตล์เอดิทอเรียล ระบบ โครงสร้างพื้นฐาน และฟรอนต์เอนด์'
+        }
+    },
+    {
+        id: 'eurobet_ev',
+        title: 'Eurobet EV Scanner',
+        icon: '🎯',
+        category: 'ai',
+        badge: 'Quant Paper',
+        badgeType: 'ai',
+        url: 'https://eurobet.grivetto.eu/',
+        featured: false,
+        desc: {
+            it: 'Scanner quantitativo value-bet in paper: quote Eurobet contro riferimento sharp',
+            en: 'Paper value-betting quantitative scanner: Eurobet odds vs sharp reference',
+            es: 'Escáner cuantitativo value-bet en paper: cuotas Eurobet frente a referencia sharp',
+            th: 'สแกนเนอร์เชิงปริมาณ value-bet แบบทดลอง เทียบราคา Eurobet กับอ้างอิง sharp'
         }
     },
     {

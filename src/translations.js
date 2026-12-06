@@ -28,7 +28,7 @@ export const translations = {
                 link_manuela: "ManuelaAires.it →",
                 link_grivetto: "Grivetto.it →",
                 link_vivirito: "Vivirito.it →",
-                link_web_grivetto: "Web.Grivetto.eu →",
+                link_web_grivetto: "web.grivetto.eu →",
                 link_github: "GitHub →",
                 link_beautiness: "Beautiness →",
                 link_soap: "JustSoap →",
@@ -203,23 +203,23 @@ export const translations = {
             ]
         },
         denaro_machine: {
-            badge: "Trading Infrastructure",
-            title: "Denaro Fleet (v6 Predictive)",
-            subtitle: "An automated, multi-exchange (Binance, Kraken, OKX) algorithmic crypto trading system. Driven by adaptive grid/DCA, dump defense, and zero-touch orchestration running on distributed nodes (mc2 nuvola & MARCODG1).",
-            view_github: "View GitHub Repository",
-            link_dashboard: "Live Dashboard →",
-            stats_profit: "Total Profit",
-            stats_trades: "Total Trades",
-            stats_winrate: "Win Rate",
-            stats_status: "System Status",
-            status_operational: "FLEET OPERATIONAL & STABLE",
-            watchdog_ok: "WATCHDOG: ACTIVE",
-            nuvola_node_desc: "Main Orchestrator (mc2 nuvola): executing Kraken REST integrations and adaptive grid scaling with zero-touch operation.",
-            marcodg1_node_desc: "Secondary Node (MARCODG1): running dump defense protocols, volatility-scaled risk management and OKX fleet operations.",
-            micro_spread_desc: "Aggressive market maker exploiting micro-spreads and tight order book inefficiencies on major pairs.",
-            trigger_check: "Trigger Diagnostic Check",
-            checking: "Running diagnostics...",
-            check_ok: "Diagnostics complete. All nodes healthy!"
+            badge: "Quant Research & Cyberdesk",
+            title: "Money & Biondo's LAB",
+            subtitle: "Evolution of the former Denaro codebase into Money ('the toll before the strategy'): Python quantitative research on OKX EEA with point-in-time walk-forward validation, verified real account fees, fail-closed risk engine and a binding 8-criteria promotion gate — monitored live from the Biondo's LAB cyberdesk (web.grivetto.eu) across 5 distributed nodes.",
+            view_github: "Open Biondo's LAB",
+            link_dashboard: "web.grivetto.eu →",
+            stats_profit: "Fleet Nodes",
+            stats_trades: "Active Workers",
+            stats_winrate: "Quant Gate",
+            stats_status: "Cyberdesk Link",
+            status_operational: "LINK STABLE",
+            watchdog_ok: "OPERAI.JSON: LIVE",
+            nuvola_node_desc: "Distributed fleet nodes (andromeda, mc2, omarchy, nuvola, marcodg1) reporting live via operai.json.",
+            marcodg1_node_desc: "Multi-agent workers (Hermes, Agent Zero, DSH, Antigravity) orchestrated over Tailscale & Cloudflare Access.",
+            micro_spread_desc: "8-criteria statistical promotion gate (cancello.py) with real OKX EEA fees and zero look-ahead.",
+            trigger_check: "Probe operai.json",
+            checking: "Probing fleet...",
+            check_ok: "Live telemetry synced from agents.grivetto.eu/operai.json"
         },
         resume: {
             job_title: "Technical Employee – Senior System Administrator",
@@ -470,8 +470,8 @@ export const translations = {
                     a: "I am based in Turin, Italy, and provide both local on-site services in the Piedmont region and remote consulting/server administration services for clients worldwide."
                 },
                 {
-                    q: "What is the 'Macchina Crea Denaro' (Denaro Bot) project?",
-                    a: "It is an automated algorithmic trading infrastructure running on Binance spot markets. It implements real-time momentum scalping, regime detection, and secure system monitoring, showcasing robust design and low-latency execution."
+                    q: "What is the 'Money' project and the Biondo's LAB cyberdesk (web.grivetto.eu)?",
+                    a: "Money is the current evolution of the earlier Denaro experiments: a Python quantitative research and algorithmic trading pipeline on OKX EEA built around real account costs, zero look-ahead walk-forward testing, fail-closed risk controls, and a binding 8-criteria promotion gate. Its operational hub is Biondo's LAB (web.grivetto.eu), which exposes real-time multi-node fleet telemetry via agents.grivetto.eu/operai.json and public research tools like eurobet.grivetto.eu."
                 },
                 {
                     q: "How does your experience since 1993 benefit modern systems?",
@@ -509,7 +509,7 @@ export const translations = {
                 link_manuela: "ManuelaAires.it →",
                 link_grivetto: "Grivetto.it →",
                 link_vivirito: "Vivirito.it →",
-                link_web_grivetto: "Web.Grivetto.eu →",
+                link_web_grivetto: "web.grivetto.eu →",
                 link_github: "GitHub →",
                 link_beautiness: "Beautiness →",
                 link_soap: "JustSoap →",
@@ -684,23 +684,23 @@ export const translations = {
             ]
         },
         denaro_machine: {
-            badge: "Infrastruttura di Trading",
-            title: "Denaro Fleet (v6 Predictive)",
-            subtitle: "Un sistema di trading crypto algoritmico distribuito e multi-exchange (Binance, Kraken, OKX). Basato su adaptive grid/DCA, dump defense e orchestrazione zero-touch in esecuzione sui nodi mc2 nuvola e MARCODG1.",
-            view_github: "Vedi Repository GitHub",
-            link_dashboard: "Dashboard Live →",
-            stats_profit: "Profitto Totale",
-            stats_trades: "Operazioni Totali",
-            stats_winrate: "Win Rate",
-            stats_status: "Stato del Sistema",
-            status_operational: "FLOTTA OPERATIVA E STABILE",
-            watchdog_ok: "WATCHDOG: ATTIVO",
-            nuvola_node_desc: "Orchestratore Principale (mc2 nuvola): gestisce le integrazioni Kraken REST e il ridimensionamento adattivo della griglia con operazioni zero-touch.",
-            marcodg1_node_desc: "Nodo Secondario (MARCODG1): esegue i protocolli di dump defense, gestione del rischio basata sulla volatilità e operazioni di flotta OKX.",
-            micro_spread_desc: "Market maker aggressivo che sfrutta i micro-spread e le inefficienze dell'order book sulle principali coppie.",
-            trigger_check: "Avvia Test Diagnostico",
-            checking: "Esecuzione diagnostica...",
-            check_ok: "Diagnostica completata. Tutti i nodi sono attivi!"
+            badge: "Ricerca Quant & Cyberdesk",
+            title: "Money & Biondo's LAB",
+            subtitle: "Evoluzione dei precedenti progetti Denaro in Money («il pedaggio prima della strategia»): pipeline quantitativa Python su OKX EEA con validazione walk-forward senza look-ahead, costi reali d'account verificati, motore di rischio fail-closed e cancello statistico vincolante a 8 criteri — affiancata dal cyberdesk operativo Biondo's LAB (web.grivetto.eu) con telemetria live su 5 nodi distribuiti.",
+            view_github: "Apri Biondo's LAB",
+            link_dashboard: "web.grivetto.eu →",
+            stats_profit: "Nodi Flotta",
+            stats_trades: "Operai Attivi",
+            stats_winrate: "Cancello Money",
+            stats_status: "Stato Cyberdesk",
+            status_operational: "LINK STABILE",
+            watchdog_ok: "OPERAI.JSON: LIVE",
+            nuvola_node_desc: "Flotta distribuita su 5 nodi reali (andromeda, mc2, omarchy, nuvola, marcodg1) con telemetria live operai.json.",
+            marcodg1_node_desc: "Agenti multi-nodo (Hermes, Agent Zero, DSH, Antigravity) orchestrati su Tailscale e Cloudflare Access OTP.",
+            micro_spread_desc: "Cancello vincolante a 8 criteri (cancello.py) con tariffe reali OKX EEA, bootstrap IC90 e kill-switch in 6 passi.",
+            trigger_check: "Sonda operai.json",
+            checking: "Interrogazione flotta...",
+            check_ok: "Telemetria sincronizzata da agents.grivetto.eu/operai.json"
         },
         resume: {
             job_title: "Impiegato Tecnico – Senior System Administrator",
@@ -951,8 +951,8 @@ export const translations = {
                     a: "Ho sede a Torino e offro servizi in loco nella regione Piemonte, oltre a servizi di consulenza e amministrazione remota dei server per clienti in tutto il mondo."
                 },
                 {
-                    q: "Cos'è il progetto 'Macchina Crea Denaro' (Denaro Bot)?",
-                    a: "È un'infrastruttura di trading algoritmico automatizzato che opera sui mercati spot di Binance. Implementa strategie di momentum scalping in tempo reale, rilevamento del regime di mercado e monitoraggio sicuro, evidenziando una progettazione robusta ed esecuzione a bassa latenza."
+                    q: "Cos'è il progetto 'Money' e il cyberdesk Biondo's LAB (web.grivetto.eu)?",
+                    a: "Money è l'evoluzione attuale delle precedenti esperienze Denaro: una pipeline quantitativa in Python su OKX EEA costruita sul principio 'il pedaggio prima della strategia' — dati point-in-time senza look-ahead, tariffe reali verificate, gestione rischio fail-closed e un cancello statistico vincolante a 8 criteri. Il suo centro operativo pubblico è Biondo's LAB (web.grivetto.eu), con telemetria live dei 5 nodi su agents.grivetto.eu/operai.json e strumenti collegati come eurobet.grivetto.eu."
                 },
                 {
                     q: "In che modo l'esperienza dal 1993 giova ai sistemi moderni?",
@@ -990,7 +990,7 @@ export const translations = {
                 link_manuela: "ManuelaAires.it →",
                 link_grivetto: "Grivetto.it →",
                 link_vivirito: "Vivirito.it →",
-                link_web_grivetto: "Web.Grivetto.eu →",
+                link_web_grivetto: "web.grivetto.eu →",
                 link_github: "GitHub →",
                 link_beautiness: "Beautiness →",
                 link_soap: "JustSoap →",
@@ -1165,23 +1165,23 @@ export const translations = {
             ]
         },
         denaro_machine: {
-            badge: "Infraestructura de Trading",
-            title: "Máquina de Hacer Dinero (Denaro Bot)",
-            subtitle: "Un sistema de trading cripto algorítmico automatizado y multi-estrategia en los mercados spot de Binance. Basado en detección de regímenes y scalping de momentum en tiempo real.",
-            view_github: "Ver Repositorio GitHub",
-            link_dashboard: "Panel de Control →",
-            stats_profit: "Beneficio Total",
-            stats_trades: "Operaciones Totales",
-            stats_winrate: "Tasa de Acierto",
-            stats_status: "Estado del Sistema",
-            status_operational: "OPERATIVO Y ESTABLE",
-            watchdog_ok: "WATCHDOG: ACTIVO",
-            zero_oom_desc: "Scalper de alta frecuencia diseñado con riesgo de Out-Of-Memory casi nulo, optimizando velocidad de ejecución en SOL/EUR.",
-            neon_sniper_desc: "Bot de precisión de momentum orientado a rupturas de alta volatilidad en BTC/USDT con ejecuciones quirúrgicas.",
-            micro_spread_desc: "Creador de mercado agresivo que explota micro-spreads e ineficiencias del libro de órdenes en pares principales.",
-            trigger_check: "Iniciar Diagnóstico",
-            checking: "Ejecutando diagnóstico...",
-            check_ok: "¡Diagnóstico completo. Todos los nodos saludables!"
+            badge: "Investigación Quant & Cyberdesk",
+            title: "Money & Biondo's LAB",
+            subtitle: "Evolución de los proyectos anteriores Denaro hacia Money («el peaje antes de la estrategia»): pipeline cuantitativo en Python sobre OKX EEA con validación walk-forward sin look-ahead, costes reales verificados, motor de riesgo fail-closed y puerta estadística vinculante de 8 criterios — monitorizado en vivo desde Biondo's LAB (web.grivetto.eu) en 5 nodos distribuidos.",
+            view_github: "Abrir Biondo's LAB",
+            link_dashboard: "web.grivetto.eu →",
+            stats_profit: "Nodos Flota",
+            stats_trades: "Agentes Activos",
+            stats_winrate: "Puerta Money",
+            stats_status: "Estado Cyberdesk",
+            status_operational: "ENLACE ESTABLE",
+            watchdog_ok: "OPERAI.JSON: EN VIVO",
+            zero_oom_desc: "Flota distribuida en 5 nodos reales (andromeda, mc2, omarchy, nuvola, marcodg1) con telemetría live operai.json.",
+            neon_sniper_desc: "Agentes distribuidos (Hermes, Agent Zero, DSH, Antigravity) orquestados sobre Tailscale y Cloudflare Access OTP.",
+            micro_spread_desc: "Puerta estadística vinculante de 8 criterios (cancello.py) con costes reales OKX EEA y kill-switch de 6 pasos.",
+            trigger_check: "Sondar operai.json",
+            checking: "Sondeando flota...",
+            check_ok: "Telemetría sincronizada desde agents.grivetto.eu/operai.json"
         },
         resume: {
             job_title: "Empleado Técnico – Administrador Senior de Sistemas",
@@ -1432,8 +1432,8 @@ export const translations = {
                     a: "Tengo mi sede en Turín, Italia, y ofrezco servicios presenciales en la región de Piamonte, además de consultoría y administración de servidores a distancia para clientes de todo el mundo."
                 },
                 {
-                    q: "¿Qué es el proyecto 'Macchina Crea Denaro' (Denaro Bot)?",
-                    a: "Es una infraestructura de trading algorítmico automatizado que opera en los mercados spot de Binance. Implementa estrategias de momentum scalping en tiempo real, detección del régimen de mercado y monitoreo seguro, destacando un diseño robusto y ejecución de baja latencia."
+                    q: "¿Qué es el proyecto 'Money' y el cyberdesk Biondo's LAB (web.grivetto.eu)?",
+                    a: "Money es la evolución actual de las antiguas bases Denaro: un pipeline cuantitativo en Python sobre OKX EEA centrado en el principio 'el peaje antes de la estrategia', con validación walk-forward sin look-ahead, costes reales de cuenta y una puerta estadística vinculante de 8 criterios. Su centro operativo público es Biondo's LAB (web.grivetto.eu), con telemetría en vivo de 5 nodos vía agents.grivetto.eu/operai.json y herramientas como eurobet.grivetto.eu."
                 },
                 {
                     q: "¿Cómo beneficia su experiencia desde 1993 a los sistemas modernos?",
@@ -1471,7 +1471,7 @@ export const translations = {
                 link_manuela: "ManuelaAires.it →",
                 link_grivetto: "Grivetto.it →",
                 link_vivirito: "Vivirito.it →",
-                link_web_grivetto: "Web.Grivetto.eu →",
+                link_web_grivetto: "web.grivetto.eu →",
                 link_github: "GitHub →",
                 link_beautiness: "Beautiness →",
                 link_soap: "JustSoap →",
@@ -1646,23 +1646,23 @@ export const translations = {
             ]
         },
         denaro_machine: {
-            badge: "โครงสร้างพื้นฐานการเทรด",
-            title: "เครื่องจักรผลิตเงิน (Denaro Bot)",
-            subtitle: "ระบบเทรดคริปโตแบบอัลกอริทึมอัตโนมัติและหลากหลายกลยุทธ์ ทำงานบนตลาด Spot ของ Binance ขับเคลื่อนด้วยการตรวจจับสภาวะตลาดและการทำกำไรระยะสั้นในแบบเรียลไทม์",
-            view_github: "ดูคลังเก็บข้อมูล GitHub",
-            link_dashboard: "แผงควบคุมสด →",
-            stats_profit: "กำไรรวม",
-            stats_trades: "จำนวนการเทรดรวม",
-            stats_winrate: "อัตราการชนะ",
-            stats_status: "สถานะระบบ",
-            status_operational: "ระบบกำลังทำงานและมีความเสถียร",
-            watchdog_ok: "สุนัขเฝ้าบ้านระบบ: กำลังทำงาน",
-            zero_oom_desc: "บอทเก็งกำไรระยะสั้นความถี่สูงที่ออกแบบมาให้มีโอกาสเกิด Out-Of-Memory เกือบเป็นศูนย์ ช่วยเพิ่มความเร็วในการทำธุรกรรมบน SOL/EUR",
-            neon_sniper_desc: "บอทจับโมเมนตัมแบบแม่นยำที่มุ่งเป้าการทำกำไรช่วงเบรคเอาท์ที่มีความผันผวนสูงบน BTC/USDT ด้วยการซื้อขายที่รวดเร็วและแม่นยำ",
-            micro_spread_desc: "บอททำราคาตลาดเชิงรุกที่เก็บส่วนต่างราคาขนาดเล็ก (micro-spread) และความไม่มีประสิทธิภาพของสมุดคำสั่งซื้อขายบนคู่เหรียญหลัก",
-            trigger_check: "เรียกใช้การตรวจสอบระบบ",
-            checking: "กำลังวิเคราะห์ระบบ...",
-            check_ok: "ตรวจสอบเสร็จสิ้น! ทุกโหนดทำงานปกติ"
+            badge: "วิจัยเชิงปริมาณ & Cyberdesk",
+            title: "Money & Biondo's LAB",
+            subtitle: "วิวัฒนาการจากโปรเจกต์ Denaro เดิมสู่ Money («ค่าธรรมเนียมมาก่อนกลยุทธ์»): ระบบวิจัยเชิงปริมาณด้วย Python บน OKX EEA ที่ทดสอบแบบ walk-forward ไร้ look-ahead ใช้ต้นทุนจริงที่ตรวจสอบได้ ระบบคุมความเสี่ยงแบบ fail-closed และเกณฑ์คัดกรอง 8 ข้อ — เชื่อมต่อกับศูนย์ควบคุม Biondo's LAB (web.grivetto.eu) พร้อมเทเลเมทรีสดของเครือข่าย 5 โหนด",
+            view_github: "เปิด Biondo's LAB",
+            link_dashboard: "web.grivetto.eu →",
+            stats_profit: "โหนดในระบบ",
+            stats_trades: "เอเจนต์ทำงาน",
+            stats_winrate: "เกณฑ์ Money",
+            stats_status: "สถานะ Cyberdesk",
+            status_operational: "เชื่อมต่อปกติ",
+            watchdog_ok: "OPERAI.JSON: สด",
+            zero_oom_desc: "เครือข่าย 5 โหนดจริง (andromeda, mc2, omarchy, nuvola, marcodg1) รายงานสถานะสดผ่าน operai.json",
+            neon_sniper_desc: "เอเจนต์แบบกระจาย (Hermes, Agent Zero, DSH, Antigravity) บริหารผ่าน Tailscale และ Cloudflare Access OTP",
+            micro_spread_desc: "เกณฑ์คัดกรองทางสถิติ 8 ข้อ (cancello.py) บนต้นทุนจริง OKX EEA พร้อมระบบ kill-switch 6 ขั้นตอน",
+            trigger_check: "ตรวจสอบ operai.json",
+            checking: "กำลังดึงข้อมูลสด...",
+            check_ok: "ซิงค์เทเลเมทรีสดจาก agents.grivetto.eu/operai.json แล้ว"
         },
         resume: {
             job_title: "เจ้าหน้าที่เทคนิค – ผู้ดูแลระบบอาวุโส",
@@ -1913,8 +1913,8 @@ export const translations = {
                     a: "ฉันอยู่ที่เมืองตูริน ประเทศอิตาลี ให้บริการนอกสถานที่ในเขตแคว้นปีเอมอนเต รวมถึงให้บริการคำปรึกษาและดูแลเซิร์ฟเวอร์จากระยะไกลสำหรับลูกค้าทั่วโลก"
                 },
                 {
-                    q: "โครงการ 'Macchina Crea Denaro' (Denaro Bot) คืออะไร?",
-                    a: "เป็นโครงสร้างพื้นฐานการเทรดคริปโตแบบอัลกอริทึมอัตโนมัติบนตลาด spot ของ Binance ซึ่งใช้กลยุทธ์การทำกำไรระยะสั้น (momentum scalping) แบบเรียลไทม์ การตรวจจับสภาวะตลาด และการตรวจสอบระบบที่ปลอดภัย แสดงถึงการออกแบบที่ทนทานและการประมวลผลที่รวดเร็ว"
+                    q: "โครงการ 'Money' และศูนย์ควบคุม Biondo's LAB (web.grivetto.eu) คืออะไร?",
+                    a: "Money คือวิวัฒนาการล่าสุดจากโปรเจกต์ Denaro เดิม โดยเป็นระบบวิจัยเชิงปริมาณด้วย Python บน OKX EEA ที่ยึดหลักต้นทุนจริงก่อนกลยุทธ์ ทดสอบแบบ walk-forward ไร้ look-ahead มีระบบคุมความเสี่ยงแบบ fail-closed และเกณฑ์คัดกรอง 8 ข้อ ส่วน Biondo's LAB (web.grivetto.eu) คือศูนย์ควบคุมและเทเลเมทรีสดของเครือข่าย 5 โหนดผ่าน agents.grivetto.eu/operai.json รวมถึงเครื่องมือสาธารณะอย่าง eurobet.grivetto.eu"
                 },
                 {
                     q: "ประสบการณ์ตั้งแต่ปี 1993 มีประโยชน์ต่อระบบยุคใหม่อย่างไร?",

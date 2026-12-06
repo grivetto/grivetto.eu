@@ -1350,4 +1350,228 @@
         padding: 0.55rem 0.5rem;
         font-size: 0.76rem;
     }
+
+    .dm-header-actions .dm-action-btn:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================================
+   MONEY & BIONDO'S LAB EXTENSIONS (Preview Switcher, 5 Nodes, Endpoints)
+   ============================================================ */
+
+.dm-preview-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+}
+
+.dm-preview-tab {
+    background: rgba(14, 21, 38, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #94a3b8;
+    border-radius: 9px;
+    padding: 0.36rem 0.72rem;
+    min-height: 36px;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.dm-preview-tab:hover {
+    border-color: rgba(0, 242, 255, 0.38);
+    color: #e2e8f0;
+}
+
+.dm-preview-tab.is-active {
+    background: linear-gradient(135deg, rgba(0, 242, 255, 0.18), rgba(16, 185, 129, 0.18));
+    border-color: rgba(0, 242, 255, 0.5);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 242, 255, 0.14);
+}
+
+.dm-endpoints-strip {
+    margin-top: 0.9rem;
+    background: rgba(13, 20, 36, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+}
+
+.dm-endpoints-head {
+    margin-bottom: 0.55rem;
+    padding: 0;
+}
+
+.dm-endpoints-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.dm-endpoint-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.48rem 0.65rem;
+    border-radius: 9px;
+    background: rgba(7, 11, 24, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    text-decoration: none;
+    transition: all 0.18s ease;
+    min-width: 0;
+}
+
+.dm-endpoint-item:hover {
+    border-color: rgba(0, 242, 255, 0.4);
+    background: rgba(14, 24, 46, 0.88);
+    transform: translateY(-1px);
+}
+
+.dm-endpoint-item.is-otp:hover {
+    border-color: rgba(244, 114, 182, 0.45);
+}
+
+.dm-ep-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dm-ep-host {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.69rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-ep-desc {
+    font-size: 0.64rem;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dm-ep-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.14rem 0.4rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+.dm-ep-badge.is-public {
+    color: #4dfa94;
+    background: rgba(77, 250, 148, 0.12);
+    border: 1px solid rgba(77, 250, 148, 0.28);
+}
+
+.dm-ep-badge.is-otp {
+    color: #f472b6;
+    background: rgba(244, 114, 182, 0.12);
+    border: 1px solid rgba(244, 114, 182, 0.3);
+}
+
+/* 5-Node Real Fleet Grid */
+.dm-nodes-layout.dm-nodes-five {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.65rem;
+}
+
+.dm-node-offline {
+    opacity: 0.65;
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.dm-node-role-text {
+    font-size: 0.7rem !important;
+    color: #94a3b8 !important;
+    margin: 0 !important;
+    -webkit-line-clamp: 1 !important;
+}
+
+.dm-worker-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding-top: 0.3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dm-worker-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.14rem 0.38rem;
+    border-radius: 5px;
+    border: 1px solid transparent;
+}
+
+.dm-worker-chip.is-up {
+    color: #4dfa94;
+    background: rgba(77, 250, 148, 0.1);
+    border-color: rgba(77, 250, 148, 0.25);
+}
+
+.dm-worker-chip.is-down {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+    border-color: rgba(248, 113, 113, 0.28);
+}
+
+.dm-worker-chip.is-regia {
+    color: #c084fc;
+    background: rgba(192, 132, 252, 0.12);
+    border-color: rgba(192, 132, 252, 0.28);
+}
+
+@media (max-width: 768px) {
+    .dm-preview-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    .dm-preview-tab {
+        min-height: 40px;
+        padding: 0.35rem 0.35rem;
+        font-size: 0.66rem;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dm-endpoints-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dm-endpoint-item {
+        min-height: 44px;
+    }
+
+    .dm-nodes-layout.dm-nodes-five {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .dm-nodes-layout.dm-nodes-five {
+        grid-template-columns: 1fr;
+    }
 }

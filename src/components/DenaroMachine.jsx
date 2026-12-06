@@ -2,175 +2,382 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import './DenaroMachine.css';
 
-// URL del file JSON con le statistiche aggregate esportate via FTP
-const WORKER_URL = '/denaro-live.json';
+// Endpoint pubblico live con CORS aperto (Access-Control-Allow-Origin: *)
+const TELEMETRY_URL = 'https://agents.grivetto.eu/operai.json';
 
-// Intervallo di refresh dei dati live (5 minuti)
-const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
+// Refresh automatico della telemetria flotta (60 secondi)
+const REFRESH_INTERVAL_MS = 60 * 1000;
 
-// Valori di fallback (usati se il Worker non risponde)
-const FALLBACK_STATS = { profit: 118.91, trades: 374, winRate: 22.2 };
+const NODE_ORDER = ['andromeda', 'mc2', 'omarchy', 'nuvola', 'marcodg1'];
+const WORKER_ORDER = ['hermes', 'a0', 'dsh', 'agy'];
+const WORKER_ICONS = { hermes: '⚡', a0: '🤖', dsh: '🛠', agy: '🧬' };
 
-const LOG_POOL = [
-    { type: 'system',       text: '[SYSTEM] Denaro v6 Predictive Fleet — ONLINE' },
-    { type: 'watchdog',     text: '[WATCHDOG] Nodes healthy: nuvola (mc2), MARCODG1' },
-    { type: 'zero_oom',     text: '[NUVOLA] Kraken API sign OK | execution OK' },
-    { type: 'zero_oom',     text: '[NUVOLA] Adaptive DCA trigger: BUY filled' },
-    { type: 'neon_sniper',  text: '[MARCODG1] OKX fleet sync | Volatility scaled risk active' },
-    { type: 'neon_sniper',  text: '[MARCODG1] Dump defense guard: enabled' },
-    { type: 'micro_spread', text: '[FLEET] Multi-exchange liquidity check passed' },
-    { type: 'micro_spread', text: '[FLEET] LIMIT SELL placed across exchanges' },
-    { type: 'watchdog',     text: '[WATCHDOG] Profit consolidated on main sub-accounts' },
-    { type: 'system',       text: '[SYSTEM] Fetching live telemetry from fleet...' },
+const FALLBACK_TELEMETRY = {
+    generated_at_iso: null,
+    durata_s: 2.4,
+    nodi: {
+        andromeda: { ok: true, ruolo: 'regia', nota: 'regia di Sergio — macchina di comando', operai: {} },
+        mc2: {
+            ok: true,
+            operai: {
+                hermes: { up: true, dettaglio: 'unit utente hermes-gateway: active' },
+                a0: { up: true, dettaglio: 'container running · http 200' },
+                dsh: { up: true, dettaglio: 'active · http 401' },
+                agy: { up: true, dettaglio: 'unit utente antigravity-cli-daemon: active' }
+            }
+        },
+        omarchy: {
+            ok: true,
+            operai: {
+                hermes: { up: true, dettaglio: 'unit utente hermes-gateway: active' },
+                a0: { up: true, dettaglio: 'container running · http 302' },
+                dsh: { up: true, dettaglio: 'active · http 401' },
+                agy: { up: true, dettaglio: 'unit utente antigravity-cli-daemon: active' }
+            }
+        },
+        nuvola: {
+            ok: true,
+            operai: {
+                hermes: { up: true, dettaglio: 'unit utente hermes-gateway: active' },
+                a0: { up: true, dettaglio: 'container running · http 302' },
+                agy: { up: true, dettaglio: 'unit utente antigravity-cli-daemon: active' }
+            }
+        },
+        marcodg1: {
+            ok: true,
+            operai: {
+                hermes: { up: true, dettaglio: 'unit utente hermes-gateway: active' },
+                a0: { up: true, dettaglio: 'container running · http 302' },
+                agy: { up: true, dettaglio: 'unit utente antigravity-cli-daemon: active' }
+            }
+        }
+    },
+    riepilogo: {
+        su: 13,
+        giu: 1,
+        ignoti: 0,
+        attesi: 14,
+        per_strumento: {
+            hermes: { su: 4, giu: 0 },
+            a0: { su: 4, giu: 0 },
+            dsh: { su: 2, giu: 0 },
+            agy: { su: 3, giu: 1 }
+        }
+    }
+};
+
+const PREVIEW_SITES = [
+    {
+        id: 'cyberdesk',
+        label: "Biondo's LAB",
+        domain: 'web.grivetto.eu',
+        path: '',
+        url: 'https://web.grivetto.eu/'
+    },
+    {
+        id: 'lab',
+        label: 'Lab Telemetria',
+        domain: 'web.grivetto.eu',
+        path: 'lab.html',
+        url: 'https://web.grivetto.eu/lab.html'
+    },
+    {
+        id: 'eurobet',
+        label: 'Eurobet EV',
+        domain: 'eurobet.grivetto.eu',
+        path: '',
+        url: 'https://eurobet.grivetto.eu/'
+    }
 ];
 
-const EVENTS = [
+const ECOSYSTEM_LINKS = [
+    { label: 'web.grivetto.eu', descKey: 'epCyberdesk', url: 'https://web.grivetto.eu/', access: 'public' },
+    { label: 'web.grivetto.eu/lab.html', descKey: 'epLab', url: 'https://web.grivetto.eu/lab.html', access: 'public' },
+    { label: 'eurobet.grivetto.eu', descKey: 'epEurobet', url: 'https://eurobet.grivetto.eu/', access: 'public' },
+    { label: 'agents.grivetto.eu/operai.json', descKey: 'epFeed', url: 'https://agents.grivetto.eu/operai.json', access: 'public' },
+    { label: 'denaro.grivetto.eu/dashboard', descKey: 'epDashboard', url: 'https://denaro.grivetto.eu/dashboard', access: 'otp' },
+    { label: 'denaro.grivetto.eu/sala', descKey: 'epSala', url: 'https://denaro.grivetto.eu/sala', access: 'otp' },
+    { label: 'cabina.grivetto.eu', descKey: 'epCabina', url: 'https://cabina.grivetto.eu/', access: 'otp' },
+    { label: 'hermes-wall.grivetto.eu', descKey: 'epHermes', url: 'https://hermes-wall.grivetto.eu/', access: 'otp' }
+];
+
+const BOOT_LOGS = [
+    { type: 'system', text: "[SYSTEM] Money & Biondo's LAB Cyberdesk — bootstrap" },
+    { type: 'zero_oom', text: '[MONEY] Pipeline: OKX EEA -> dati.py -> ricerca/ -> cancello.py' },
+    { type: 'neon_sniper', text: '[GATE] 8 binding criteria active | zero look-ahead | real fees' },
+    { type: 'micro_spread', text: '[FLEET] Probing https://agents.grivetto.eu/operai.json ...' }
+];
+
+const INSPECTORS = [
     {
-        key: 'sol',
-        label: 'Adaptive Grid',
-        badge: '+€1.84',
-        icon: '📈',
+        key: 'gate',
+        icon: '🚦',
+        badge: 'cancello.py',
         color: 'sol',
+        label: {
+            it: 'Cancello 8 Criteri',
+            en: '8-Criteria Gate',
+            es: 'Puerta 8 Criterios',
+            th: 'เกณฑ์คัดกรอง 8 ข้อ'
+        },
         logs: [
-            '[NUVOLA] Adaptive grid expansion triggered',
-            '[NUVOLA] Limit BUY executed on Kraken spot',
-            '[SYSTEM] Cycle closed — realized gain: +€1.84'
-        ],
-        delta: 1.84
+            '[CANCELLO] Criteri 1-4: N>=30, IC90 bootstrap >0, t>1.65 (Newey-West), PF>1.20',
+            '[CANCELLO] Criteri 5-8: DD<=25%, copertura pedaggio >=3x, >=10 EUR/anno, block-indep.',
+            '[CANCELLO] Verdetto vincolante: promosso / archiviato / insufficiente (nessuna eccezione)'
+        ]
     },
     {
-        key: 'ada',
-        label: 'Multi-Exchange',
-        badge: '+€0.15',
-        icon: '🔄',
+        key: 'costs',
+        icon: '💶',
+        badge: 'costi.py',
         color: 'ada',
+        label: {
+            it: 'Costi OKX EEA',
+            en: 'OKX EEA Fees',
+            es: 'Costes OKX EEA',
+            th: 'ต้นทุน OKX EEA'
+        },
         logs: [
-            '[FLEET] Cross-exchange spread imbalance detected',
-            '[FLEET] Simultaneous BUY Kraken / SELL OKX',
-            '[FLEET] Micro-spread arbitrage captured: +€0.15'
-        ],
-        delta: 0.15
+            '[COSTI] okx_eea_spot: maker 0.20% + taker 0.35% = 0.550% giro misto',
+            '[COSTI] okx_eea_swap_lv1 (acctLv 2): 0.02% + 0.05% = 0.070% (-7.86x pedaggio)',
+            '[COSTI] verifica_freschezza(): fail-closed se tariffa > 90 giorni o non verificata'
+        ]
     },
     {
-        key: 'btc',
-        label: 'Dump Defense',
-        badge: 'SHIELD',
+        key: 'risk',
         icon: '🛡️',
+        badge: 'rischio.py',
         color: 'btc',
+        label: {
+            it: 'Rischio & Ledger',
+            en: 'Risk & Ledger',
+            es: 'Riesgo y Ledger',
+            th: 'ความเสี่ยง & บัญชี'
+        },
         logs: [
-            '[MARCODG1] High volatility anomaly detected',
-            '[MARCODG1] Dump defense protocol engaged',
-            '[SYSTEM] Drawdown prevented — capital protected'
-        ],
-        delta: 0
+            '[RISCHIO] fattore_vol_target(sigma20) + stop ATR + sizing Kelly/R pre-trade fail-closed',
+            '[RISCHIO] Governatore drawdown di portafoglio + kill-switch sequenziale in 6 passi',
+            '[LEDGER] contabilita.py: append-only FIFO + riconciliazione saldi e DD mark-to-market'
+        ]
     },
     {
-        key: 'crash',
-        label: 'Flash Crash',
-        badge: '-€0.50',
-        icon: '⚡',
+        key: 'probe',
+        icon: '📡',
+        badge: 'LIVE JSON',
         color: 'crash',
-        logs: [
-            '[WATCHDOG] Flash Crash alert! Drop >4% in 30s',
-            '[WATCHDOG] Emergency stop-loss & safety margins active',
-            '[SYSTEM] Grids repositioned to deep support levels'
-        ],
-        delta: -0.50
-    },
+        label: {
+            it: 'Sonda operai.json',
+            en: 'Probe operai.json',
+            es: 'Sonda operai.json',
+            th: 'ตรวจสอบ operai.json'
+        },
+        isProbe: true
+    }
 ];
+
+const NODE_ROLES = {
+    it: {
+        andromeda: 'Regia di comando',
+        mc2: 'Orchestratore Linux',
+        omarchy: 'Nodo operativo',
+        nuvola: 'Nodo cloud VPS',
+        marcodg1: 'Nodo remoto'
+    },
+    en: {
+        andromeda: 'Control workstation',
+        mc2: 'Linux orchestrator',
+        omarchy: 'Operational node',
+        nuvola: 'Cloud VPS node',
+        marcodg1: 'Remote node'
+    },
+    es: {
+        andromeda: 'Estación de mando',
+        mc2: 'Orquestador Linux',
+        omarchy: 'Nodo operativo',
+        nuvola: 'Nodo cloud VPS',
+        marcodg1: 'Nodo remoto'
+    },
+    th: {
+        andromeda: 'เครื่องควบคุมหลัก',
+        mc2: 'โหนดหลัก Linux',
+        omarchy: 'โหนดปฏิบัติการ',
+        nuvola: 'โหนดคลาวด์ VPS',
+        marcodg1: 'โหนดระยะไกล'
+    }
+};
 
 const UI_COPY = {
     it: {
-        versionTag: 'v6 Predictive',
-        liveSync: 'TELEMETRIA LIVE',
+        versionTag: 'Python Quant · OKX EEA',
+        liveSync: 'OPERAI.JSON LIVE',
         standbySync: 'TELEMETRIA CACHED',
-        updatedAt: 'Sincronizzato alle',
-        openApp: 'Apri Dashboard Live',
-        githubRepo: 'Codice Sorgente',
-        simulateTitle: 'Simulatore Scenari di Mercato',
-        simulateHint: 'Tocca un evento per testare la risposta algoritmica live',
-        capitalPrefix: 'Capitale Attivo',
-        profitSub: 'Rendimento netto consolidato',
-        tradesSub: 'Eseguite su Kraken, OKX & Binance',
-        winrateSub: 'Efficienza cicli DCA / Grid',
-        statusHeadline: 'OPERATIVA',
-        refreshBtn: 'Sincronizza ora',
+        updatedAt: 'Sync',
+        openCyberdesk: "Apri Biondo's LAB",
+        openLab: 'Telemetria Agenti',
+        openEurobet: 'Eurobet EV Paper',
+        kpiNodes: 'Nodi Flotta',
+        kpiNodesSub: 'andromeda · mc2 · omarchy · nuvola · marcodg1',
+        kpiWorkers: 'Operai Attivi',
+        kpiWorkersSub: 'Hermes · Agent Zero · DSH · Antigravity',
+        kpiGate: 'Cancello Money',
+        kpiGateVal: '8 CRITERI',
+        kpiGateSub: 'Walk-forward no look-ahead, costi reali & PBO',
+        kpiStatus: 'Stato Cyberdesk',
+        statusLive: 'LINK STABILE',
+        statusDegraded: 'PARZIALE',
+        statusCached: 'CACHED',
+        probePrefix: 'Sonda',
+        refreshBtn: 'Aggiorna operai.json',
         streamBadge: 'LIVE STREAM',
-        nodesTitle: 'Topologia Nodi Distribuiti',
-        webAppTitle: 'Live Web App Studio',
-        webAppSubtitle: 'Interfaccia remota connessa in tempo reale a web.grivetto.eu',
-        tabConsole: 'Console & Sim',
-        tabWebApp: 'Live Web App',
-        tabNodes: 'Nodi (3)',
+        nodesTitle: 'Flotta Distribuita (5 Nodi · operai.json)',
+        webAppTitle: "Cyberdesk Live — Biondo's LAB",
+        webAppSubtitle: 'Anteprima interattiva degli endpoint pubblici *.grivetto.eu',
+        ecosystemTitle: 'URL di Lavoro & Accessi (*.grivetto.eu)',
+        publicBadge: 'PUBBLICO',
+        otpBadge: 'ACCESS OTP',
+        epCyberdesk: 'Cyberdesk principale',
+        epLab: 'Telemetria estesa',
+        epEurobet: 'Scanner EV paper',
+        epFeed: 'Feed JSON CORS aperto',
+        epDashboard: 'Dashboard sistema',
+        epSala: 'Sala operativa',
+        epCabina: 'Kitchen lab',
+        epHermes: 'Wall tmux 4 gateway',
+        inspectTitle: 'Ispeziona Architettura Money & Flotta',
+        inspectHint: 'Seleziona un modulo per leggere specifiche o rilanciare la sonda live',
+        tabConsole: 'Console & Core',
+        tabWebApp: 'Live Web',
+        tabNodes: 'Nodi (5)',
+        regiaTag: 'REGIA'
     },
     en: {
-        versionTag: 'v6 Predictive',
-        liveSync: 'LIVE TELEMETRY',
+        versionTag: 'Python Quant · OKX EEA',
+        liveSync: 'OPERAI.JSON LIVE',
         standbySync: 'CACHED TELEMETRY',
-        updatedAt: 'Synced at',
-        openApp: 'Open Live Dashboard',
-        githubRepo: 'Source Code',
-        simulateTitle: 'Market Scenario Simulator',
-        simulateHint: 'Tap an event to test fleet algorithmic response in real-time',
-        capitalPrefix: 'Active Capital',
-        profitSub: 'Consolidated net yield',
-        tradesSub: 'Executed across Kraken, OKX & Binance',
-        winrateSub: 'DCA / Grid cycle efficiency',
-        statusHeadline: 'OPERATIONAL',
-        refreshBtn: 'Sync now',
+        updatedAt: 'Sync',
+        openCyberdesk: "Open Biondo's LAB",
+        openLab: 'Agent Telemetry',
+        openEurobet: 'Eurobet EV Paper',
+        kpiNodes: 'Fleet Nodes',
+        kpiNodesSub: 'andromeda · mc2 · omarchy · nuvola · marcodg1',
+        kpiWorkers: 'Active Workers',
+        kpiWorkersSub: 'Hermes · Agent Zero · DSH · Antigravity',
+        kpiGate: 'Money Gate',
+        kpiGateVal: '8 CRITERIA',
+        kpiGateSub: 'Walk-forward zero look-ahead, real fees & PBO',
+        kpiStatus: 'Cyberdesk Link',
+        statusLive: 'LINK STABLE',
+        statusDegraded: 'PARTIAL',
+        statusCached: 'CACHED',
+        probePrefix: 'Probe',
+        refreshBtn: 'Refresh operai.json',
         streamBadge: 'LIVE STREAM',
-        nodesTitle: 'Distributed Node Topology',
-        webAppTitle: 'Live Web App Studio',
-        webAppSubtitle: 'Remote interface connected live to web.grivetto.eu',
-        tabConsole: 'Console & Sim',
-        tabWebApp: 'Live Web App',
-        tabNodes: 'Nodes (3)',
+        nodesTitle: 'Distributed Fleet (5 Nodes · operai.json)',
+        webAppTitle: "Live Cyberdesk — Biondo's LAB",
+        webAppSubtitle: 'Interactive preview of public *.grivetto.eu endpoints',
+        ecosystemTitle: 'Working URLs & Access (*.grivetto.eu)',
+        publicBadge: 'PUBLIC',
+        otpBadge: 'ACCESS OTP',
+        epCyberdesk: 'Main cyberdesk hub',
+        epLab: 'Extended telemetry',
+        epEurobet: 'Paper EV scanner',
+        epFeed: 'Open-CORS JSON feed',
+        epDashboard: 'System dashboard',
+        epSala: 'Operations room',
+        epCabina: 'Kitchen lab',
+        epHermes: '4-gateway tmux wall',
+        inspectTitle: 'Inspect Money Architecture & Fleet',
+        inspectHint: 'Pick a module to inspect specifications or re-probe live telemetry',
+        tabConsole: 'Console & Core',
+        tabWebApp: 'Live Web',
+        tabNodes: 'Nodes (5)',
+        regiaTag: 'CONTROL'
     },
     es: {
-        versionTag: 'v6 Predictive',
-        liveSync: 'TELEMETRÍA EN VIVO',
+        versionTag: 'Python Quant · OKX EEA',
+        liveSync: 'OPERAI.JSON EN VIVO',
         standbySync: 'TELEMETRÍA EN CACHÉ',
-        updatedAt: 'Sincronizado a las',
-        openApp: 'Abrir Panel en Vivo',
-        githubRepo: 'Código Fuente',
-        simulateTitle: 'Simulador de Escenarios',
-        simulateHint: 'Toca un evento para probar la respuesta algorítmica en vivo',
-        capitalPrefix: 'Capital Activo',
-        profitSub: 'Rendimiento neto consolidado',
-        tradesSub: 'Ejecutadas en Kraken, OKX y Binance',
-        winrateSub: 'Eficiencia de ciclos DCA / Grid',
-        statusHeadline: 'OPERATIVO',
-        refreshBtn: 'Sincronizar',
+        updatedAt: 'Sync',
+        openCyberdesk: "Abrir Biondo's LAB",
+        openLab: 'Telemetría Agentes',
+        openEurobet: 'Eurobet EV Paper',
+        kpiNodes: 'Nodos Flota',
+        kpiNodesSub: 'andromeda · mc2 · omarchy · nuvola · marcodg1',
+        kpiWorkers: 'Agentes Activos',
+        kpiWorkersSub: 'Hermes · Agent Zero · DSH · Antigravity',
+        kpiGate: 'Puerta Money',
+        kpiGateVal: '8 CRITERIOS',
+        kpiGateSub: 'Walk-forward sin look-ahead, costes reales y PBO',
+        kpiStatus: 'Estado Cyberdesk',
+        statusLive: 'ENLACE ESTABLE',
+        statusDegraded: 'PARCIAL',
+        statusCached: 'CACHÉ',
+        probePrefix: 'Sonda',
+        refreshBtn: 'Actualizar operai.json',
         streamBadge: 'EN VIVO',
-        nodesTitle: 'Topología de Nodos Distribuidos',
-        webAppTitle: 'Panel en Vivo',
-        webAppSubtitle: 'Interfaz remota conectada en vivo a web.grivetto.eu',
-        tabConsole: 'Consola & Sim',
-        tabWebApp: 'App en Vivo',
-        tabNodes: 'Nodos (3)',
+        nodesTitle: 'Flota Distribuida (5 Nodos · operai.json)',
+        webAppTitle: "Cyberdesk en Vivo — Biondo's LAB",
+        webAppSubtitle: 'Vista previa interactiva de los endpoints *.grivetto.eu',
+        ecosystemTitle: 'URLs de Trabajo y Accesos (*.grivetto.eu)',
+        publicBadge: 'PÚBLICO',
+        otpBadge: 'ACCESS OTP',
+        epCyberdesk: 'Cyberdesk principal',
+        epLab: 'Telemetría completa',
+        epEurobet: 'Escáner EV paper',
+        epFeed: 'Feed JSON CORS abierto',
+        epDashboard: 'Panel del sistema',
+        epSala: 'Sala operativa',
+        epCabina: 'Kitchen lab',
+        epHermes: 'Muro tmux 4 gateway',
+        inspectTitle: 'Inspeccionar Arquitectura Money y Flota',
+        inspectHint: 'Elige un módulo para ver especificaciones o sondear la telemetría',
+        tabConsole: 'Consola & Core',
+        tabWebApp: 'Web en Vivo',
+        tabNodes: 'Nodos (5)',
+        regiaTag: 'MANDO'
     },
     th: {
-        versionTag: 'v6 Predictive',
-        liveSync: 'เทเลเมทรีสด',
+        versionTag: 'Python Quant · OKX EEA',
+        liveSync: 'OPERAI.JSON สด',
         standbySync: 'ข้อมูลแคช',
-        updatedAt: 'ซิงค์เมื่อ',
-        openApp: 'เปิดแดชบอร์ดสด',
-        githubRepo: 'ซอร์สโค้ด',
-        simulateTitle: 'จำลองสถานการณ์ตลาด',
-        simulateHint: 'แตะเพื่อทดสอบการตอบสนองของระบบในเวลาจริง',
-        capitalPrefix: 'เงินทุนหมุนเวียน',
-        profitSub: 'กำไรสุทธิรวม',
-        tradesSub: 'ดำเนินการบน Kraken, OKX และ Binance',
-        winrateSub: 'ประสิทธิภาพรอบ DCA / Grid',
-        statusHeadline: 'พร้อมใช้งาน',
-        refreshBtn: 'ซิงค์ข้อมูล',
+        updatedAt: 'ซิงค์',
+        openCyberdesk: "เปิด Biondo's LAB",
+        openLab: 'เทเลเมทรีเอเจนต์',
+        openEurobet: 'Eurobet EV Paper',
+        kpiNodes: 'โหนดในระบบ',
+        kpiNodesSub: 'andromeda · mc2 · omarchy · nuvola · marcodg1',
+        kpiWorkers: 'เอเจนต์ทำงาน',
+        kpiWorkersSub: 'Hermes · Agent Zero · DSH · Antigravity',
+        kpiGate: 'เกณฑ์คัดกรอง Money',
+        kpiGateVal: '8 เกณฑ์',
+        kpiGateSub: 'Walk-forward ไร้ look-ahead ต้นทุนจริง และ PBO',
+        kpiStatus: 'สถานะ Cyberdesk',
+        statusLive: 'เชื่อมต่อปกติ',
+        statusDegraded: 'บางส่วน',
+        statusCached: 'แคช',
+        probePrefix: 'โพรบ',
+        refreshBtn: 'อัปเดต operai.json',
         streamBadge: 'สตรีมสด',
-        nodesTitle: 'สถาปัตยกรรมโหนดแบบกระจาย',
-        webAppTitle: 'แดชบอร์ดสด',
-        webAppSubtitle: 'เชื่อมต่อกับ web.grivetto.eu แบบเรียลไทม์',
-        tabConsole: 'คอนโซล & ซิม',
-        tabWebApp: 'เว็บแอปสด',
-        tabNodes: 'โหนด (3)',
+        nodesTitle: 'เครือข่ายโหนด (5 โหนด · operai.json)',
+        webAppTitle: "Cyberdesk สด — Biondo's LAB",
+        webAppSubtitle: 'พรีวิวแบบโต้ตอบของระบบจริงบน *.grivetto.eu',
+        ecosystemTitle: 'URL ใช้งานจริงและการเข้าถึง (*.grivetto.eu)',
+        publicBadge: 'สาธารณะ',
+        otpBadge: 'ACCESS OTP',
+        epCyberdesk: 'ศูนย์ควบคุมหลัก',
+        epLab: 'เทเลเมทรีแบบละเอียด',
+        epEurobet: 'สแกนเนอร์ EV ทดลอง',
+        epFeed: 'ฟีด JSON เปิด CORS',
+        epDashboard: 'แดชบอร์ดระบบ',
+        epSala: 'ห้องปฏิบัติการ',
+        epCabina: 'Kitchen lab',
+        epHermes: 'วอลล์ tmux 4 เกตเวย์',
+        inspectTitle: 'ตรวจสอบสถาปัตยกรรม Money และโหนด',
+        inspectHint: 'เลือกโมดูลเพื่อดูรายละเอียดหรือดึงข้อมูลสดจาก operai.json',
+        tabConsole: 'คอนโซล',
+        tabWebApp: 'เว็บสด',
+        tabNodes: 'โหนด (5)',
+        regiaTag: 'ควบคุม'
     }
 };
 
@@ -185,130 +392,168 @@ function parseLogEntry(text) {
 export default function DenaroMachine() {
     const { t, language } = useLanguage();
     const copy = UI_COPY[language] || UI_COPY.en;
+    const roles = NODE_ROLES[language] || NODE_ROLES.en;
 
     const [logs, setLogs] = useState([]);
-    const [profit, setProfit] = useState(FALLBACK_STATS.profit);
-    const [trades, setTrades] = useState(FALLBACK_STATS.trades);
-    const [winRate, setWinRate] = useState(FALLBACK_STATS.winRate);
+    const [telemetry, setTelemetry] = useState(FALLBACK_TELEMETRY);
     const [liveOk, setLiveOk] = useState(false);
     const [busy, setBusy] = useState(false);
     const [lastUpdate, setLastUpdate] = useState(null);
-    const [capital, setCapital] = useState(null);
-    const [activeEventKey, setActiveEventKey] = useState(null);
+    const [activeInspectorKey, setActiveInspectorKey] = useState(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
+    const [activePreviewId, setActivePreviewId] = useState('cyberdesk');
     const [iframeInteractive, setIframeInteractive] = useState(false);
     const [mobileTab, setMobileTab] = useState('console'); // 'console' | 'webapp' | 'nodes'
     const bodyRef = useRef(null);
 
-    // Fetch dati live dal Worker
-    const fetchLiveStats = useCallback(function() {
+    const activePreview = PREVIEW_SITES.find((s) => s.id === activePreviewId) || PREVIEW_SITES[0];
+
+    const fetchLiveTelemetry = useCallback((verbose = false) => {
         setIsRefreshing(true);
-        fetch(WORKER_URL)
-            .then(function(res) { return res.ok ? res.json() : Promise.reject('HTTP ' + res.status); })
-            .then(function(data) {
-                if (data.profit !== null && data.profit !== undefined) {
-                    setProfit(data.profit);
-                    setTrades(data.trades);
-                    setWinRate(data.winRate);
+        fetch(TELEMETRY_URL, { cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : Promise.reject(`HTTP ${res.status}`)))
+            .then((data) => {
+                if (!data || !data.nodi) {
+                    throw new Error('Invalid operai.json payload');
                 }
-                if (data.capital !== null && data.capital !== undefined) {
-                    setCapital(data.capital);
-                }
+                setTelemetry(data);
                 setLiveOk(true);
-                setLastUpdate(new Date());
-                const now = new Date().toLocaleTimeString();
-                setLogs(function(prev) {
-                    return prev.slice(-45).concat([
-                        {
-                            type: 'system',
-                            text: '[SYSTEM] Live sync OK — profit: €' + (data.profit !== null ? data.profit.toFixed(2) : '--') + ' | trades: ' + (data.trades || '--') + ' [' + now + ']'
-                        }
-                    ]);
-                });
+                const ts = data.generated_at_iso ? new Date(data.generated_at_iso) : new Date();
+                setLastUpdate(ts);
+
+                const su = data.riepilogo?.su ?? 0;
+                const attesi = data.riepilogo?.attesi ?? 0;
+                const durata = typeof data.durata_s === 'number' ? `${data.durata_s.toFixed(1)}s` : '--';
+                const timeStr = ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+                const newLogs = [
+                    {
+                        type: 'system',
+                        text: `[OPERAI.JSON] Sync OK — ${su}/${attesi} operativi | probe ${durata} [${timeStr}]`
+                    }
+                ];
+
+                if (verbose) {
+                    const perTool = data.riepilogo?.per_strumento || {};
+                    const toolSummary = WORKER_ORDER
+                        .filter((k) => perTool[k])
+                        .map((k) => `${k}:${perTool[k].su}/${perTool[k].su + perTool[k].giu}`)
+                        .join(' · ');
+                    if (toolSummary) {
+                        newLogs.push({ type: 'zero_oom', text: `[FLEET] ${toolSummary}` });
+                    }
+                    Object.entries(data.nodi).forEach(([nodeId, blk]) => {
+                        const ops = Object.entries(blk?.operai || {})
+                            .map(([k, v]) => `${k}=${v?.up ? 'UP' : 'DOWN'}`)
+                            .join(' ');
+                        newLogs.push({
+                            type: blk?.ok === false ? 'watchdog' : 'neon_sniper',
+                            text: `[${nodeId.toUpperCase()}] ${blk?.ok === false ? 'OFFLINE' : 'ONLINE'}${ops ? ` | ${ops}` : blk?.ruolo ? ` | ${blk.ruolo}` : ''}`
+                        });
+                    });
+                }
+
+                setLogs((prev) => prev.slice(-40).concat(newLogs));
             })
-            .catch(function(err) {
-                console.warn('DenaroMachine: live fetch failed, using cached data.', err);
+            .catch((err) => {
+                console.warn('MoneyCockpit: live operai.json fetch failed, using cached snapshot.', err);
                 setLiveOk(false);
+                setLogs((prev) => prev.slice(-40).concat([
+                    { type: 'watchdog', text: `[TELEMETRY] operai.json unreachable (${String(err)}), showing cached topology` }
+                ]));
             })
-            .finally(function() {
-                setTimeout(() => setIsRefreshing(false), 500);
+            .finally(() => {
+                setTimeout(() => setIsRefreshing(false), 450);
             });
     }, []);
 
-    // Boot: animazione log iniziali
-    useEffect(function() {
+    // Boot log sequence + initial live fetch
+    useEffect(() => {
         let idx = 0;
-        const timer = setInterval(function() {
-            if (idx < LOG_POOL.length) {
-                const entry = LOG_POOL[idx];
-                setLogs(function(prev) { return prev.concat([entry]); });
+        const timer = setInterval(() => {
+            if (idx < BOOT_LOGS.length) {
+                const entry = BOOT_LOGS[idx];
+                setLogs((prev) => prev.concat([entry]));
                 idx++;
             } else {
                 clearInterval(timer);
-                fetchLiveStats();
+                fetchLiveTelemetry(false);
             }
-        }, 200);
-        return function() { clearInterval(timer); };
-    }, [fetchLiveStats]);
+        }, 180);
+        return () => clearInterval(timer);
+    }, [fetchLiveTelemetry]);
 
-    // Refresh periodico ogni 5 minuti
-    useEffect(function() {
-        const interval = setInterval(fetchLiveStats, REFRESH_INTERVAL_MS);
-        return function() { clearInterval(interval); };
-    }, [fetchLiveStats]);
+    // Periodic refresh every 60s
+    useEffect(() => {
+        const interval = setInterval(() => fetchLiveTelemetry(false), REFRESH_INTERVAL_MS);
+        return () => clearInterval(interval);
+    }, [fetchLiveTelemetry]);
 
-    // Auto-scroll terminale
-    useEffect(function() {
+    // Auto-scroll terminal
+    useEffect(() => {
         if (bodyRef.current) {
             bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
         }
     }, [logs]);
 
-    // Inject market event (demo interattivo)
-    function inject(ev) {
+    function runInspector(item) {
         if (busy) return;
+        setActiveInspectorKey(item.key);
+        if (item.isProbe) {
+            fetchLiveTelemetry(true);
+            setTimeout(() => setActiveInspectorKey(null), 700);
+            return;
+        }
         setBusy(true);
-        setActiveEventKey(ev.key);
-
         let idx = 0;
-        const logType = ev.key === 'crash' ? 'watchdog' : ev.key === 'sol' ? 'zero_oom' : ev.key === 'ada' ? 'micro_spread' : 'neon_sniper';
-        const timer = setInterval(function() {
-            if (idx < ev.logs.length) {
-                const entry = { type: logType, text: ev.logs[idx] };
-                setLogs(function(prev) { return prev.slice(-40).concat([entry]); });
+        const logType = item.key === 'gate' ? 'zero_oom' : item.key === 'costs' ? 'micro_spread' : 'neon_sniper';
+        const timer = setInterval(() => {
+            if (idx < item.logs.length) {
+                const entry = { type: logType, text: item.logs[idx] };
+                setLogs((prev) => prev.slice(-40).concat([entry]));
                 idx++;
             } else {
                 clearInterval(timer);
-                if (ev.delta !== 0) setProfit(function(p) { return parseFloat((p + ev.delta).toFixed(2)); });
-                setTrades(function(n) { return n + 1; });
                 setBusy(false);
-                setTimeout(function() { setActiveEventKey(null); }, 600);
+                setTimeout(() => setActiveInspectorKey(null), 500);
             }
-        }, 320);
+        }, 260);
     }
 
-    const badge = t('denaro_machine', 'badge');
-    const rawTitle = t('denaro_machine', 'title') || 'Denaro Fleet';
-    const cleanTitle = rawTitle.replace(/\s*\(v6 Predictive\)/i, '');
+    // Derived live metrics from operai.json
+    const nodiMap = telemetry?.nodi || FALLBACK_TELEMETRY.nodi;
+    const orderedNodeKeys = [
+        ...NODE_ORDER.filter((id) => id in nodiMap),
+        ...Object.keys(nodiMap).filter((id) => !NODE_ORDER.includes(id))
+    ];
+    const nodesTotal = orderedNodeKeys.length;
+    const nodesUp = orderedNodeKeys.filter((id) => nodiMap[id]?.ok !== false).length;
+
+    const workersUp = telemetry?.riepilogo?.su ?? 13;
+    const workersTotal = telemetry?.riepilogo?.attesi ?? 14;
+    const workersPct = workersTotal > 0 ? Math.round((workersUp / workersTotal) * 100) : 0;
+    const probeSec = typeof telemetry?.durata_s === 'number' ? telemetry.durata_s.toFixed(1) : '2.4';
+
+    const statusHeadline = !liveOk
+        ? copy.statusCached
+        : workersUp === workersTotal
+            ? copy.statusLive
+            : copy.statusDegraded;
+
+    const badge = t('denaro_machine', 'badge') || 'Money & Cyberdesk';
+    const title = t('denaro_machine', 'title') || "Money & Biondo's LAB";
     const subtitle = t('denaro_machine', 'subtitle');
-    const labelProfit = t('denaro_machine', 'stats_profit');
-    const labelTrades = t('denaro_machine', 'stats_trades');
-    const labelWinrate = t('denaro_machine', 'stats_winrate');
-    const labelStatus = t('denaro_machine', 'stats_status');
-    const statusOk = t('denaro_machine', 'status_operational');
-    const nuvolaDesc = t('denaro_machine', 'nuvola_node_desc') || t('denaro_machine', 'zero_oom_desc');
-    const marcodg1Desc = t('denaro_machine', 'marcodg1_node_desc') || t('denaro_machine', 'neon_sniper_desc');
-    const microSpreadDesc = t('denaro_machine', 'micro_spread_desc');
 
     return (
-        <section className="dm-section" id="denaro">
+        <section className="dm-section" id="money">
+            <span id="denaro" style={{ position: 'absolute', top: 0 }} aria-hidden="true" />
             <div className="dm-ambient-glow dm-glow-cyan" aria-hidden="true"></div>
             <div className="dm-ambient-glow dm-glow-emerald" aria-hidden="true"></div>
 
             <div className="dm-container">
                 <div className="dm-showcase-shell">
 
-                    {/* --- Top Header Elegante --- */}
+                    {/* --- Header --- */}
                     <div className="dm-header">
                         <div className="dm-eyebrow-row">
                             <span className="dm-badge">
@@ -325,7 +570,7 @@ export default function DenaroMachine() {
                                 <button
                                     type="button"
                                     className={'dm-sync-btn' + (isRefreshing ? ' is-spinning' : '')}
-                                    onClick={fetchLiveStats}
+                                    onClick={() => fetchLiveTelemetry(true)}
                                     title={copy.refreshBtn}
                                     aria-label={copy.refreshBtn}
                                 >
@@ -336,7 +581,7 @@ export default function DenaroMachine() {
 
                         <div className="dm-title-row">
                             <h2 className="dm-title">
-                                <span className="dm-title-main">{cleanTitle}</span>
+                                <span className="dm-title-main">{title}</span>
                                 <span className="dm-version-pill">{copy.versionTag}</span>
                             </h2>
                         </div>
@@ -345,78 +590,106 @@ export default function DenaroMachine() {
 
                         <div className="dm-header-actions">
                             <a
-                                href="https://web.grivetto.eu"
+                                href="https://web.grivetto.eu/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="dm-action-btn dm-action-primary"
                             >
                                 <span className="dm-action-led"></span>
-                                <span>{copy.openApp}</span>
+                                <span>{copy.openCyberdesk}</span>
                                 <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M7 13L13 7M13 7H8M13 7V12" />
                                 </svg>
                             </a>
 
                             <a
-                                href="https://github.com/grivetto/money"
+                                href="https://web.grivetto.eu/lab.html"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="dm-action-btn dm-action-secondary"
                             >
-                                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
-                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
-                                </svg>
-                                <span>{copy.githubRepo}</span>
+                                <span>📡</span>
+                                <span>{copy.openLab}</span>
+                            </a>
+
+                            <a
+                                href="https://eurobet.grivetto.eu/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="dm-action-btn dm-action-secondary"
+                            >
+                                <span>🎯</span>
+                                <span>{copy.openEurobet}</span>
                             </a>
                         </div>
                     </div>
 
-                    {/* --- KPI Metrics Grid Istituzionale --- */}
+                    {/* --- Real KPI Metrics Grid (powered by operai.json) --- */}
                     <div className="dm-stats">
-                        {/* Rendimento / Profitto */}
+                        {/* 1. Fleet Nodes */}
                         <div className="dm-stat dm-stat-profit">
                             <div className="dm-stat-head">
-                                <span className="dm-stat-label">{labelProfit}</span>
+                                <span className="dm-stat-label">{copy.kpiNodes}</span>
                                 <span className="dm-stat-icon dm-icon-emerald" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                                        <polyline points="17 6 23 6 23 12"></polyline>
+                                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
                                     </svg>
                                 </span>
                             </div>
                             <div className="dm-stat-value-row">
-                                <span className="dm-stat-value dm-green">+&euro;{profit.toFixed(2)}</span>
-                                {capital !== null && (
-                                    <span className="dm-capital-pill">
-                                        {copy.capitalPrefix}: &euro;{capital.toFixed(2)}
-                                    </span>
-                                )}
+                                <span className="dm-stat-value dm-green">{nodesUp}/{nodesTotal}</span>
+                                <span className="dm-capital-pill">Tailscale Mesh</span>
                             </div>
-                            <span className="dm-stat-caption">{copy.profitSub}</span>
+                            <span className="dm-stat-caption">{copy.kpiNodesSub}</span>
                         </div>
 
-                        {/* Operazioni / Trades */}
-                        <div className="dm-stat dm-stat-trades">
-                            <div className="dm-stat-head">
-                                <span className="dm-stat-label">{labelTrades}</span>
-                                <span className="dm-stat-icon dm-icon-cyan" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                                    </svg>
-                                </span>
-                            </div>
-                            <div className="dm-stat-value-row">
-                                <span className="dm-stat-value">{trades}</span>
-                                <span className="dm-micro-tag">SPOT / GRID</span>
-                            </div>
-                            <span className="dm-stat-caption">{copy.tradesSub}</span>
-                        </div>
-
-                        {/* Tasso di Successo / Win Rate */}
+                        {/* 2. Active Workers */}
                         <div className="dm-stat dm-stat-winrate">
                             <div className="dm-stat-head">
-                                <span className="dm-stat-label">{labelWinrate}</span>
+                                <span className="dm-stat-label">{copy.kpiWorkers}</span>
                                 <span className="dm-stat-icon dm-icon-purple" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div className="dm-stat-value-row">
+                                <span className="dm-stat-value">{workersUp}/{workersTotal}</span>
+                                <div className="dm-progress-track" aria-hidden="true">
+                                    <div
+                                        className="dm-progress-fill"
+                                        style={{ width: `${Math.min(100, Math.max(10, workersPct))}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                            <span className="dm-stat-caption">{copy.kpiWorkersSub}</span>
+                        </div>
+
+                        {/* 3. Money Quantitative Gate */}
+                        <div className="dm-stat dm-stat-trades">
+                            <div className="dm-stat-head">
+                                <span className="dm-stat-label">{copy.kpiGate}</span>
+                                <span className="dm-stat-icon dm-icon-cyan" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div className="dm-stat-value-row">
+                                <span className="dm-stat-value">{copy.kpiGateVal}</span>
+                                <span className="dm-micro-tag">OKX EEA</span>
+                            </div>
+                            <span className="dm-stat-caption">{copy.kpiGateSub}</span>
+                        </div>
+
+                        {/* 4. Cyberdesk Link Status */}
+                        <div className="dm-stat dm-stat-health">
+                            <div className="dm-stat-head">
+                                <span className="dm-stat-label">{copy.kpiStatus}</span>
+                                <span className="dm-stat-icon dm-icon-emerald" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                         <circle cx="12" cy="12" r="10"></circle>
                                         <path d="M12 6v6l4 2"></path>
@@ -424,39 +697,19 @@ export default function DenaroMachine() {
                                 </span>
                             </div>
                             <div className="dm-stat-value-row">
-                                <span className="dm-stat-value">{winRate}%</span>
-                                <div className="dm-progress-track" aria-hidden="true">
-                                    <div
-                                        className="dm-progress-fill"
-                                        style={{ width: `${Math.min(100, Math.max(14, winRate))}%` }}
-                                    ></div>
-                                </div>
-                            </div>
-                            <span className="dm-stat-caption">{copy.winrateSub}</span>
-                        </div>
-
-                        {/* Stato Flotta */}
-                        <div className="dm-stat dm-stat-health">
-                            <div className="dm-stat-head">
-                                <span className="dm-stat-label">{labelStatus}</span>
-                                <span className="dm-stat-icon dm-icon-emerald" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    </svg>
-                                </span>
-                            </div>
-                            <div className="dm-stat-value-row">
                                 <span className="dm-stat-value dm-status-val dm-green">
                                     <span className={'dm-led' + (liveOk ? '' : ' dm-led-warn')}></span>
-                                    {copy.statusHeadline}
+                                    {statusHeadline}
                                 </span>
                             </div>
-                            <span className="dm-stat-caption">{statusOk}</span>
+                            <span className="dm-stat-caption">
+                                {copy.probePrefix} {probeSec}s · agents.grivetto.eu
+                            </span>
                         </div>
                     </div>
 
                     {/* --- Mobile Cockpit View Switcher (visible only <= 768px) --- */}
-                    <div className="dm-mobile-switcher" role="tablist" aria-label="Denaro Cockpit Views">
+                    <div className="dm-mobile-switcher" role="tablist" aria-label="Money Cockpit Views">
                         <button
                             type="button"
                             role="tab"
@@ -489,10 +742,10 @@ export default function DenaroMachine() {
                         </button>
                     </div>
 
-                    {/* --- Cockpit Unificato (Side-by-Side su Desktop, Tabbed su Mobile) --- */}
+                    {/* --- Unified Cockpit --- */}
                     <div className={`dm-cockpit-grid dm-mobile-view-${mobileTab}`}>
 
-                        {/* COLONNA SINISTRA: Live Web App Studio */}
+                        {/* LEFT COLUMN: Live Multi-App Browser + Working URLs Directory */}
                         <div className="dm-cockpit-col dm-cockpit-left">
                             <div className="dm-panel-header">
                                 <span className="dm-panel-title">
@@ -500,6 +753,24 @@ export default function DenaroMachine() {
                                     {copy.webAppTitle}
                                 </span>
                                 <span className="dm-panel-sub">{copy.webAppSubtitle}</span>
+                            </div>
+
+                            <div className="dm-preview-tabs" role="tablist" aria-label="Live endpoints preview">
+                                {PREVIEW_SITES.map((site) => (
+                                    <button
+                                        key={site.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activePreviewId === site.id}
+                                        className={'dm-preview-tab' + (activePreviewId === site.id ? ' is-active' : '')}
+                                        onClick={() => {
+                                            setActivePreviewId(site.id);
+                                            setIframeInteractive(false);
+                                        }}
+                                    >
+                                        {site.label}
+                                    </button>
+                                ))}
                             </div>
 
                             <div className="dm-webapp-preview">
@@ -511,19 +782,23 @@ export default function DenaroMachine() {
                                     </div>
 
                                     <a
-                                        href="https://web.grivetto.eu"
+                                        href={activePreview.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="dm-browser-url"
-                                        title="web.grivetto.eu/live-telemetry"
+                                        title={activePreview.url}
                                     >
                                         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="dm-lock-icon">
                                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                                         </svg>
-                                        <span className="dm-url-domain">web.grivetto.eu</span>
-                                        <span className="dm-url-divider">/</span>
-                                        <span className="dm-url-path">live-telemetry</span>
+                                        <span className="dm-url-domain">{activePreview.domain}</span>
+                                        {activePreview.path && (
+                                            <>
+                                                <span className="dm-url-divider">/</span>
+                                                <span className="dm-url-path">{activePreview.path}</span>
+                                            </>
+                                        )}
                                     </a>
 
                                     <div className="dm-browser-actions">
@@ -537,21 +812,23 @@ export default function DenaroMachine() {
                                             </button>
                                         )}
                                         <a
-                                            href="https://web.grivetto.eu"
+                                            href={activePreview.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="dm-browser-btn dm-browser-btn-accent"
-                                            title={copy.openApp}
+                                            title={activePreview.url}
                                         >
                                             <span>↗</span>
                                         </a>
                                     </div>
                                 </div>
+
                                 <div className={'dm-iframe-stage' + (iframeInteractive ? ' is-interactive' : '')}>
                                     <iframe
-                                        src="https://web.grivetto.eu"
+                                        key={activePreview.url}
+                                        src={activePreview.url}
                                         className="dm-iframe"
-                                        title="Denaro Web App"
+                                        title={activePreview.label}
                                         loading="lazy"
                                     ></iframe>
                                     {!iframeInteractive && (
@@ -570,12 +847,41 @@ export default function DenaroMachine() {
                                     )}
                                 </div>
                             </div>
+
+                            {/* Working URLs & Access Directory */}
+                            <div className="dm-endpoints-strip">
+                                <div className="dm-panel-header dm-endpoints-head">
+                                    <span className="dm-panel-title">
+                                        <span className="dm-panel-dot dm-dot-cyan"></span>
+                                        {copy.ecosystemTitle}
+                                    </span>
+                                </div>
+                                <div className="dm-endpoints-grid">
+                                    {ECOSYSTEM_LINKS.map((ep) => (
+                                        <a
+                                            key={ep.url}
+                                            href={ep.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={'dm-endpoint-item' + (ep.access === 'otp' ? ' is-otp' : '')}
+                                        >
+                                            <span className="dm-ep-main">
+                                                <span className="dm-ep-host">{ep.label}</span>
+                                                <span className="dm-ep-desc">{copy[ep.descKey]}</span>
+                                            </span>
+                                            <span className={'dm-ep-badge ' + (ep.access === 'otp' ? 'is-otp' : 'is-public')}>
+                                                {ep.access === 'otp' ? copy.otpBadge : copy.publicBadge}
+                                            </span>
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
 
-                        {/* COLONNA DESTRA: Engine Console (Nodi + Simulatore + Terminale) */}
+                        {/* RIGHT COLUMN: 5 Real Fleet Nodes + Money Architecture Inspector + Live Terminal */}
                         <div className="dm-cockpit-col dm-cockpit-right">
 
-                            {/* 1. Nodi Distribuiti */}
+                            {/* 1. Real Distributed Nodes (from operai.json) */}
                             <div className="dm-cockpit-block dm-nodes-block">
                                 <div className="dm-panel-header">
                                     <span className="dm-panel-title">
@@ -584,75 +890,86 @@ export default function DenaroMachine() {
                                     </span>
                                 </div>
 
-                                <div className="dm-nodes-layout">
-                                    <div className="dm-node dm-node-emerald">
-                                        <div className="dm-node-top">
-                                            <span className="dm-led"></span>
-                                            <strong>Node Nuvola (mc2)</strong>
-                                            <span className="dm-chip dm-chip-emerald">Kraken</span>
-                                        </div>
-                                        <p>{nuvolaDesc}</p>
-                                        <div className="dm-node-meta">
-                                            <span>Orchestrator • DCA Grid</span>
-                                            <span className="dm-node-ping">42ms</span>
-                                        </div>
-                                    </div>
+                                <div className="dm-nodes-layout dm-nodes-five">
+                                    {orderedNodeKeys.map((nodeId) => {
+                                        const blk = nodiMap[nodeId] || {};
+                                        const isUp = blk.ok !== false;
+                                        const ops = blk.operai || {};
+                                        const presentOps = WORKER_ORDER.filter((op) => op in ops);
+                                        const accentClass = nodeId === 'andromeda'
+                                            ? 'dm-node-purple'
+                                            : isUp
+                                                ? 'dm-node-emerald'
+                                                : 'dm-node-cyan';
 
-                                    <div className="dm-node dm-node-cyan">
-                                        <div className="dm-node-top">
-                                            <span className="dm-led dm-blue"></span>
-                                            <strong>Node MARCODG1</strong>
-                                            <span className="dm-chip dm-chip-cyan">OKX/Binance</span>
-                                        </div>
-                                        <p>{marcodg1Desc}</p>
-                                        <div className="dm-node-meta">
-                                            <span>Dump Guard • Scaled Risk</span>
-                                            <span className="dm-node-ping">38ms</span>
-                                        </div>
-                                    </div>
+                                        return (
+                                            <div key={nodeId} className={`dm-node ${accentClass}` + (!isUp ? ' dm-node-offline' : '')}>
+                                                <div className="dm-node-top">
+                                                    <span className={'dm-led' + (!isUp ? ' dm-led-warn' : nodeId === 'andromeda' ? ' dm-purple' : '')}></span>
+                                                    <strong>{nodeId.toUpperCase()}</strong>
+                                                    <span className={'dm-chip ' + (nodeId === 'andromeda' ? 'dm-chip-purple' : isUp ? 'dm-chip-emerald' : 'dm-chip-cyan')}>
+                                                        {nodeId === 'andromeda' ? copy.regiaTag : isUp ? 'ONLINE' : 'OFFLINE'}
+                                                    </span>
+                                                </div>
 
-                                    <div className="dm-node dm-node-purple">
-                                        <div className="dm-node-top">
-                                            <span className="dm-led dm-purple"></span>
-                                            <strong>Fleet Manager</strong>
-                                            <span className="dm-chip dm-chip-purple">Multi-Sync</span>
-                                        </div>
-                                        <p>{microSpreadDesc}</p>
-                                        <div className="dm-node-meta">
-                                            <span>Cross-Exchange Spread</span>
-                                            <span className="dm-node-ping">Active</span>
-                                        </div>
-                                    </div>
+                                                <p className="dm-node-role-text">{roles[nodeId] || blk.ruolo || 'Node'}</p>
+
+                                                <div className="dm-worker-chips">
+                                                    {presentOps.length > 0 ? (
+                                                        presentOps.map((op) => {
+                                                            const st = ops[op];
+                                                            const opUp = Boolean(st?.up);
+                                                            return (
+                                                                <span
+                                                                    key={op}
+                                                                    className={'dm-worker-chip ' + (opUp ? 'is-up' : 'is-down')}
+                                                                    title={st?.dettaglio || `${op}: ${opUp ? 'active' : 'inactive'}`}
+                                                                >
+                                                                    <span>{WORKER_ICONS[op] || '•'}</span>
+                                                                    <span>{op}</span>
+                                                                </span>
+                                                            );
+                                                        })
+                                                    ) : (
+                                                        <span className="dm-worker-chip is-regia">
+                                                            <span>🧭</span>
+                                                            <span>{blk.ruolo || 'regia'}</span>
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
                             </div>
 
-                            {/* 2. Simulatore Scenari */}
+                            {/* 2. Money Architecture Inspector */}
                             <div className="dm-cockpit-block dm-sim-block">
                                 <div className="dm-simulator-strip">
                                     <div className="dm-sim-info">
                                         <span className="dm-sim-title">
-                                            <span className="dm-sim-sparkle">✨</span>
-                                            {copy.simulateTitle}
+                                            <span className="dm-sim-sparkle">✦</span>
+                                            {copy.inspectTitle}
                                         </span>
-                                        <span className="dm-sim-hint">{copy.simulateHint}</span>
+                                        <span className="dm-sim-hint">{copy.inspectHint}</span>
                                     </div>
 
                                     <div className="dm-events-grid-compact">
-                                        {EVENTS.map(function(ev) {
-                                            const isRunning = activeEventKey === ev.key;
+                                        {INSPECTORS.map((item) => {
+                                            const isRunning = activeInspectorKey === item.key;
                                             return (
                                                 <button
-                                                    key={ev.key}
+                                                    key={item.key}
                                                     type="button"
-                                                    className={'dm-btn dm-btn-' + ev.color + (isRunning ? ' is-active' : '')}
-                                                    onClick={function() { inject(ev); }}
-                                                    disabled={busy}
+                                                    className={'dm-btn dm-btn-' + item.color + (isRunning ? ' is-active' : '')}
+                                                    onClick={() => runInspector(item)}
+                                                    disabled={busy && !item.isProbe}
                                                 >
                                                     <span className="dm-btn-left">
-                                                        <span className="dm-btn-icon">{ev.icon}</span>
-                                                        <span className="dm-btn-text">{ev.label}</span>
+                                                        <span className="dm-btn-icon">{item.icon}</span>
+                                                        <span className="dm-btn-text">{item.label[language] || item.label.en}</span>
                                                     </span>
-                                                    <span className="dm-btn-delta">{ev.badge}</span>
+                                                    <span className="dm-btn-delta">{item.badge}</span>
                                                 </button>
                                             );
                                         })}
@@ -660,7 +977,7 @@ export default function DenaroMachine() {
                                 </div>
                             </div>
 
-                            {/* 3. Terminale Streaming */}
+                            {/* 3. Live Telemetry Terminal */}
                             <div className="dm-cockpit-block dm-terminal-block">
                                 <div className="dm-terminal">
                                     <div className="dm-term-bar">
@@ -669,7 +986,7 @@ export default function DenaroMachine() {
                                             <span className="dm-dot yellow"></span>
                                             <span className="dm-dot green"></span>
                                         </div>
-                                        <span className="dm-term-title">denaro_trading_core.log</span>
+                                        <span className="dm-term-title">money_cyberdesk.log</span>
                                         <span className="dm-term-stream">
                                             <span className="dm-stream-dot"></span>
                                             {copy.streamBadge}
@@ -677,7 +994,7 @@ export default function DenaroMachine() {
                                     </div>
 
                                     <div className="dm-term-body" ref={bodyRef}>
-                                        {logs.map(function(log, i) {
+                                        {logs.map((log, i) => {
                                             const parsed = parseLogEntry(log.text);
                                             return (
                                                 <div key={i} className={'dm-log dm-log-' + log.type}>
@@ -688,7 +1005,7 @@ export default function DenaroMachine() {
                                             );
                                         })}
                                         <div className="dm-cursor-line">
-                                            <span className="dm-prompt">fleet@denaro-v6:~$</span>
+                                            <span className="dm-prompt">sergio@biondo-lab:~$</span>
                                             <span className="dm-cursor">&#9608;</span>
                                         </div>
                                     </div>
