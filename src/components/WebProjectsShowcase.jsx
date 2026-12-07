@@ -7,7 +7,7 @@ const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
         id: 'du_cesari',
-        title: 'Dù Cesari',
+        title: 'Dù Cesari — Redesign',
         icon: '🍷',
         category: 'business',
         badge: 'Cloud Run',
@@ -15,10 +15,26 @@ const PROJECTS_DATA = [
         url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
         featured: true,
         desc: {
-            it: 'Trattoria romana dal 2013: tre sedi tra Torino e Lissone, menù tradizionale ed eventi',
-            en: 'Authentic Roman trattoria since 2013: three locations in Turin & Lissone, menu and events',
-            es: 'Trattoria romana auténtica desde 2013: tres sedes en Turín y Lissone, menú y eventos',
-            th: 'ร้านอาหารโรมันแท้ตั้งแต่ปี 2013 สามสาขาในตูรินและลิสโซเน เมนูดั้งเดิมและอีเวนต์'
+            it: 'Proposta redesign trattoria romana: tre sedi tra Torino e Lissone, menù, chef ed eventi',
+            en: 'Roman trattoria redesign proposal: three locations in Turin & Lissone, menu, chef & events',
+            es: 'Propuesta redesign trattoria romana: tres sedes en Turín y Lissone, menú, chef y eventos',
+            th: 'ดีไซน์ใหม่ร้านอาหารโรมัน สามสาขาในตูรินและลิสโซเน เมนู เชฟ และอีเวนต์'
+        }
+    },
+    {
+        id: 'du_cesari_concept',
+        title: 'Dù Cesari — Dark & Gold',
+        icon: '🍝',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://ducesari-177793533760.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Seconda proposta concept dark & gold per la trattoria romana Dù Cesari (Torino e Lissone)',
+            en: 'Second dark & gold concept proposal for Roman trattoria Dù Cesari (Turin & Lissone)',
+            es: 'Segunda propuesta concept dark & gold para la trattoria romana Dù Cesari (Turín y Lissone)',
+            th: 'แนวคิดดีไซน์โทน Dark & Gold ชุดที่สองสำหรับร้านอาหารโรมัน Dù Cesari'
         }
     },
     {
