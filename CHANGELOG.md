@@ -1,3 +1,7 @@
+## [1.3.37] - 2026-12-08
+### Added
+- Added **Dù Cesari** (`https://ducesari-redesign-1001602950918.europe-west8.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).
+
 ## [1.3.36] - 2026-12-06
 ### Changed
 - Replaced outdated "Denaro Fleet (v6 Predictive)" section with the current **Money & Biondo's LAB** cockpit (`#money`, preserving `#denaro` anchor alias).

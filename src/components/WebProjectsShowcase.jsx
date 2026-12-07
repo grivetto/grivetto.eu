@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
+        id: 'du_cesari',
+        title: 'Dù Cesari',
+        icon: '🍷',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
+        featured: true,
+        desc: {
+            it: 'Trattoria romana dal 2013: tre sedi tra Torino e Lissone, menù tradizionale ed eventi',
+            en: 'Authentic Roman trattoria since 2013: three locations in Turin & Lissone, menu and events',
+            es: 'Trattoria romana auténtica desde 2013: tres sedes en Turín y Lissone, menú y eventos',
+            th: 'ร้านอาหารโรมันแท้ตั้งแต่ปี 2013 สามสาขาในตูรินและลิสโซเน เมนูดั้งเดิมและอีเวนต์'
+        }
+    },
+    {
         id: 'biondos_lab',
         title: "Biondo's LAB (Money)",
         icon: '⚡',
