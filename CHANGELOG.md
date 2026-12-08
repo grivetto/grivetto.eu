@@ -1,3 +1,7 @@
+## [1.3.43] - 2026-12-08
+### Added
+- Added **Campanella — Delivery** (`https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).
+
 ## [1.3.42] - 2026-12-08
 ### Added
 - Added **Namaste India — Delivery** (`https://namaste-india-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).
