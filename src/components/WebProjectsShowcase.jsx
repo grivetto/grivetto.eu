@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
+        id: 'ortiga_ristorante',
+        title: 'Ortiga — Ristorante Pizzeria',
+        icon: '🍕',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://ortiga-redesign-631255852704.europe-west8.run.app/',
+        featured: true,
+        desc: {
+            it: 'Pizza d’autore e cucina italiana contemporanea a Torino dal 2020: menù e specialità',
+            en: 'Artisanal pizza & contemporary Italian cuisine in Turin since 2020: menu & specialties',
+            es: 'Pizza de autor y cocina italiana contemporánea en Turín desde 2020: menú y especialidades',
+            th: 'พิซซ่าสูตรพิเศษและอาหารอิตาเลียนร่วมสมัยในตูรินตั้งแต่ปี 2020 เมนูและเมนูซิกเนเจอร์'
+        }
+    },
+    {
         id: 'namaste_ristorante',
         title: 'Namaste Ristorante',
         icon: '🍛',
