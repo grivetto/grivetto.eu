@@ -1,3 +1,7 @@
+## [1.3.39] - 2026-12-08
+### Added
+- Added **TeoriaB — Quiz Patente** (`https://teoriab-631255852704.europe-west8.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).
+
 ## [1.3.38] - 2026-12-08
 ### Added
 - Added second proposal **Dù Cesari — Dark & Gold** (`https://ducesari-177793533760.europe-west1.run.app/`) alongside **Dù Cesari — Redesign** in the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).

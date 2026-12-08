@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
+        id: 'teoriab',
+        title: 'TeoriaB — Quiz Patente',
+        icon: '🚗',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://teoriab-631255852704.europe-west8.run.app/',
+        featured: true,
+        desc: {
+            it: 'Simulatore esame teoria patente B: 30 domande in 20′, allenamento per argomento e ripasso errori',
+            en: 'Driving license B theory exam simulator: 30 questions in 20′, topic practice & mistake review',
+            es: 'Simulador examen teórico permiso B: 30 preguntas en 20′, práctica por temas y repaso de errores',
+            th: 'โปรแกรมจำลองสอบทฤษฎีใบขับขี่ B: 30 ข้อใน 20 นาที ฝึกตามหัวข้อและทบทวนข้อผิดพลาด'
+        }
+    },
+    {
         id: 'du_cesari',
         title: 'Dù Cesari — Redesign',
         icon: '🍷',
