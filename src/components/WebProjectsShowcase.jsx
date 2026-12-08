@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
+        id: 'namaste_ristorante',
+        title: 'Namaste Ristorante',
+        icon: '🍛',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+        featured: true,
+        desc: {
+            it: 'Cucina indiana autentica a Torino dal 2003: ricette di famiglia, forno tandoor e menù',
+            en: 'Authentic Indian cuisine in Turin since 2003: family recipes, tandoor oven & digital menu',
+            es: 'Cocina india auténtica en Turín desde 2003: recetas familiares, horno tandoor y menú',
+            th: 'อาหารอินเดียต้นตำรับในตูรินตั้งแต่ปี 2003 สูตรครอบครัว เตาแทนดูร์ และเมนูดิจิทัล'
+        }
+    },
+    {
         id: 'teoriab',
         title: 'TeoriaB — Quiz Patente',
         icon: '🚗',
