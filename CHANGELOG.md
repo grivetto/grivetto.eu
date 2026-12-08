@@ -1,3 +1,7 @@
+## [1.3.42] - 2026-12-08
+### Added
+- Added **Namaste India — Delivery** (`https://namaste-india-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).
+
 ## [1.3.41] - 2026-12-08
 ### Added
 - Added **Ortiga — Ristorante Pizzeria** (`https://ortiga-redesign-631255852704.europe-west8.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).

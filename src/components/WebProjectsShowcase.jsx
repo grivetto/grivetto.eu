@@ -6,6 +6,22 @@ import './WebProjectsShowcase.css';
 const PROJECTS_DATA = [
     // --- Money & Biondo's LAB Live Ecosystem ---
     {
+        id: 'namaste_india_delivery',
+        title: 'Namaste India — Delivery',
+        icon: '🛵',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Web app ordini a domicilio per Namaste Torino: curry, tandoori, naan, pagamenti e tracking',
+            en: 'Online delivery ordering web app for Namaste Turin: curry, tandoori, naan, checkout & tracking',
+            es: 'Web app de pedidos a domicilio para Namaste Turín: curry, tandoori, naan, pago y seguimiento',
+            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Namaste ตูริน แกง ทันดูรี นาน ชำระเงินและติดตามสถานะ'
+        }
+    },
+    {
         id: 'ortiga_ristorante',
         title: 'Ortiga — Ristorante Pizzeria',
         icon: '🍕',
