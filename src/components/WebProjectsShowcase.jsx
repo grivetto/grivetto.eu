@@ -5,8 +5,26 @@ import './WebProjectsShowcase.css';
 
 const PROJECTS_DATA = [
     // =========================================================================
-    // RISTORANTI — Pizzerie & Cucina Italiana (10)
+    // RISTORANTI — Pizzerie & Cucina Italiana (11)
     // =========================================================================
+    {
+        id: 'radice_torino',
+        title: 'RADICE — Fine Dining',
+        icon: '🌿',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://radice-631255852704.europe-west8.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Cucina italiana contemporanea a Torino: percorso in sette portate, materia prima piemontese e 22 coperti',
+            en: 'Contemporary Italian fine dining in Turin: seven-course tasting menu, Piedmontese ingredients & 22 seats',
+            es: 'Alta cocina italiana contemporánea en Turín: menú degustación de siete tiempos y 22 cubiertos',
+            th: 'ไฟน์ไดนิ่งอาหารอิตาเลียนร่วมสมัยในตูริน คอร์ส 7 จาน วัตถุดิบพีดมอนต์ และห้องอาหาร 22 ที่นั่ง'
+        }
+    },
     {
         id: 'da_pecchia',
         title: 'Da Pecchia',
@@ -138,7 +156,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
             en: 'Online delivery ordering web app for Pizza Kebab Campanella Turin: 39 pizzas in 3 sizes, kebab, tacos & kitchen KDS',

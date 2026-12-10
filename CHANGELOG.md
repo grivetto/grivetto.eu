@@ -1,3 +1,7 @@
+## [1.3.45] - 2026-12-11
+### Added
+- Added **RADICE — Fine Dining** (`https://radice-631255852704.europe-west8.run.app/`) to the **🍽️ Ristoranti** (`italiani`) section in `src/components/WebProjectsShowcase.jsx` (31 restaurant projects).
+
 ## [1.3.44] - 2026-12-10
 ### Added & Changed
 - Added a dedicated **🍽️ Ristoranti** category (`restaurants`) with cuisine sub-filters (`Pizzerie & Italiani`, `Indiani`, `Burger, Sushi & Mondo`, `Demo & AI`) in `src/components/WebProjectsShowcase.jsx` and `src/components/WebProjectsShowcase.css`.
