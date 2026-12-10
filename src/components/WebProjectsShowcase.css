@@ -489,6 +489,10 @@
     font-size: 0.82rem;
     border-radius: 12px;
   }
+
+  .wps-filter-tabs .wps-tab-btn:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 360px) {
@@ -498,5 +502,177 @@
 
   .wps-tab-btn {
     padding: 0.45rem 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Dedicated Restaurants Sub-Filters & Grouped Cuisine Sections
+   ========================================================================== */
+.wps-expand-wrapper {
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.wps-expand-btn-restaurants {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #b45309;
+}
+
+.modern-home.cyberpunk .wps-expand-btn-restaurants {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fbbf24;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.14);
+}
+
+.modern-home.cyberpunk .wps-expand-btn-restaurants:hover {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+}
+
+.wps-subfilter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.wps-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.72rem;
+  min-height: 36px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.65);
+  color: hsl(210, 20%, 35%);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wps-subtab-btn:hover {
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #92400e;
+}
+
+.wps-subtab-btn.active {
+  background: linear-gradient(135deg, #d97706, #ea580c);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+.modern-home.cyberpunk .wps-subfilter-tabs {
+  background: rgba(8, 13, 28, 0.72);
+  border-color: rgba(251, 191, 36, 0.22);
+}
+
+.modern-home.cyberpunk .wps-subtab-btn {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+.modern-home.cyberpunk .wps-subtab-btn:hover {
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+.modern-home.cyberpunk .wps-subtab-btn.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(234, 88, 12, 0.9));
+  border-color: #fbbf24;
+  color: #0b0f19;
+  font-weight: 700;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.35);
+}
+
+.modern-home.cyberpunk .wps-subtab-btn.active .wps-tab-count {
+  background: rgba(11, 15, 25, 0.22);
+  color: #0b0f19;
+}
+
+.wps-grouped-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.wps-group-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.wps-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.3);
+}
+
+.modern-home.cyberpunk .wps-group-heading {
+  border-bottom-color: rgba(0, 255, 255, 0.2);
+}
+
+.wps-group-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.wps-group-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: hsl(210, 25%, 28%);
+}
+
+.modern-home.cyberpunk .wps-group-title {
+  color: #fde68a;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+}
+
+.wps-group-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: hsl(210, 20%, 38%);
+}
+
+.modern-home.cyberpunk .wps-group-count {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+@media (max-width: 640px) {
+  .wps-subfilter-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.4rem;
+  }
+
+  .wps-subfilter-tabs .wps-subtab-btn:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .wps-subtab-btn {
+    min-height: 40px;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    border-radius: 10px;
   }
 }

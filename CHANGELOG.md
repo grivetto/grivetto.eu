@@ -1,3 +1,8 @@
+## [1.3.44] - 2026-12-10
+### Added & Changed
+- Added a dedicated **🍽️ Ristoranti** category (`restaurants`) with cuisine sub-filters (`Pizzerie & Italiani`, `Indiani`, `Burger, Sushi & Mondo`, `Demo & AI`) in `src/components/WebProjectsShowcase.jsx` and `src/components/WebProjectsShowcase.css`.
+- Added 18 new Cloud Run restaurant web apps (`da-pecchia`, `la-margherita`, `baita-dei-7-nani`, `da-irene`, `gandhi`, `shri-ganesh`, `zaika`, `jaipur`, `karmacola`, `taj-mahal`, `dawat`, `haveli`, `namaste-india`, `east-asian-kitchen`, `qualeaty`, `ritual-brasileiro`, `taiyo-sushi`, `rock-burger`) and gathered all 12 existing restaurant/food projects into the unified **Ristoranti (30)** section.
+
 ## [1.3.43] - 2026-12-08
 ### Added
 - Added **Campanella — Delivery** (`https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** showcase (`src/components/WebProjectsShowcase.jsx`).

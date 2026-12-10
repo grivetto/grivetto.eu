@@ -4,44 +4,85 @@ import { useLanguage } from '../contexts/LanguageContext';
 import './WebProjectsShowcase.css';
 
 const PROJECTS_DATA = [
-    // --- Money & Biondo's LAB Live Ecosystem ---
+    // =========================================================================
+    // RISTORANTI — Pizzerie & Cucina Italiana (10)
+    // =========================================================================
     {
-        id: 'campanella_delivery',
-        title: 'Campanella — Delivery',
-        icon: '🥙',
-        category: 'business',
+        id: 'da_pecchia',
+        title: 'Da Pecchia',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/',
+        url: 'https://da-pecchia-ytf6xys54q-ew.a.run.app/',
         featured: true,
+        defaultFeatured: true,
         desc: {
-            it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
-            en: 'Online delivery ordering web app for Pizza Kebab Campanella Turin: 39 pizzas in 3 sizes, kebab, tacos & kitchen KDS',
-            es: 'Web app de pedidos a domicilio para Pizza Kebab Campanella Turín: 39 pizzas en 3 tamaños, kebab, tacos y KDS cocina',
-            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Pizza Kebab Campanella ตูริน พิซซ่า 39 หน้า 3 ขนาด เคบับ ทาโก้ และระบบครัว KDS'
+            it: 'Da Pecchia Pizza e Sfizi (Via Genova 63, Torino): pizza a lunga lievitazione a domicilio',
+            en: 'Da Pecchia Pizza & Sfizi (Via Genova 63, Turin): long-fermentation pizza delivery app',
+            es: 'Da Pecchia Pizza y Sfizi (Via Genova 63, Turín): pizza de larga fermentación a domicilio',
+            th: 'Da Pecchia Pizza & Sfizi (ตูริน): เว็บแอปสั่งพิซซ่าแป้งหมักนานพร้อมจัดส่งถึงบ้าน'
         }
     },
     {
-        id: 'namaste_india_delivery',
-        title: 'Namaste India — Delivery',
-        icon: '🛵',
-        category: 'business',
+        id: 'la_margherita',
+        title: 'La Margherita',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
+        url: 'https://la-margherita-ytf6xys54q-ew.a.run.app/',
         featured: true,
         desc: {
-            it: 'Web app ordini a domicilio per Namaste Torino: curry, tandoori, naan, pagamenti e tracking',
-            en: 'Online delivery ordering web app for Namaste Turin: curry, tandoori, naan, checkout & tracking',
-            es: 'Web app de pedidos a domicilio para Namaste Turín: curry, tandoori, naan, pago y seguimiento',
-            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Namaste ตูริน แกง ทันดูรี นาน ชำระเงินและติดตามสถานะ'
+            it: 'Pizzeria La Margherita (Via Vespucci 53/D, Crocetta): ordini online e consegna diretta',
+            en: 'Pizzeria La Margherita (Crocetta, Turin): online pizza ordering & direct courier delivery',
+            es: 'Pizzeria La Margherita (Crocetta, Turín): pedidos online de pizza y entrega directa',
+            th: 'Pizzeria La Margherita (โครเชตตา ตูริน): สั่งพิซซ่าออนไลน์และจัดส่งโดยตรง'
+        }
+    },
+    {
+        id: 'baita_7_nani',
+        title: 'Baita dei 7 Nani',
+        icon: '🥘',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://baita-dei-7-nani-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Via Andrea Doria 5, Torino Centro: cucina piemontese, paste fresche e brasati a domicilio',
+            en: 'Via Andrea Doria 5, Downtown Turin: Piedmontese cuisine, fresh pasta & braised dishes delivery',
+            es: 'Via Andrea Doria 5, Turín Centro: cocina piamontesa, pastas frescas y estofados a domicilio',
+            th: 'ร้านอาหารพื้นเมืองพีดมอนต์ใจกลางตูริน พาสต้าเส้นสดและเนื้อตุ๋นพร้อมบริการเดลิเวอรี'
+        }
+    },
+    {
+        id: 'da_irene',
+        title: 'Da Irene',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://da-irene-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Pizzeria Da Irene a Torino: pizza a lunga lievitazione, vassoio online e consegna calda',
+            en: 'Pizzeria Da Irene in Turin: long-fermentation pizza, online tray & hot home delivery',
+            es: 'Pizzeria Da Irene en Turín: pizza de larga fermentación, pedido online y entrega caliente',
+            th: 'Pizzeria Da Irene ตูริน: พิซซ่าแป้งหมักนาน สั่งออนไลน์และจัดส่งร้อนถึงบ้าน'
         }
     },
     {
         id: 'ortiga_ristorante',
         title: 'Ortiga — Ristorante Pizzeria',
         icon: '🍕',
-        category: 'business',
+        category: 'restaurants',
+        subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
         url: 'https://ortiga-redesign-631255852704.europe-west8.run.app/',
@@ -54,42 +95,11 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'namaste_ristorante',
-        title: 'Namaste Ristorante',
-        icon: '🍛',
-        category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
-        featured: true,
-        desc: {
-            it: 'Cucina indiana autentica a Torino dal 2003: ricette di famiglia, forno tandoor e menù',
-            en: 'Authentic Indian cuisine in Turin since 2003: family recipes, tandoor oven & digital menu',
-            es: 'Cocina india auténtica en Turín desde 2003: recetas familiares, horno tandoor y menú',
-            th: 'อาหารอินเดียต้นตำรับในตูรินตั้งแต่ปี 2003 สูตรครอบครัว เตาแทนดูร์ และเมนูดิจิทัล'
-        }
-    },
-    {
-        id: 'teoriab',
-        title: 'TeoriaB — Quiz Patente',
-        icon: '🚗',
-        category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://teoriab-631255852704.europe-west8.run.app/',
-        featured: true,
-        desc: {
-            it: 'Simulatore esame teoria patente B: 30 domande in 20′, allenamento per argomento e ripasso errori',
-            en: 'Driving license B theory exam simulator: 30 questions in 20′, topic practice & mistake review',
-            es: 'Simulador examen teórico permiso B: 30 preguntas en 20′, práctica por temas y repaso de errores',
-            th: 'โปรแกรมจำลองสอบทฤษฎีใบขับขี่ B: 30 ข้อใน 20 นาที ฝึกตามหัวข้อและทบทวนข้อผิดพลาด'
-        }
-    },
-    {
         id: 'du_cesari',
         title: 'Dù Cesari — Redesign',
         icon: '🍷',
-        category: 'business',
+        category: 'restaurants',
+        subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
         url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
@@ -105,7 +115,8 @@ const PROJECTS_DATA = [
         id: 'du_cesari_concept',
         title: 'Dù Cesari — Dark & Gold',
         icon: '🍝',
-        category: 'business',
+        category: 'restaurants',
+        subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
         url: 'https://ducesari-177793533760.europe-west1.run.app/',
@@ -118,6 +129,433 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'campanella_delivery',
+        title: 'Campanella — Delivery',
+        icon: '🥙',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
+            en: 'Online delivery ordering web app for Pizza Kebab Campanella Turin: 39 pizzas in 3 sizes, kebab, tacos & kitchen KDS',
+            es: 'Web app de pedidos a domicilio para Pizza Kebab Campanella Turín: 39 pizzas en 3 tamaños, kebab, tacos y KDS cocina',
+            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Pizza Kebab Campanella ตูริน พิซซ่า 39 หน้า 3 ขนาด เคบับ ทาโก้ และระบบครัว KDS'
+        }
+    },
+    {
+        id: 'pizza_da_omar',
+        title: 'Pizza da Omar',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://pizza-da-omar-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Ordini online pizza, tegamino e kebab a domicilio a Torino',
+            en: 'Online ordering for pizza, tegamino & kebab delivery in Turin',
+            es: 'Pedidos online de pizza, tegamino y kebab a domicilio en Turín',
+            th: 'สั่งพิซซ่าและเคบับออนไลน์พร้อมบริการจัดส่งในตูริน'
+        }
+    },
+    {
+        id: 'ristorante',
+        title: 'Ristorante Gourmet',
+        icon: '🍽️',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'Food',
+        badgeType: 'app',
+        url: 'https://grivetto.github.io/ristorante/',
+        featured: false,
+        desc: {
+            it: 'Esperienza culinaria, menù digitale e prenotazioni',
+            en: 'Culinary experience, digital menu & bookings',
+            es: 'Menú digital y experiencia gastronómica',
+            th: 'ประสบการณ์อาหาร เมนูดิจิทัล และการจอง'
+        }
+    },
+
+    // =========================================================================
+    // RISTORANTI — Indiani (11)
+    // =========================================================================
+    {
+        id: 'gandhi',
+        title: 'Gandhi',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://gandhi-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Gandhi Ristorante Indiano a Torino: curry, specialità tandoori e naan a domicilio',
+            en: 'Gandhi Indian Restaurant in Turin: curry, tandoori specialties & fresh naan delivery',
+            es: 'Gandhi Restaurante Indio en Turín: curry, especialidades tandoori y naan a domicilio',
+            th: 'ร้านอาหารอินเดีย Gandhi ตูริน: แกง ทันดูรี และแป้งนานอบสดส่งตรงถึงบ้าน'
+        }
+    },
+    {
+        id: 'shri_ganesh',
+        title: 'Shri Ganesh',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://shri-ganesh-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Shri Ganesh Torino: cucina indiana autentica a domicilio, curry speziati e forno tandoor',
+            en: 'Shri Ganesh Turin: authentic Indian home delivery, spiced curries & tandoor oven dishes',
+            es: 'Shri Ganesh Turín: cocina india auténtica a domicilio, currys especiados y horno tandoor',
+            th: 'Shri Ganesh ตูริน: อาหารอินเดียแท้เดลิเวอรี แกงเครื่องเทศและเมนูเตาทันดูร์'
+        }
+    },
+    {
+        id: 'zaika',
+        title: 'Zaika',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://zaika-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Zaika Ristorante Indiano a Torino: ordini online di curry, biryani, tandoori e pane naan',
+            en: 'Zaika Indian Restaurant in Turin: online ordering for curry, biryani, tandoori & naan',
+            es: 'Zaika Restaurante Indio en Turín: pedidos online de curry, biryani, tandoori y naan',
+            th: 'Zaika ร้านอาหารอินเดียตูริน: สั่งแกง ข้าวหมกบริยานี ทันดูรี และนานออนไลน์'
+        }
+    },
+    {
+        id: 'jaipur',
+        title: 'Jaipur',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://jaipur-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Jaipur Ristorante Indiano a Torino: sapori del Rajasthan, curry e tandoori a domicilio',
+            en: 'Jaipur Indian Restaurant in Turin: Rajasthan flavors, curries & tandoori delivery',
+            es: 'Jaipur Restaurante Indio en Turín: sabores de Rajastán, currys y tandoori a domicilio',
+            th: 'Jaipur ร้านอาหารอินเดียตูริน: รสชาติสไตล์ราชาสถาน แกงและทันดูรีเดลิเวอรี'
+        }
+    },
+    {
+        id: 'karmacola',
+        title: 'Karmacola',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://karmacola-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Karmacola Torino: cucina indiana contemporanea, curry aromatici e naan con consegna diretta',
+            en: 'Karmacola Turin: contemporary Indian kitchen, aromatic curries & naan direct delivery',
+            es: 'Karmacola Turín: cocina india contemporánea, currys aromáticos y naan con entrega directa',
+            th: 'Karmacola ตูริน: อาหารอินเดียร่วมสมัย แกงหอมกรุ่นและนานพร้อมจัดส่งโดยตรง'
+        }
+    },
+    {
+        id: 'taj_mahal',
+        title: 'Taj Mahal',
+        icon: '🕌',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://taj-mahal-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Taj Mahal Torino: classici della tradizione indiana, tandoori e pane caldo a domicilio',
+            en: 'Taj Mahal Turin: classic Indian specialties, tandoori dishes & warm naan delivery',
+            es: 'Taj Mahal Turín: clásicos de la cocina india, platos tandoori y naan caliente a domicilio',
+            th: 'Taj Mahal ตูริน: อาหารอินเดียต้นตำรับ เมนูทันดูรีและแป้งนานร้อนๆ เดลิเวอรี'
+        }
+    },
+    {
+        id: 'dawat',
+        title: 'Dawat',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://dawat-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Dawat Torino: cucina indiana espressa a domicilio con curry, biryani e forno tandoor',
+            en: 'Dawat Turin: freshly prepared Indian delivery with curry, biryani & tandoor specialties',
+            es: 'Dawat Turín: cocina india recién hecha a domicilio con curry, biryani y horno tandoor',
+            th: 'Dawat ตูริน: อาหารอินเดียปรุงสดเดลิเวอรี แกง บริยานี และเมนูเตาทันดูร์'
+        }
+    },
+    {
+        id: 'haveli',
+        title: 'Haveli',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://haveli-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Haveli Ristorante Indiano a Torino: menù tradizionale, tandoori e consegna rapida a casa',
+            en: 'Haveli Indian Restaurant in Turin: traditional menu, tandoori & fast home delivery',
+            es: 'Haveli Restaurante Indio en Turín: menú tradicional, tandoori y entrega rápida a casa',
+            th: 'Haveli ร้านอาหารอินเดียตูริน: เมนูดั้งเดิม ทันดูรี และบริการจัดส่งด่วนถึงบ้าน'
+        }
+    },
+    {
+        id: 'namaste_india_ew',
+        title: 'Namaste India',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://namaste-india-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Namaste India Torino: ordini online di curry, tandoori e pane naan appena sfornato',
+            en: 'Namaste India Turin: online ordering for curry, tandoori & freshly baked naan',
+            es: 'Namaste India Turín: pedidos online de curry, tandoori y pan naan recién horneado',
+            th: 'Namaste India ตูริน: สั่งแกง ทันดูรี และแป้งนานอบใหม่ออนไลน์'
+        }
+    },
+    {
+        id: 'namaste_india_delivery',
+        title: 'Namaste Torino — Delivery',
+        icon: '🛵',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Web app ordini a domicilio per Namaste Corso Monte Cucco 26 B: curry, tandoori, pagamenti e tracking',
+            en: 'Online delivery ordering web app for Namaste Turin: curry, tandoori, naan, checkout & tracking',
+            es: 'Web app de pedidos a domicilio para Namaste Turín: curry, tandoori, naan, pago y seguimiento',
+            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Namaste ตูริน แกง ทันดูรี นาน ชำระเงินและติดตามสถานะ'
+        }
+    },
+    {
+        id: 'namaste_ristorante',
+        title: 'Namaste Ristorante — Sito',
+        icon: '🪷',
+        category: 'restaurants',
+        subGroup: 'indiani',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+        featured: true,
+        desc: {
+            it: 'Cucina indiana autentica a Torino dal 2003: ricette di famiglia, forno tandoor e menù',
+            en: 'Authentic Indian cuisine in Turin since 2003: family recipes, tandoor oven & digital menu',
+            es: 'Cocina india auténtica en Turín desde 2003: recetas familiares, horno tandoor y menú',
+            th: 'อาหารอินเดียต้นตำรับในตูรินตั้งแต่ปี 2003 สูตรครอบครัว เตาแทนดูร์ และเมนูดิจิทัล'
+        }
+    },
+
+    // =========================================================================
+    // RISTORANTI — Burger, Sushi & Cucine dal Mondo (6)
+    // =========================================================================
+    {
+        id: 'east_asian_kitchen',
+        title: 'East Asian Kitchen',
+        icon: '🥢',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://east-asian-kitchen-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Cucina asiatica a domicilio a Torino: noodles, piatti al wok e antipasti cotti al momento',
+            en: 'Asian kitchen home delivery in Turin: wok dishes, noodles & freshly cooked starters',
+            es: 'Cocina asiática a domicilio en Turín: noodles, platos al wok y entrantes al momento',
+            th: 'อาหารเอเชียเดลิเวอรีในตูริน ก๋วยเตี๋ยว ผัดกระทะร้อน และอาหารเรียกน้ำย่อยปรุงสด'
+        }
+    },
+    {
+        id: 'qualeaty',
+        title: 'Qualeaty',
+        icon: '🍔',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://qualeaty-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Qualeaty Torino: burger gourmet e panini a domicilio con carne selezionata e pane tostato',
+            en: 'Qualeaty Turin: gourmet burgers & sandwiches delivered hot with selected beef & toasted buns',
+            es: 'Qualeaty Turín: hamburguesas gourmet y sándwiches a domicilio con carne seleccionada',
+            th: 'Qualeaty ตูริน: เบอร์เกอร์กูร์เมต์และแซนด์วิชเดลิเวอรี เนื้อคัดพิเศษและขนมปังปิ้งสด'
+        }
+    },
+    {
+        id: 'ritual_brasileiro',
+        title: 'Ritual Brasileiro',
+        icon: '🥩',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://ritual-brasileiro-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Ritual Brasileiro Torino: carni alla brace, churrasco e specialità brasiliane a domicilio',
+            en: 'Ritual Brasileiro Turin: charcoal-grilled meats, churrasco & Brazilian specialties delivery',
+            es: 'Ritual Brasileiro Turín: carnes a la brasa, churrasco y especialidades brasileñas a domicilio',
+            th: 'Ritual Brasileiro ตูริน: เนื้อย่างเตาถ่าน ชูร์ราสโก และอาหารบราซิลแท้เดลิเวอรี'
+        }
+    },
+    {
+        id: 'taiyo_sushi',
+        title: 'Taiyo Sushi',
+        icon: '🍣',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://taiyo-sushi-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Taiyo Sushi Torino: sushi, uramaki, sashimi e cucina giapponese preparati al momento',
+            en: 'Taiyo Sushi Turin: sushi, uramaki, sashimi & Japanese dishes freshly prepared for delivery',
+            es: 'Taiyo Sushi Turín: sushi, uramaki, sashimi y cocina japonesa preparada al momento',
+            th: 'Taiyo Sushi ตูริน: ซูชิ อุรามากิ ซาชิมิ และอาหารญี่ปุ่นปั้นสดพร้อมจัดส่ง'
+        }
+    },
+    {
+        id: 'rock_burger',
+        title: 'Rock Burger',
+        icon: '🎸',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://rock-burger-ytf6xys54q-ew.a.run.app/',
+        featured: true,
+        desc: {
+            it: 'Rock Burger Torino: burger artigianali, patatine croccanti e panini caldi a domicilio',
+            en: 'Rock Burger Turin: handcrafted burgers, crispy fries & hot sandwiches home delivery',
+            es: 'Rock Burger Turín: hamburguesas artesanas, patatas crujientes y bocadillos a domicilio',
+            th: 'Rock Burger ตูริน: เบอร์เกอร์ทำมือ เฟรนช์ฟรายส์กรอบ และแซนด์วิชร้อนเดลิเวอรี'
+        }
+    },
+    {
+        id: 'thay',
+        title: 'Thay Street Food',
+        icon: '🍜',
+        category: 'restaurants',
+        subGroup: 'mondo',
+        badge: 'Food',
+        badgeType: 'showcase',
+        url: 'https://grivetto.github.io/thay/',
+        featured: false,
+        desc: {
+            it: 'Portale street food autentico thailandese',
+            en: 'Authentic Thai street food web showcase',
+            es: 'Showcase de comida callejera tailandesa',
+            th: 'เว็บไซต์อาหารริมทางไทยแท้'
+        }
+    },
+
+    // =========================================================================
+    // RISTORANTI — Demo, Configuratore & AI Ristorazione (3)
+    // =========================================================================
+    {
+        id: 'risto_generico_demo',
+        title: 'Il Tuo Ristorante (Demo)',
+        icon: '🍝',
+        category: 'restaurants',
+        subGroup: 'suite',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
+        featured: true,
+        desc: {
+            it: 'Demo web app ordinazioni ristorante: menù, carrello e consegna',
+            en: 'Restaurant ordering web app demo: menu, cart & delivery',
+            es: 'Demo web app de pedidos para restaurantes: menú, carrito y envío',
+            th: 'เดโมเว็บแอปสั่งอาหารร้านอาหาร เมนู ตะกร้า และการจัดส่ง'
+        }
+    },
+    {
+        id: 'risto_generico_personalizza',
+        title: 'Ristorante — Personalizza',
+        icon: '🎛️',
+        category: 'restaurants',
+        subGroup: 'suite',
+        badge: 'Configurator',
+        badgeType: 'cloud',
+        url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
+        featured: true,
+        desc: {
+            it: 'Configuratore live per personalizzare brand, menù e stile del ristorante',
+            en: 'Live configurator to customize restaurant brand, menu & style',
+            es: 'Configurador en vivo para personalizar marca, menú y estilo',
+            th: 'เครื่องมือปรับแต่งแบรนด์ เมนู และสไตล์ร้านอาหารแบบเรียลไทม์'
+        }
+    },
+    {
+        id: 'ristoai',
+        title: 'RistoAI',
+        icon: '👨‍🍳',
+        category: 'restaurants',
+        subGroup: 'suite',
+        badge: 'AI Suite',
+        badgeType: 'ai',
+        url: 'https://stalwart-gecko-91ab91.netlify.app/',
+        featured: true,
+        desc: {
+            it: 'Assistente AI per ordini e ristorazione smart',
+            en: 'AI assistant for smart restaurant workflows',
+            es: 'Asistente de IA para hostelería inteligente',
+            th: 'ระบบปัญญาประดิษฐ์สำหรับร้านอาหารอัจฉริยะ'
+        }
+    },
+
+    // =========================================================================
+    // ALTRI PROGETTI — AI & Cloud, Business & Servizi, Showcase & Web
+    // =========================================================================
+    {
+        id: 'teoriab',
+        title: 'TeoriaB — Quiz Patente',
+        icon: '🚗',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://teoriab-631255852704.europe-west8.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Simulatore esame teoria patente B: 30 domande in 20′, allenamento per argomento e ripasso errori',
+            en: 'Driving license B theory exam simulator: 30 questions in 20′, topic practice & mistake review',
+            es: 'Simulador examen teórico permiso B: 30 preguntas en 20′, práctica por temas y repaso de errores',
+            th: 'โปรแกรมจำลองสอบทฤษฎีใบขับขี่ B: 30 ข้อใน 20 นาที ฝึกตามหัวข้อและทบทวนข้อผิดพลาด'
+        }
+    },
+    {
         id: 'biondos_lab',
         title: "Biondo's LAB (Money)",
         icon: '⚡',
@@ -126,6 +564,7 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://web.grivetto.eu/',
         featured: true,
+        defaultFeatured: true,
         desc: {
             it: 'Cabina di comando operativa, ecosistema Money e telemetria live della flotta su operai.json',
             en: 'Operational cyberdesk, Money quant ecosystem & live multi-node fleet telemetry via operai.json',
@@ -133,7 +572,6 @@ const PROJECTS_DATA = [
             th: 'ศูนย์ควบคุม Cyberdesk ระบบ Money และเทเลเมทรีโหนดแบบเรียลไทม์ผ่าน operai.json'
         }
     },
-    // --- AI & Cloud Run ---
     {
         id: 'ottica_ferrari',
         title: 'Ottica Ferrari',
@@ -143,6 +581,7 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
         featured: true,
+        defaultFeatured: true,
         desc: {
             it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
             en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',
@@ -196,54 +635,6 @@ const PROJECTS_DATA = [
             en: 'Artisanal footwear, classic shoes & everyday comfort boutique',
             es: 'Calzado artesanal, zapatos elegantes y confort diario',
             th: 'ร้านรองเท้างานฝีมือ รองเท้าสุภาพ และความสบายสำหรับทุกวัน'
-        }
-    },
-    {
-        id: 'risto_generico_demo',
-        title: 'Il Tuo Ristorante (Demo)',
-        icon: '🍝',
-        category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
-        featured: true,
-        desc: {
-            it: 'Demo web app ordinazioni ristorante: menù, carrello e consegna',
-            en: 'Restaurant ordering web app demo: menu, cart & delivery',
-            es: 'Demo web app de pedidos para restaurantes: menú, carrito y envío',
-            th: 'เดโมเว็บแอปสั่งอาหารร้านอาหาร เมนู ตะกร้า และการจัดส่ง'
-        }
-    },
-    {
-        id: 'risto_generico_personalizza',
-        title: 'Ristorante — Personalizza',
-        icon: '🎛️',
-        category: 'business',
-        badge: 'Configurator',
-        badgeType: 'cloud',
-        url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
-        featured: true,
-        desc: {
-            it: 'Configuratore live per personalizzare brand, menù e stile del ristorante',
-            en: 'Live configurator to customize restaurant brand, menu & style',
-            es: 'Configurador en vivo para personalizar marca, menú y estilo',
-            th: 'เครื่องมือปรับแต่งแบรนด์ เมนู และสไตล์ร้านอาหารแบบเรียลไทม์'
-        }
-    },
-    {
-        id: 'pizza_da_omar',
-        title: 'Pizza da Omar',
-        icon: '🍕',
-        category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://pizza-da-omar-1001602950918.europe-west1.run.app/',
-        featured: true,
-        desc: {
-            it: 'Ordini online pizza, tegamino e kebab a domicilio a Torino',
-            en: 'Online ordering for pizza, tegamino & kebab delivery in Turin',
-            es: 'Pedidos online de pizza, tegamino y kebab a domicilio en Turín',
-            th: 'สั่งพิซซ่าและเคบับออนไลน์พร้อมบริการจัดส่งในตูริน'
         }
     },
     {
@@ -324,22 +715,6 @@ const PROJECTS_DATA = [
             en: 'Luxury hair salon & online booking experience',
             es: 'Salón de peluquería de lujo y reservas online',
             th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
-        }
-    },
-    {
-        id: 'ristoai',
-        title: 'RistoAI',
-        icon: '👨‍🍳',
-        category: 'ai',
-        badge: 'AI Suite',
-        badgeType: 'ai',
-        url: 'https://stalwart-gecko-91ab91.netlify.app/',
-        featured: true,
-        desc: {
-            it: 'Assistente AI per ordini e ristorazione smart',
-            en: 'AI assistant for smart restaurant workflows',
-            es: 'Asistente de IA para hostelería inteligente',
-            th: 'ระบบปัญญาประดิษฐ์สำหรับร้านอาหารอัจฉริยะ'
         }
     },
     {
@@ -436,38 +811,6 @@ const PROJECTS_DATA = [
             en: 'Beauty clinic & wellness center showcase',
             es: 'Portal para centro estético y tratamientos',
             th: 'เว็บไซต์คลินิกเสริมความงามและสุขภาพ'
-        }
-    },
-    {
-        id: 'ristorante',
-        title: 'Ristorante Gourmet',
-        icon: '🍽️',
-        category: 'business',
-        badge: 'Food',
-        badgeType: 'app',
-        url: 'https://grivetto.github.io/ristorante/',
-        featured: false,
-        desc: {
-            it: 'Esperienza culinaria, menù digitale e prenotazioni',
-            en: 'Culinary experience, digital menu & bookings',
-            es: 'Menú digital y experiencia gastronómica',
-            th: 'ประสบการณ์อาหาร เมนูดิจิทัล และการจอง'
-        }
-    },
-    {
-        id: 'thay',
-        title: 'Thay Street Food',
-        icon: '🍜',
-        category: 'showcase',
-        badge: 'Food',
-        badgeType: 'showcase',
-        url: 'https://grivetto.github.io/thay/',
-        featured: false,
-        desc: {
-            it: 'Portale street food autentico thailandese',
-            en: 'Authentic Thai street food web showcase',
-            es: 'Showcase de comida callejera tailandesa',
-            th: 'เว็บไซต์อาหารริมทางไทยแท้'
         }
     },
     {
@@ -628,6 +971,16 @@ const CATEGORIES = [
         icon: '🌟'
     },
     {
+        id: 'restaurants',
+        label: {
+            it: 'Ristoranti',
+            en: 'Restaurants',
+            es: 'Restaurantes',
+            th: 'ร้านอาหาร'
+        },
+        icon: '🍽️'
+    },
+    {
         id: 'ai',
         label: {
             it: 'AI & Cloud',
@@ -659,9 +1012,112 @@ const CATEGORIES = [
     }
 ];
 
+const RESTAURANT_GROUPS = [
+    {
+        id: 'italiani',
+        icon: '🍕',
+        shortLabel: {
+            it: 'Pizzerie & Italiani',
+            en: 'Pizza & Italian',
+            es: 'Pizzerías e Italianos',
+            th: 'พิซซ่าและอิตาเลียน'
+        },
+        heading: {
+            it: 'Pizzerie & Cucina Italiana',
+            en: 'Pizzerias & Italian Cuisine',
+            es: 'Pizzerías y Cocina Italiana',
+            th: 'ร้านพิซซ่าและอาหารอิตาเลียน'
+        }
+    },
+    {
+        id: 'indiani',
+        icon: '🍛',
+        shortLabel: {
+            it: 'Indiani',
+            en: 'Indian',
+            es: 'Indios',
+            th: 'อาหารอินเดีย'
+        },
+        heading: {
+            it: 'Ristoranti Indiani',
+            en: 'Indian Restaurants',
+            es: 'Restaurantes Indios',
+            th: 'ร้านอาหารอินเดีย'
+        }
+    },
+    {
+        id: 'mondo',
+        icon: '🍣',
+        shortLabel: {
+            it: 'Burger, Sushi & Mondo',
+            en: 'Burgers, Sushi & World',
+            es: 'Burgers, Sushi y Mundo',
+            th: 'เบอร์เกอร์ ซูชิ & นานาชาติ'
+        },
+        heading: {
+            it: 'Burger, Sushi & Cucine dal Mondo',
+            en: 'Burgers, Sushi & World Cuisines',
+            es: 'Burgers, Sushi y Cocinas del Mundo',
+            th: 'เบอร์เกอร์ ซูชิ และอาหารนานาชาติ'
+        }
+    },
+    {
+        id: 'suite',
+        icon: '🎛️',
+        shortLabel: {
+            it: 'Demo & AI',
+            en: 'Demo & AI',
+            es: 'Demo e IA',
+            th: 'เดโม & AI'
+        },
+        heading: {
+            it: 'Suite, Configuratore & AI Ristorazione',
+            en: 'Suite, Configurator & Restaurant AI',
+            es: 'Suite, Configurador e IA Hostelería',
+            th: 'ชุดเครื่องมือปรับแต่งและ AI ร้านอาหาร'
+        }
+    }
+];
+
+function ProjectCard({ proj, lang }) {
+    const description = proj.desc[lang] || proj.desc.en;
+    return (
+        <motion.a
+            layout
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            href={proj.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="wps-card"
+        >
+            <div className="wps-card-header">
+                <div className="wps-icon-wrapper">
+                    <span className="wps-icon">{proj.icon}</span>
+                </div>
+                <span className={`wps-badge wps-badge-${proj.badgeType}`}>
+                    {proj.badgeType === 'cloud' && <span className="wps-badge-pulse" />}
+                    {proj.badge}
+                </span>
+            </div>
+
+            <div className="wps-card-body">
+                <h4 className="wps-card-title">
+                    {proj.title}
+                    <span className="wps-card-arrow">↗</span>
+                </h4>
+                <p className="wps-card-desc">{description}</p>
+            </div>
+        </motion.a>
+    );
+}
+
 export default function WebProjectsShowcase() {
     const { language } = useLanguage();
     const [selectedCategory, setSelectedCategory] = useState('all');
+    const [restaurantSubGroup, setRestaurantSubGroup] = useState('all');
     const [isExpanded, setIsExpanded] = useState(false);
 
     const lang = useMemo(() => {
@@ -669,41 +1125,65 @@ export default function WebProjectsShowcase() {
         return 'en';
     }, [language]);
 
-    // Filter projects
+    const restaurantProjects = useMemo(
+        () => PROJECTS_DATA.filter((p) => p.category === 'restaurants'),
+        []
+    );
+
+    const counts = useMemo(() => ({
+        all: PROJECTS_DATA.length,
+        restaurants: restaurantProjects.length,
+        ai: PROJECTS_DATA.filter((p) => p.category === 'ai').length,
+        business: PROJECTS_DATA.filter((p) => p.category === 'business').length,
+        showcase: PROJECTS_DATA.filter((p) => p.category === 'showcase').length
+    }), [restaurantProjects]);
+
+    const subGroupCounts = useMemo(() => {
+        const map = { all: restaurantProjects.length };
+        for (const g of RESTAURANT_GROUPS) {
+            map[g.id] = restaurantProjects.filter((p) => p.subGroup === g.id).length;
+        }
+        return map;
+    }, [restaurantProjects]);
+
     const filteredProjects = useMemo(() => {
         if (selectedCategory === 'all') {
-            return isExpanded 
-                ? PROJECTS_DATA 
-                : PROJECTS_DATA.slice(0, 8); // Top 8 featured by default
+            if (isExpanded) return PROJECTS_DATA;
+            const curated = PROJECTS_DATA.filter((p) => p.defaultFeatured);
+            return curated.length >= 8 ? curated.slice(0, 8) : PROJECTS_DATA.slice(0, 8);
         }
-        return PROJECTS_DATA.filter(p => p.category === selectedCategory);
-    }, [selectedCategory, isExpanded]);
-
-    // Counts per category
-    const counts = useMemo(() => {
-        return {
-            all: PROJECTS_DATA.length,
-            ai: PROJECTS_DATA.filter(p => p.category === 'ai').length,
-            business: PROJECTS_DATA.filter(p => p.category === 'business').length,
-            showcase: PROJECTS_DATA.filter(p => p.category === 'showcase').length
-        };
-    }, []);
+        if (selectedCategory === 'restaurants') {
+            if (restaurantSubGroup === 'all') return restaurantProjects;
+            return restaurantProjects.filter((p) => p.subGroup === restaurantSubGroup);
+        }
+        return PROJECTS_DATA.filter((p) => p.category === selectedCategory);
+    }, [selectedCategory, restaurantSubGroup, isExpanded, restaurantProjects]);
 
     const toggleText = isExpanded
         ? (lang === 'it' ? 'Mostra Meno ▲' : lang === 'es' ? 'Mostrar Menos ▲' : lang === 'th' ? 'ย่อลง ▲' : 'Show Less ▲')
-        : (lang === 'it' 
-            ? `Mostra Tutti i ${PROJECTS_DATA.length} Progetti ▼` 
-            : lang === 'es' 
-                ? `Ver los ${PROJECTS_DATA.length} Proyectos ▼` 
-                : lang === 'th' 
-                    ? `ดูทั้ง ${PROJECTS_DATA.length} โครงการ ▼` 
+        : (lang === 'it'
+            ? `Mostra Tutti i ${PROJECTS_DATA.length} Progetti ▼`
+            : lang === 'es'
+                ? `Ver los ${PROJECTS_DATA.length} Proyectos ▼`
+                : lang === 'th'
+                    ? `ดูทั้ง ${PROJECTS_DATA.length} โครงการ ▼`
                     : `Show All ${PROJECTS_DATA.length} Projects ▼`);
+
+    const restaurantsCtaText = lang === 'it'
+        ? `🍽️ Sezione Ristoranti (${counts.restaurants}) →`
+        : lang === 'es'
+            ? `🍽️ Sección Restaurantes (${counts.restaurants}) →`
+            : lang === 'th'
+                ? `🍽️ หมวดร้านอาหาร (${counts.restaurants}) →`
+                : `🍽️ Restaurants Section (${counts.restaurants}) →`;
+
+    const allSubLabel = lang === 'it' ? 'Tutti' : lang === 'es' ? 'Todos' : lang === 'th' ? 'ทั้งหมด' : 'All';
 
     return (
         <div className="web-projects-showcase" style={{ position: 'relative', zIndex: 10 }}>
-            {/* Filter Category Chips */}
+            {/* Main Category Filter Chips */}
             <div className="wps-filter-tabs">
-                {CATEGORIES.map(cat => {
+                {CATEGORIES.map((cat) => {
                     const active = selectedCategory === cat.id;
                     const count = counts[cat.id];
                     return (
@@ -713,6 +1193,9 @@ export default function WebProjectsShowcase() {
                             className={`wps-tab-btn ${active ? 'active' : ''}`}
                             onClick={() => {
                                 setSelectedCategory(cat.id);
+                                if (cat.id === 'restaurants') {
+                                    setRestaurantSubGroup('all');
+                                }
                                 if (cat.id !== 'all') {
                                     setIsExpanded(true);
                                 }
@@ -726,51 +1209,71 @@ export default function WebProjectsShowcase() {
                 })}
             </div>
 
-            {/* Projects Grid */}
-            <motion.div 
-                layout
-                className="wps-grid"
-            >
-                <AnimatePresence mode="popLayout">
-                    {filteredProjects.map((proj) => {
-                        const description = proj.desc[lang] || proj.desc.en;
-                        return (
-                            <motion.a
-                                key={proj.id}
-                                layout
-                                initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{ duration: 0.25, ease: 'easeOut' }}
-                                href={proj.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="wps-card"
-                            >
-                                <div className="wps-card-header">
-                                    <div className="wps-icon-wrapper">
-                                        <span className="wps-icon">{proj.icon}</span>
-                                    </div>
-                                    <span className={`wps-badge wps-badge-${proj.badgeType}`}>
-                                        {proj.badgeType === 'cloud' && <span className="wps-badge-pulse" />}
-                                        {proj.badge}
-                                    </span>
-                                </div>
+            {/* Dedicated Restaurants Sub-Filters */}
+            {selectedCategory === 'restaurants' && (
+                <div className="wps-subfilter-tabs" role="tablist" aria-label="Restaurant cuisines">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={restaurantSubGroup === 'all'}
+                        className={`wps-subtab-btn ${restaurantSubGroup === 'all' ? 'active' : ''}`}
+                        onClick={() => setRestaurantSubGroup('all')}
+                    >
+                        <span>🍽️</span>
+                        <span>{allSubLabel}</span>
+                        <span className="wps-tab-count">{subGroupCounts.all}</span>
+                    </button>
+                    {RESTAURANT_GROUPS.map((grp) => (
+                        <button
+                            key={grp.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={restaurantSubGroup === grp.id}
+                            className={`wps-subtab-btn ${restaurantSubGroup === grp.id ? 'active' : ''}`}
+                            onClick={() => setRestaurantSubGroup(grp.id)}
+                        >
+                            <span>{grp.icon}</span>
+                            <span>{grp.shortLabel[lang] || grp.shortLabel.en}</span>
+                            <span className="wps-tab-count">{subGroupCounts[grp.id]}</span>
+                        </button>
+                    ))}
+                </div>
+            )}
 
-                                <div className="wps-card-body">
-                                    <h4 className="wps-card-title">
-                                        {proj.title}
-                                        <span className="wps-card-arrow">↗</span>
-                                    </h4>
-                                    <p className="wps-card-desc">{description}</p>
+            {/* Grouped Restaurants View (when Ristoranti -> Tutti) */}
+            {selectedCategory === 'restaurants' && restaurantSubGroup === 'all' ? (
+                <div className="wps-grouped-container">
+                    {RESTAURANT_GROUPS.map((grp) => {
+                        const groupItems = restaurantProjects.filter((p) => p.subGroup === grp.id);
+                        if (groupItems.length === 0) return null;
+                        return (
+                            <div key={grp.id} className="wps-group-section">
+                                <div className="wps-group-heading">
+                                    <span className="wps-group-icon">{grp.icon}</span>
+                                    <span className="wps-group-title">{grp.heading[lang] || grp.heading.en}</span>
+                                    <span className="wps-group-count">{groupItems.length}</span>
                                 </div>
-                            </motion.a>
+                                <div className="wps-grid">
+                                    {groupItems.map((proj) => (
+                                        <ProjectCard key={proj.id} proj={proj} lang={lang} />
+                                    ))}
+                                </div>
+                            </div>
                         );
                     })}
-                </AnimatePresence>
-            </motion.div>
+                </div>
+            ) : (
+                /* Standard Grid View */
+                <motion.div layout className="wps-grid">
+                    <AnimatePresence mode="popLayout">
+                        {filteredProjects.map((proj) => (
+                            <ProjectCard key={proj.id} proj={proj} lang={lang} />
+                        ))}
+                    </AnimatePresence>
+                </motion.div>
+            )}
 
-            {/* Expand / Collapse button (only on 'all' tab) */}
+            {/* Expand / Collapse + Quick Jump to Restaurants (on 'all' tab) */}
             {selectedCategory === 'all' && (
                 <div className="wps-expand-wrapper">
                     <button
@@ -779,6 +1282,17 @@ export default function WebProjectsShowcase() {
                         onClick={() => setIsExpanded(!isExpanded)}
                     >
                         <span>{toggleText}</span>
+                    </button>
+                    <button
+                        type="button"
+                        className="wps-expand-btn wps-expand-btn-restaurants"
+                        onClick={() => {
+                            setSelectedCategory('restaurants');
+                            setRestaurantSubGroup('all');
+                            setIsExpanded(true);
+                        }}
+                    >
+                        <span>{restaurantsCtaText}</span>
                     </button>
                 </div>
             )}
