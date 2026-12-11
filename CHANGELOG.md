@@ -1,3 +1,7 @@
+## [1.3.47] - 2026-12-11
+### Added
+- Added **Marco Immobiliare — V1 (Realevate)**, **V2 (Privy Collection)**, and **V3 (12-Chapter Edition)** (`https://marcoimmobiliare.it/v1/`, `/v2/`, `/v3/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.
+
 ## [1.3.46] - 2026-12-11
 ### Added
 - Added **ATRIO — Immobiliare** (`https://atrio-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.

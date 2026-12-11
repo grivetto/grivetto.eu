@@ -8,6 +8,57 @@ const PROJECTS_DATA = [
     // IN EVIDENZA — Real Estate & Business
     // =========================================================================
     {
+        id: 'marco_immobiliare_v1',
+        title: 'Marco Immobiliare — V1',
+        icon: '🏡',
+        category: 'business',
+        badge: 'Realevate V1',
+        badgeType: 'cloud',
+        url: 'https://marcoimmobiliare.it/v1/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Consulenza e investimenti immobiliari tra Torino, Monferrato e Asti: 34 proprietà selezionate',
+            en: 'Real estate advisory & investments across Turin, Monferrato & Asti: 34 curated properties',
+            es: 'Consultoría e inversiones inmobiliarias en Turín, Monferrato y Asti: 34 propiedades selectas',
+            th: 'ที่ปรึกษาและการลงทุนอสังหาริมทรัพย์ในตูริน มอนแฟร์ราโต และอัสติ คัดสรร 34 โครงการ'
+        }
+    },
+    {
+        id: 'marco_immobiliare_v2',
+        title: 'Marco Immobiliare — V2',
+        icon: '🏛️',
+        category: 'business',
+        badge: 'Privy V2',
+        badgeType: 'heritage',
+        url: 'https://marcoimmobiliare.it/v2/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Privy Collection: collezione privata di 34 residenze, ville e palazzi storici tra Torino e Asti',
+            en: 'Privy Collection: private portfolio of 34 residences, villas & historic palazzi in Turin & Asti',
+            es: 'Privy Collection: colección privada de 34 residencias, villas y palacios entre Turín y Asti',
+            th: 'Privy Collection คอลเลกชันส่วนตัว 34 ที่พักอาศัย วิลล่า และอาคารประวัติศาสตร์ในตูรินและอัสติ'
+        }
+    },
+    {
+        id: 'marco_immobiliare_v3',
+        title: 'Marco Immobiliare — V3',
+        icon: '✨',
+        category: 'business',
+        badge: '12-Chapter V3',
+        badgeType: 'showcase',
+        url: 'https://marcoimmobiliare.it/v3/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Edizione editoriale in 12 capitoli: dimore rare, ville e opportunità a reddito in Piemonte',
+            en: '12-chapter editorial edition: rare estates, villas & income properties across Piedmont',
+            es: 'Edición editorial en 12 capítulos: mansiones raras, villas e inmuebles de renta en Piamonte',
+            th: 'ฉบับเอดิทอเรียล 12 บท คฤหาสน์หายาก วิลล่า และอสังหาริมทรัพย์เพื่อการลงทุนในพีดมอนต์'
+        }
+    },
+    {
         id: 'atrio_immobiliare',
         title: 'ATRIO — Immobiliare',
         icon: '🏛️',
@@ -56,7 +107,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://da-pecchia-ytf6xys54q-ew.a.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Da Pecchia Pizza e Sfizi (Via Genova 63, Torino): pizza a lunga lievitazione a domicilio',
             en: 'Da Pecchia Pizza & Sfizi (Via Genova 63, Turin): long-fermentation pizza delivery app',
@@ -231,7 +281,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://gandhi-ytf6xys54q-ew.a.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Gandhi Ristorante Indiano a Torino: curry, specialità tandoori e naan a domicilio',
             en: 'Gandhi Indian Restaurant in Turin: curry, tandoori specialties & fresh naan delivery',
@@ -618,7 +667,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
             en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',
