@@ -8,6 +8,23 @@ const PROJECTS_DATA = [
     // IN EVIDENZA — Real Estate & Business
     // =========================================================================
     {
+        id: 'vetraio_arcangeli',
+        title: 'Vetraio Arcangeli',
+        icon: '🪟',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://vetraio-arcangeli-1001602950918.europe-west1.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Vetraio a Torino con pronto intervento 24h: vetri, vetrocamera, specchi su misura e vetrine',
+            en: '24/7 emergency glazier in Turin: glass replacement, double glazing, custom mirrors & storefronts',
+            es: 'Cristalero 24h en Turín: sustitución de cristales, doble acristalamiento, espejos y escaparates',
+            th: 'ช่างกระจกฉุกเฉิน 24 ชม. ในตูริน: เปลี่ยนกระจก กระจกสองชั้น กระจกเงาสั่งตัด และหน้าร้าน'
+        }
+    },
+    {
         id: 'marco_immobiliare',
         title: 'Marco Immobiliare',
         icon: '🏡',
@@ -66,7 +83,7 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Pizzerie & Cucina Italiana (11)
+    // RISTORANTI — Pizzerie & Cucina Italiana (10)
     // =========================================================================
     {
         id: 'radice_torino',
@@ -174,7 +191,7 @@ const PROJECTS_DATA = [
     },
     {
         id: 'du_cesari',
-        title: 'Dù Cesari — Redesign',
+        title: 'Dù Cesari',
         icon: '🍷',
         category: 'restaurants',
         subGroup: 'italiani',
@@ -182,28 +199,27 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Redesign',
+                url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
+                tooltip: 'V1 — Proposta Redesign trattoria romana Dù Cesari (Torino e Lissone)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Dark & Gold',
+                url: 'https://ducesari-177793533760.europe-west1.run.app/',
+                tooltip: 'V2 — Concept Dark & Gold per Dù Cesari (Torino e Lissone)'
+            }
+        ],
         desc: {
-            it: 'Proposta redesign trattoria romana: tre sedi tra Torino e Lissone, menù, chef ed eventi',
-            en: 'Roman trattoria redesign proposal: three locations in Turin & Lissone, menu, chef & events',
-            es: 'Propuesta redesign trattoria romana: tres sedes en Turín y Lissone, menú, chef y eventos',
-            th: 'ดีไซน์ใหม่ร้านอาหารโรมัน สามสาขาในตูรินและลิสโซเน เมนู เชฟ และอีเวนต์'
-        }
-    },
-    {
-        id: 'du_cesari_concept',
-        title: 'Dù Cesari — Dark & Gold',
-        icon: '🍝',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://ducesari-177793533760.europe-west1.run.app/',
-        featured: true,
-        desc: {
-            it: 'Seconda proposta concept dark & gold per la trattoria romana Dù Cesari (Torino e Lissone)',
-            en: 'Second dark & gold concept proposal for Roman trattoria Dù Cesari (Turin & Lissone)',
-            es: 'Segunda propuesta concept dark & gold para la trattoria romana Dù Cesari (Turín y Lissone)',
-            th: 'แนวคิดดีไซน์โทน Dark & Gold ชุดที่สองสำหรับร้านอาหารโรมัน Dù Cesari'
+            it: 'Trattoria romana Dù Cesari (tre sedi tra Torino e Lissone): menù, chef, eventi e proposte redesign',
+            en: 'Roman trattoria Dù Cesari (three locations in Turin & Lissone): menu, chef, events & redesign concepts',
+            es: 'Trattoria romana Dù Cesari (tres sedes en Turín y Lissone): menú, chef, eventos y propuestas web',
+            th: 'ร้านอาหารโรมัน Dù Cesari (3 สาขาในตูรินและลิสโซเน): เมนู เชฟ อีเวนต์ และแนวคิดดีไซน์เว็บไซต์'
         }
     },
     {
@@ -259,7 +275,7 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Indiani (11)
+    // RISTORANTI — Indiani (9)
     // =========================================================================
     {
         id: 'gandhi',
@@ -398,42 +414,8 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'namaste_india_ew',
+        id: 'namaste_india',
         title: 'Namaste India',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://namaste-india-ytf6xys54q-ew.a.run.app/',
-        featured: true,
-        desc: {
-            it: 'Namaste India Torino: ordini online di curry, tandoori e pane naan appena sfornato',
-            en: 'Namaste India Turin: online ordering for curry, tandoori & freshly baked naan',
-            es: 'Namaste India Turín: pedidos online de curry, tandoori y pan naan recién horneado',
-            th: 'Namaste India ตูริน: สั่งแกง ทันดูรี และแป้งนานอบใหม่ออนไลน์'
-        }
-    },
-    {
-        id: 'namaste_india_delivery',
-        title: 'Namaste Torino — Delivery',
-        icon: '🛵',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
-        featured: true,
-        desc: {
-            it: 'Web app ordini a domicilio per Namaste Corso Monte Cucco 26 B: curry, tandoori, pagamenti e tracking',
-            en: 'Online delivery ordering web app for Namaste Turin: curry, tandoori, naan, checkout & tracking',
-            es: 'Web app de pedidos a domicilio para Namaste Turín: curry, tandoori, naan, pago y seguimiento',
-            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Namaste ตูริน แกง ทันดูรี นาน ชำระเงินและติดตามสถานะ'
-        }
-    },
-    {
-        id: 'namaste_ristorante',
-        title: 'Namaste Ristorante — Sito',
         icon: '🪷',
         category: 'restaurants',
         subGroup: 'indiani',
@@ -441,11 +423,34 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Sito',
+                url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+                tooltip: 'V1 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Ordini',
+                url: 'https://namaste-india-ytf6xys54q-ew.a.run.app/',
+                tooltip: 'V2 — Web app ordini online e consegna diretta Namaste India'
+            },
+            {
+                id: 'v3',
+                code: 'V3',
+                sub: 'Delivery',
+                url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
+                tooltip: 'V3 — Edizione Delivery con checkout e tracking ordine'
+            }
+        ],
         desc: {
-            it: 'Cucina indiana autentica a Torino dal 2003: ricette di famiglia, forno tandoor e menù',
-            en: 'Authentic Indian cuisine in Turin since 2003: family recipes, tandoor oven & digital menu',
-            es: 'Cocina india auténtica en Turín desde 2003: recetas familiares, horno tandoor y menú',
-            th: 'อาหารอินเดียต้นตำรับในตูรินตั้งแต่ปี 2003 สูตรครอบครัว เตาแทนดูร์ และเมนูดิจิทัล'
+            it: 'Cucina indiana a Torino dal 2003 (Corso Monte Cucco 26/B): sito ristorante e web app ordini a domicilio',
+            en: 'Authentic Indian restaurant in Turin since 2003: dining showcase & online home-delivery ordering apps',
+            es: 'Cocina india en Turín desde 2003: web del restaurante y aplicaciones de pedidos a domicilio',
+            th: 'ร้านอาหารอินเดียแท้ในตูรินตั้งแต่ปี 2003: เว็บไซต์ร้านและระบบสั่งอาหารเดลิเวอรีออนไลน์'
         }
     },
 
@@ -557,11 +562,11 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Demo, Configuratore & AI Ristorazione (3)
+    // RISTORANTI — Demo, Configuratore & AI Ristorazione (2)
     // =========================================================================
     {
         id: 'risto_generico_demo',
-        title: 'Il Tuo Ristorante (Demo)',
+        title: 'Il Tuo Ristorante (Suite)',
         icon: '🍝',
         category: 'restaurants',
         subGroup: 'suite',
@@ -569,28 +574,27 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'App Ordini',
+                url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
+                tooltip: 'V1 — Demo web app ordinazioni ristorante con menù, carrello e consegna'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Personalizza',
+                url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
+                tooltip: 'V2 — Configuratore live per personalizzare brand, menù e stile'
+            }
+        ],
         desc: {
-            it: 'Demo web app ordinazioni ristorante: menù, carrello e consegna',
-            en: 'Restaurant ordering web app demo: menu, cart & delivery',
-            es: 'Demo web app de pedidos para restaurantes: menú, carrito y envío',
-            th: 'เดโมเว็บแอปสั่งอาหารร้านอาหาร เมนู ตะกร้า และการจัดส่ง'
-        }
-    },
-    {
-        id: 'risto_generico_personalizza',
-        title: 'Ristorante — Personalizza',
-        icon: '🎛️',
-        category: 'restaurants',
-        subGroup: 'suite',
-        badge: 'Configurator',
-        badgeType: 'cloud',
-        url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
-        featured: true,
-        desc: {
-            it: 'Configuratore live per personalizzare brand, menù e stile del ristorante',
-            en: 'Live configurator to customize restaurant brand, menu & style',
-            es: 'Configurador en vivo para personalizar marca, menú y estilo',
-            th: 'เครื่องมือปรับแต่งแบรนด์ เมนู และสไตล์ร้านอาหารแบบเรียลไทม์'
+            it: 'Suite white-label ordinazioni ristorante: demo ordini a domicilio e configuratore live del brand',
+            en: 'White-label restaurant ordering suite: live delivery demo & real-time brand/menu configurator',
+            es: 'Suite white-label para restaurantes: demo de pedidos a domicilio y configurador de marca en vivo',
+            th: 'ชุดเว็บแอปสั่งอาหารร้านอาหารแบบปรับแต่งได้: เดโมสั่งอาหารและเครื่องมือตั้งค่าแบรนด์สด'
         }
     },
     {
@@ -657,7 +661,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
             en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',

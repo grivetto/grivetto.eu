@@ -1,3 +1,9 @@
+## [1.3.49] - 2026-12-12
+### Added & Changed
+- Added **Vetraio Arcangeli** (`https://vetraio-arcangeli-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.
+- Consolidated multi-version restaurant projects (**Dù Cesari** `V1`/`V2`, **Namaste India** `V1`/`V2`/`V3`, and **Il Tuo Ristorante (Suite)** `V1`/`V2`) into single cards with inline **Versioni** switcher pills inside `🍽️ Ristoranti`.
+- Completely overhauled `README.md` with system architecture diagram, live feature deep-dives, routes table, and CI/CD documentation.
+
 ## [1.3.48] - 2026-12-11
 ### Changed
 - Consolidated the three Marco Immobiliare cards into a single unified **Marco Immobiliare** card (`https://marcoimmobiliare.it/`) with an inline **Versioni** switcher (`V1 · Realevate`, `V2 · Privy`, `V3 · 12-Cap.`) inside the card in `src/components/WebProjectsShowcase.jsx` and `src/components/WebProjectsShowcase.css`.
