@@ -676,3 +676,159 @@
     border-radius: 10px;
   }
 }
+
+/* ==========================================================================
+   Inline Project Variants Strip (e.g. Marco Immobiliare V1 / V2 / V3)
+   ========================================================================== */
+.wps-card-has-variants {
+  cursor: default;
+}
+
+.wps-card-main-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.wps-card-has-variants:hover .wps-card-title {
+  color: hsl(210, 25%, 22%);
+}
+
+.wps-card-has-variants:hover .wps-card-arrow {
+  opacity: 0.45;
+  transform: none;
+}
+
+.wps-card-has-variants:hover .wps-icon-wrapper {
+  transform: none;
+}
+
+.wps-card-has-variants .wps-card-main-link:hover .wps-card-title {
+  color: hsl(205, 85%, 45%);
+}
+
+.wps-card-has-variants .wps-card-main-link:hover .wps-card-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.wps-card-has-variants .wps-card-main-link:hover .wps-icon-wrapper {
+  transform: scale(1.12) rotate(4deg);
+}
+
+.modern-home.cyberpunk .wps-card-has-variants:hover .wps-card-title {
+  color: #f1f5f9;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.25);
+}
+
+.modern-home.cyberpunk .wps-card-has-variants .wps-card-main-link:hover .wps-card-title {
+  color: hsl(180, 100%, 65%);
+  text-shadow: 0 0 10px hsl(180, 100%, 50%);
+}
+
+.wps-card-variants {
+  margin-top: 0.62rem;
+  padding-top: 0.52rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.32);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.modern-home.cyberpunk .wps-card-variants {
+  border-top-color: rgba(251, 191, 36, 0.24);
+}
+
+.wps-variants-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: hsl(210, 15%, 46%);
+  margin-right: 0.1rem;
+  flex-shrink: 0;
+}
+
+.modern-home.cyberpunk .wps-variants-label {
+  color: rgba(251, 191, 36, 0.85);
+}
+
+.wps-variants-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.wps-variant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.2rem 0.48rem;
+  min-height: 26px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-decoration: none;
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  color: #92400e;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wps-variant-pill:hover {
+  background: rgba(217, 119, 6, 0.2);
+  border-color: #d97706;
+  color: #78350f;
+  transform: translateY(-1px);
+}
+
+.modern-home.cyberpunk .wps-variant-pill {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  color: #fde68a;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.12);
+}
+
+.modern-home.cyberpunk .wps-variant-pill:hover {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.38);
+  transform: translateY(-1px);
+}
+
+.wps-variant-code {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.wps-variant-sub {
+  font-weight: 500;
+  opacity: 0.82;
+  font-size: 0.64rem;
+}
+
+.wps-variant-arrow {
+  font-size: 0.64rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 640px) {
+  .wps-variant-pill {
+    min-height: 32px;
+    padding: 0.26rem 0.58rem;
+    font-size: 0.72rem;
+  }
+}

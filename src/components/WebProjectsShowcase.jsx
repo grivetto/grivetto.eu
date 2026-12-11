@@ -8,54 +8,43 @@ const PROJECTS_DATA = [
     // IN EVIDENZA — Real Estate & Business
     // =========================================================================
     {
-        id: 'marco_immobiliare_v1',
-        title: 'Marco Immobiliare — V1',
+        id: 'marco_immobiliare',
+        title: 'Marco Immobiliare',
         icon: '🏡',
         category: 'business',
-        badge: 'Realevate V1',
-        badgeType: 'cloud',
-        url: 'https://marcoimmobiliare.it/v1/',
-        featured: true,
-        defaultFeatured: true,
-        desc: {
-            it: 'Consulenza e investimenti immobiliari tra Torino, Monferrato e Asti: 34 proprietà selezionate',
-            en: 'Real estate advisory & investments across Turin, Monferrato & Asti: 34 curated properties',
-            es: 'Consultoría e inversiones inmobiliarias en Turín, Monferrato y Asti: 34 propiedades selectas',
-            th: 'ที่ปรึกษาและการลงทุนอสังหาริมทรัพย์ในตูริน มอนแฟร์ราโต และอัสติ คัดสรร 34 โครงการ'
-        }
-    },
-    {
-        id: 'marco_immobiliare_v2',
-        title: 'Marco Immobiliare — V2',
-        icon: '🏛️',
-        category: 'business',
-        badge: 'Privy V2',
+        badge: 'Real Estate',
         badgeType: 'heritage',
-        url: 'https://marcoimmobiliare.it/v2/',
+        url: 'https://marcoimmobiliare.it/',
         featured: true,
         defaultFeatured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Realevate',
+                url: 'https://marcoimmobiliare.it/v1/',
+                tooltip: 'V1 — Realevate Edition (34 immobili tra Torino, Monferrato e Asti)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Privy',
+                url: 'https://marcoimmobiliare.it/v2/',
+                tooltip: 'V2 — Privy Collection (residenze, ville e palazzi storici)'
+            },
+            {
+                id: 'v3',
+                code: 'V3',
+                sub: '12-Cap.',
+                url: 'https://marcoimmobiliare.it/v3/',
+                tooltip: 'V3 — Edizione editoriale in 12 capitoli'
+            }
+        ],
         desc: {
-            it: 'Privy Collection: collezione privata di 34 residenze, ville e palazzi storici tra Torino e Asti',
-            en: 'Privy Collection: private portfolio of 34 residences, villas & historic palazzi in Turin & Asti',
-            es: 'Privy Collection: colección privada de 34 residencias, villas y palacios entre Turín y Asti',
-            th: 'Privy Collection คอลเลกชันส่วนตัว 34 ที่พักอาศัย วิลล่า และอาคารประวัติศาสตร์ในตูรินและอัสติ'
-        }
-    },
-    {
-        id: 'marco_immobiliare_v3',
-        title: 'Marco Immobiliare — V3',
-        icon: '✨',
-        category: 'business',
-        badge: '12-Chapter V3',
-        badgeType: 'showcase',
-        url: 'https://marcoimmobiliare.it/v3/',
-        featured: true,
-        defaultFeatured: true,
-        desc: {
-            it: 'Edizione editoriale in 12 capitoli: dimore rare, ville e opportunità a reddito in Piemonte',
-            en: '12-chapter editorial edition: rare estates, villas & income properties across Piedmont',
-            es: 'Edición editorial en 12 capítulos: mansiones raras, villas e inmuebles de renta en Piamonte',
-            th: 'ฉบับเอดิทอเรียล 12 บท คฤหาสน์หายาก วิลล่า และอสังหาริมทรัพย์เพื่อการลงทุนในพีดมอนต์'
+            it: 'Real Estate Marco Grivetto (Torino, Monferrato e Asti): residenze, ville e investimenti immobiliari',
+            en: 'Real Estate Marco Grivetto (Turin, Monferrato & Asti): residences, villas & property investments',
+            es: 'Real Estate Marco Grivetto (Turín, Monferrato y Asti): residencias, villas e inversiones',
+            th: 'Real Estate Marco Grivetto (ตูริน มอนแฟร์ราโต และอัสติ): ที่พักอาศัย วิลล่า และการลงทุนอสังหาฯ'
         }
     },
     {
@@ -107,6 +96,7 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://da-pecchia-ytf6xys54q-ew.a.run.app/',
         featured: true,
+        defaultFeatured: true,
         desc: {
             it: 'Da Pecchia Pizza e Sfizi (Via Genova 63, Torino): pizza a lunga lievitazione a domicilio',
             en: 'Da Pecchia Pizza & Sfizi (Via Genova 63, Turin): long-fermentation pizza delivery app',
@@ -667,6 +657,7 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
         featured: true,
+        defaultFeatured: true,
         desc: {
             it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
             en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',
@@ -1166,18 +1157,12 @@ const RESTAURANT_GROUPS = [
 
 function ProjectCard({ proj, lang }) {
     const description = proj.desc[lang] || proj.desc.en;
-    return (
-        <motion.a
-            layout
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            href={proj.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="wps-card"
-        >
+    const hasVariants = Array.isArray(proj.variants) && proj.variants.length > 0;
+    const variantsLabel =
+        lang === 'it' ? 'Versioni:' : lang === 'es' ? 'Versiones:' : lang === 'th' ? 'เวอร์ชัน:' : 'Versions:';
+
+    const cardInner = (
+        <>
             <div className="wps-card-header">
                 <div className="wps-icon-wrapper">
                     <span className="wps-icon">{proj.icon}</span>
@@ -1195,6 +1180,63 @@ function ProjectCard({ proj, lang }) {
                 </h4>
                 <p className="wps-card-desc">{description}</p>
             </div>
+        </>
+    );
+
+    if (hasVariants) {
+        return (
+            <motion.div
+                layout
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.22, ease: 'easeOut' }}
+                className="wps-card wps-card-has-variants"
+            >
+                <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="wps-card-main-link"
+                >
+                    {cardInner}
+                </a>
+                <div className="wps-card-variants" role="group" aria-label={`${proj.title} ${variantsLabel}`}>
+                    <span className="wps-variants-label">{variantsLabel}</span>
+                    <div className="wps-variants-pills">
+                        {proj.variants.map((v) => (
+                            <a
+                                key={v.id}
+                                href={v.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="wps-variant-pill"
+                                title={v.tooltip || `${proj.title} ${v.code}`}
+                            >
+                                <span className="wps-variant-code">{v.code}</span>
+                                {v.sub && <span className="wps-variant-sub">{v.sub}</span>}
+                                <span className="wps-variant-arrow">↗</span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </motion.div>
+        );
+    }
+
+    return (
+        <motion.a
+            layout
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            href={proj.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="wps-card"
+        >
+            {cardInner}
         </motion.a>
     );
 }

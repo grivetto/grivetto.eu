@@ -1,3 +1,7 @@
+## [1.3.48] - 2026-12-11
+### Changed
+- Consolidated the three Marco Immobiliare cards into a single unified **Marco Immobiliare** card (`https://marcoimmobiliare.it/`) with an inline **Versioni** switcher (`V1 · Realevate`, `V2 · Privy`, `V3 · 12-Cap.`) inside the card in `src/components/WebProjectsShowcase.jsx` and `src/components/WebProjectsShowcase.css`.
+
 ## [1.3.47] - 2026-12-11
 ### Added
 - Added **Marco Immobiliare — V1 (Realevate)**, **V2 (Privy Collection)**, and **V3 (12-Chapter Edition)** (`https://marcoimmobiliare.it/v1/`, `/v2/`, `/v3/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.
