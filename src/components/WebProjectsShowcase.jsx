@@ -5,6 +5,27 @@ import './WebProjectsShowcase.css';
 
 const PROJECTS_DATA = [
     // =========================================================================
+    // IN EVIDENZA — Real Estate & Business
+    // =========================================================================
+    {
+        id: 'atrio_immobiliare',
+        title: 'ATRIO — Immobiliare',
+        icon: '🏛️',
+        category: 'business',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://atrio-1001602950918.europe-west1.run.app/',
+        featured: true,
+        defaultFeatured: true,
+        desc: {
+            it: 'Agenzia immobiliare a Torino: case, attici e ville selezionati, dati di quartiere e valutazione',
+            en: 'Curated real estate agency in Turin: selected homes, penthouses & villas, area data & valuation',
+            es: 'Agencia inmobiliaria en Turín: viviendas, áticos y villas seleccionados, datos de zona y tasación',
+            th: 'เอเจนซีอสังหาริมทรัพย์คัดสรรในตูริน บ้าน เพนต์เฮาส์ วิลล่า ข้อมูลย่านและประเมินราคา'
+        }
+    },
+
+    // =========================================================================
     // RISTORANTI — Pizzerie & Cucina Italiana (11)
     // =========================================================================
     {
@@ -70,7 +91,6 @@ const PROJECTS_DATA = [
         badgeType: 'cloud',
         url: 'https://baita-dei-7-nani-ytf6xys54q-ew.a.run.app/',
         featured: true,
-        defaultFeatured: true,
         desc: {
             it: 'Via Andrea Doria 5, Torino Centro: cucina piemontese, paste fresche e brasati a domicilio',
             en: 'Via Andrea Doria 5, Downtown Turin: Piedmontese cuisine, fresh pasta & braised dishes delivery',

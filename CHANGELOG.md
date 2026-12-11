@@ -1,3 +1,7 @@
+## [1.3.46] - 2026-12-11
+### Added
+- Added **ATRIO — Immobiliare** (`https://atrio-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.
+
 ## [1.3.45] - 2026-12-11
 ### Added
 - Added **RADICE — Fine Dining** (`https://radice-631255852704.europe-west8.run.app/`) to the **🍽️ Ristoranti** (`italiani`) section in `src/components/WebProjectsShowcase.jsx` (31 restaurant projects).
