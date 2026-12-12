@@ -1275,6 +1275,16 @@ const CATEGORIES = [
         icon: '🌟'
     },
     {
+        id: 'cloud',
+        label: {
+            it: 'Cloud Run',
+            en: 'Cloud Run',
+            es: 'Cloud Run',
+            th: 'Cloud Run'
+        },
+        icon: '🪟'
+    },
+    {
         id: 'restaurants',
         label: {
             it: 'Ristoranti',
@@ -1315,6 +1325,10 @@ const CATEGORIES = [
         icon: '🎨'
     }
 ];
+
+const isCloudRunProject = (p) =>
+    /run\.app|netlify\.app/.test(p.url || '') ||
+    (p.variants || []).some((v) => /run\.app|netlify\.app/.test(v.url || ''));
 
 const RESTAURANT_GROUPS = [
     {
@@ -1487,6 +1501,7 @@ export default function WebProjectsShowcase() {
 
     const counts = useMemo(() => ({
         all: PROJECTS_DATA.length,
+        cloud: PROJECTS_DATA.filter(isCloudRunProject).length,
         restaurants: restaurantProjects.length,
         ai: PROJECTS_DATA.filter((p) => p.category === 'ai').length,
         business: PROJECTS_DATA.filter((p) => p.category === 'business').length,
@@ -1506,6 +1521,9 @@ export default function WebProjectsShowcase() {
             if (isExpanded) return PROJECTS_DATA;
             const curated = PROJECTS_DATA.filter((p) => p.defaultFeatured);
             return curated.length >= 8 ? curated.slice(0, 8) : PROJECTS_DATA.slice(0, 8);
+        }
+        if (selectedCategory === 'cloud') {
+            return PROJECTS_DATA.filter(isCloudRunProject);
         }
         if (selectedCategory === 'restaurants') {
             if (restaurantSubGroup === 'all') return restaurantProjects;
