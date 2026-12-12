@@ -97,7 +97,7 @@ const Portfolio = ({ onNavigate }) => {
             icon: "🩰",
             tags: ["Design", "Business", "Responsive"],
             stats: { views: "5K+", rating: "4.9" },
-            link: "https://grivetto.github.io/ballerina/"
+            link: "https://ballerina.grivetto.eu/"
         },
         {
             id: 8,
@@ -108,7 +108,7 @@ const Portfolio = ({ onNavigate }) => {
             icon: "🍽️",
             tags: ["Restaurant", "Business", "Modern"],
             stats: { views: "8K+", rating: "4.8" },
-            link: "https://grivetto.github.io/ristorante/"
+            link: "https://ristorante.grivetto.eu/"
         },
         {
             id: 9,
@@ -130,7 +130,7 @@ const Portfolio = ({ onNavigate }) => {
             icon: "🚲",
             tags: ["Next.js", "Cycling", "Tailwind"],
             stats: { views: "1K+", rating: "5.0" },
-            link: "https://dedonato-cicli-1001602950918.europe-west1.run.app/"
+            link: "https://dedonato.grivetto.eu/"
         }
     ];
 

@@ -14,7 +14,7 @@ const PROJECTS_DATA = [
         category: 'business',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://vetraio-arcangeli-1001602950918.europe-west1.run.app/',
+        url: 'https://vetraio-arcangeli.grivetto.eu/',
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -55,6 +55,20 @@ const PROJECTS_DATA = [
                 sub: '12-Cap.',
                 url: 'https://marcoimmobiliare.it/v3/',
                 tooltip: 'V3 — Edizione editoriale in 12 capitoli'
+            },
+            {
+                id: 'cr1',
+                code: 'CR1',
+                sub: 'Torino',
+                url: 'https://real-estate-torino.grivetto.eu/',
+                tooltip: 'Cloud Run — Real Estate Marco Grivetto Torino'
+            },
+            {
+                id: 'cr2',
+                code: 'CR2',
+                sub: 'Clone',
+                url: 'https://realestatetorino-clone.grivetto.eu/',
+                tooltip: 'Cloud Run Clone — Real Estate Marco Grivetto'
             }
         ],
         desc: {
@@ -71,7 +85,7 @@ const PROJECTS_DATA = [
         category: 'business',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://atrio-1001602950918.europe-west1.run.app/',
+        url: 'https://atrio.grivetto.eu/',
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -83,7 +97,7 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Pizzerie & Cucina Italiana (10)
+    // RISTORANTI — Pizzerie & Cucina Italiana (13)
     // =========================================================================
     {
         id: 'radice_torino',
@@ -111,7 +125,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://da-pecchia-ytf6xys54q-ew.a.run.app/',
+        url: 'https://da-pecchia.grivetto.eu/',
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -129,7 +143,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://la-margherita-ytf6xys54q-ew.a.run.app/',
+        url: 'https://la-margherita.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Pizzeria La Margherita (Via Vespucci 53/D, Crocetta): ordini online e consegna diretta',
@@ -146,7 +160,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://baita-dei-7-nani-ytf6xys54q-ew.a.run.app/',
+        url: 'https://baita-dei-7-nani.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Via Andrea Doria 5, Torino Centro: cucina piemontese, paste fresche e brasati a domicilio',
@@ -163,7 +177,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://da-irene-ytf6xys54q-ew.a.run.app/',
+        url: 'https://da-irene.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Pizzeria Da Irene a Torino: pizza a lunga lievitazione, vassoio online e consegna calda',
@@ -230,7 +244,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://campanella-pizza-kebab-1001602950918.europe-west1.run.app/',
+        url: 'https://campanella-pizza-kebab.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
@@ -247,7 +261,7 @@ const PROJECTS_DATA = [
         subGroup: 'italiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://pizza-da-omar-1001602950918.europe-west1.run.app/',
+        url: 'https://pizza-da-omar.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Ordini online pizza, tegamino e kebab a domicilio a Torino',
@@ -257,20 +271,71 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'gelateria_dantan',
+        title: "Gelateria d'Antan — 3 Stili",
+        icon: '🍦',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: '3 Stili',
+        badgeType: 'heritage',
+        url: 'https://gelato.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: "Gelateria d'Antan Torino (Tre Coni Gambero Rosso): selettore live tra 3 restyling Moderno, Futuristico e Retrò",
+            en: "Gelateria d'Antan Turin (Three Cones Gambero Rosso): live switcher across Modern, Futuristic & Retro styles",
+            es: "Gelateria d'Antan Turín (Tres Conos Gambero Rosso): selector en vivo entre estilos Moderno, Futurista y Retro",
+            th: "Gelateria d'Antan ตูริน (รางวัล Gambero Rosso): สลับดีไซน์สด 3 สไตล์ โมเดิร์น ฟิวเจอริสติก และเรโทร"
+        }
+    },
+    {
+        id: 'soms',
+        title: 'Circolo Ristorante SOMS',
+        icon: '🏛️',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'grivetto.eu',
+        badgeType: 'heritage',
+        url: 'https://soms.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Circolo Ristorante Campidoglio (SOMS Torino): cucina storica piemontese, pesce fresco e prenotazione tavoli',
+            en: 'Circolo Ristorante Campidoglio (SOMS Turin): historic Piedmontese cuisine, fresh seafood & table booking',
+            es: 'Circolo Ristorante Campidoglio (SOMS Turín): cocina histórica piamontesa, pescado fresco y reservas',
+            th: 'Circolo Ristorante Campidoglio (SOMS ตูริน): อาหารพีดมอนต์ดั้งเดิม อาหารทะเลสด และระบบจองโต๊ะ'
+        }
+    },
+    {
+        id: 'michi',
+        title: 'Ristorante Da Michi',
+        icon: '🍝',
+        category: 'restaurants',
+        subGroup: 'italiani',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://michi.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Ristorante Da Michi: sapori autentici della cucina italiana, menù degustazione e atmosfera conviviale',
+            en: 'Ristorante Da Michi: authentic Italian flavors, curated menu & warm dining showcase',
+            es: 'Ristorante Da Michi: sabores auténticos de la cocina italiana, carta selecta y reservas',
+            th: 'Ristorante Da Michi: รสชาติอาหารอิตาเลียนต้นตำรับ เมนูคัดสรร และบรรยากาศอบอุ่น'
+        }
+    },
+    {
         id: 'ristorante',
-        title: 'Ristorante Gourmet',
+        title: 'The Gastronomic Hub',
         icon: '🍽️',
         category: 'restaurants',
         subGroup: 'italiani',
-        badge: 'Food',
+        badge: 'grivetto.eu',
         badgeType: 'app',
-        url: 'https://grivetto.github.io/ristorante/',
-        featured: false,
+        url: 'https://ristorante.grivetto.eu/',
+        featured: true,
         desc: {
-            it: 'Esperienza culinaria, menù digitale e prenotazioni',
-            en: 'Culinary experience, digital menu & bookings',
-            es: 'Menú digital y experiencia gastronómica',
-            th: 'ประสบการณ์อาหาร เมนูดิจิทัล และการจอง'
+            it: 'Quattro anime gastronomiche in un unico hub: esperienze culinarie, menù multilingua e prenotazioni',
+            en: 'Four culinary identities in one hub: gastronomic experiences, multilingual menus & table booking',
+            es: 'Cuatro almas gastronómicas en un solo hub: experiencias culinarias, menú multilingüe y reservas',
+            th: 'ศูนย์รวมประสบการณ์อาหาร 4 สไตล์ เมนูหลายภาษา และระบบจองโต๊ะออนไลน์'
         }
     },
 
@@ -285,7 +350,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://gandhi-ytf6xys54q-ew.a.run.app/',
+        url: 'https://gandhi.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Gandhi Ristorante Indiano a Torino: curry, specialità tandoori e naan a domicilio',
@@ -302,7 +367,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://shri-ganesh-ytf6xys54q-ew.a.run.app/',
+        url: 'https://shri-ganesh.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Shri Ganesh Torino: cucina indiana autentica a domicilio, curry speziati e forno tandoor',
@@ -319,7 +384,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://zaika-ytf6xys54q-ew.a.run.app/',
+        url: 'https://zaika.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Zaika Ristorante Indiano a Torino: ordini online di curry, biryani, tandoori e pane naan',
@@ -336,7 +401,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://jaipur-ytf6xys54q-ew.a.run.app/',
+        url: 'https://jaipur.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Jaipur Ristorante Indiano a Torino: sapori del Rajasthan, curry e tandoori a domicilio',
@@ -353,7 +418,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://karmacola-ytf6xys54q-ew.a.run.app/',
+        url: 'https://karmacola.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Karmacola Torino: cucina indiana contemporanea, curry aromatici e naan con consegna diretta',
@@ -370,7 +435,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://taj-mahal-ytf6xys54q-ew.a.run.app/',
+        url: 'https://taj-mahal.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Taj Mahal Torino: classici della tradizione indiana, tandoori e pane caldo a domicilio',
@@ -387,7 +452,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://dawat-ytf6xys54q-ew.a.run.app/',
+        url: 'https://dawat.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Dawat Torino: cucina indiana espressa a domicilio con curry, biryani e forno tandoor',
@@ -404,7 +469,7 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://haveli-ytf6xys54q-ew.a.run.app/',
+        url: 'https://haveli.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Haveli Ristorante Indiano a Torino: menù tradizionale, tandoori e consegna rapida a casa',
@@ -421,36 +486,29 @@ const PROJECTS_DATA = [
         subGroup: 'indiani',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+        url: 'https://namaste-india.grivetto.eu/',
         featured: true,
         variants: [
             {
                 id: 'v1',
                 code: 'V1',
-                sub: 'Sito',
-                url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
-                tooltip: 'V1 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
+                sub: 'App Ordini',
+                url: 'https://namaste-india.grivetto.eu/',
+                tooltip: 'V1 — Web app ordini online e consegna diretta Namaste India (grivetto.eu)'
             },
             {
                 id: 'v2',
                 code: 'V2',
-                sub: 'Ordini',
-                url: 'https://namaste-india-ytf6xys54q-ew.a.run.app/',
-                tooltip: 'V2 — Web app ordini online e consegna diretta Namaste India'
-            },
-            {
-                id: 'v3',
-                code: 'V3',
-                sub: 'Delivery',
-                url: 'https://namaste-india-1001602950918.europe-west1.run.app/',
-                tooltip: 'V3 — Edizione Delivery con checkout e tracking ordine'
+                sub: 'Sito Redesign',
+                url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+                tooltip: 'V2 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
             }
         ],
         desc: {
-            it: 'Cucina indiana a Torino dal 2003 (Corso Monte Cucco 26/B): sito ristorante e web app ordini a domicilio',
-            en: 'Authentic Indian restaurant in Turin since 2003: dining showcase & online home-delivery ordering apps',
-            es: 'Cocina india en Turín desde 2003: web del restaurante y aplicaciones de pedidos a domicilio',
-            th: 'ร้านอาหารอินเดียแท้ในตูรินตั้งแต่ปี 2003: เว็บไซต์ร้านและระบบสั่งอาหารเดลิเวอรีออนไลน์'
+            it: 'Cucina indiana a Torino dal 2003 (Corso Monte Cucco 26/B): web app ordini a domicilio e sito ristorante',
+            en: 'Authentic Indian restaurant in Turin since 2003: online home-delivery ordering app & dining showcase',
+            es: 'Cocina india en Turín desde 2003: app de pedidos a domicilio y web del restaurante',
+            th: 'ร้านอาหารอินเดียแท้ในตูรินตั้งแต่ปี 2003: ระบบสั่งอาหารเดลิเวอรีออนไลน์และเว็บไซต์ร้าน'
         }
     },
 
@@ -465,7 +523,7 @@ const PROJECTS_DATA = [
         subGroup: 'mondo',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://east-asian-kitchen-ytf6xys54q-ew.a.run.app/',
+        url: 'https://east-asian-kitchen.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Cucina asiatica a domicilio a Torino: noodles, piatti al wok e antipasti cotti al momento',
@@ -482,7 +540,7 @@ const PROJECTS_DATA = [
         subGroup: 'mondo',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://qualeaty-ytf6xys54q-ew.a.run.app/',
+        url: 'https://qualeaty.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Qualeaty Torino: burger gourmet e panini a domicilio con carne selezionata e pane tostato',
@@ -499,7 +557,7 @@ const PROJECTS_DATA = [
         subGroup: 'mondo',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://ritual-brasileiro-ytf6xys54q-ew.a.run.app/',
+        url: 'https://ritual-brasileiro.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Ritual Brasileiro Torino: carni alla brace, churrasco e specialità brasiliane a domicilio',
@@ -516,7 +574,7 @@ const PROJECTS_DATA = [
         subGroup: 'mondo',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://taiyo-sushi-ytf6xys54q-ew.a.run.app/',
+        url: 'https://taiyo-sushi.grivetto.eu/',
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -534,7 +592,7 @@ const PROJECTS_DATA = [
         subGroup: 'mondo',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://rock-burger-ytf6xys54q-ew.a.run.app/',
+        url: 'https://rock-burger.grivetto.eu/',
         featured: true,
         desc: {
             it: 'Rock Burger Torino: burger artigianali, patatine croccanti e panini caldi a domicilio',
@@ -549,9 +607,9 @@ const PROJECTS_DATA = [
         icon: '🍜',
         category: 'restaurants',
         subGroup: 'mondo',
-        badge: 'Food',
+        badge: 'grivetto.eu',
         badgeType: 'showcase',
-        url: 'https://grivetto.github.io/thay/',
+        url: 'https://thay.grivetto.eu/',
         featured: false,
         desc: {
             it: 'Portale street food autentico thailandese',
@@ -572,21 +630,21 @@ const PROJECTS_DATA = [
         subGroup: 'suite',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
+        url: 'https://risto-generico.grivetto.eu/',
         featured: true,
         variants: [
             {
                 id: 'v1',
                 code: 'V1',
                 sub: 'App Ordini',
-                url: 'https://risto-generico-1001602950918.europe-west1.run.app/',
+                url: 'https://risto-generico.grivetto.eu/',
                 tooltip: 'V1 — Demo web app ordinazioni ristorante con menù, carrello e consegna'
             },
             {
                 id: 'v2',
                 code: 'V2',
                 sub: 'Personalizza',
-                url: 'https://risto-generico-1001602950918.europe-west1.run.app/personalizza',
+                url: 'https://risto-generico.grivetto.eu/personalizza',
                 tooltip: 'V2 — Configuratore live per personalizzare brand, menù e stile'
             }
         ],
@@ -659,13 +717,29 @@ const PROJECTS_DATA = [
         category: 'business',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://otticaferrari-demo-1001602950918.europe-west1.run.app/',
+        url: 'https://otticaferrari-demo.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Restyling',
+                url: 'https://otticaferrari-demo.grivetto.eu/',
+                tooltip: 'V1 — Proposta restyling Cloud Run Ottica Ferrari Torino'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Classic',
+                url: 'https://otticaferrari.grivetto.eu/',
+                tooltip: 'V2 — Edizione classica Ottica Ferrari Optometria & Contattologia'
+            }
+        ],
         desc: {
-            it: 'Centro optometrico a Torino dal 1983: analisi visiva e occhiali su misura',
-            en: 'Optometry center in Turin since 1983: eye exams & bespoke eyewear',
-            es: 'Centro optométrico en Turín desde 1983: análisis visual y gafas a medida',
-            th: 'ศูนย์ทัศนมาตรในตูรินตั้งแต่ปี 1983 ตรวจสายตาและแว่นตาเฉพาะบุคคล'
+            it: 'Centro optometrico a Torino dal 1983: analisi visiva, contattologia e occhiali su misura',
+            en: 'Optometry center in Turin since 1983: eye exams, contactology & bespoke eyewear',
+            es: 'Centro optométrico en Turín desde 1983: análisis visual, contactología y gafas a medida',
+            th: 'ศูนย์ทัศนมาตรในตูรินตั้งแต่ปี 1983 ตรวจสายตา คอนแทคเลนส์ และแว่นตาเฉพาะบุคคล'
         }
     },
     {
@@ -675,12 +749,28 @@ const PROJECTS_DATA = [
         category: 'business',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://farmacia-rinetti-moderno-1001602950918.europe-west1.run.app/',
+        url: 'https://farmacia-rinetti-moderno.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Moderno',
+                url: 'https://farmacia-rinetti-moderno.grivetto.eu/',
+                tooltip: 'V1 — Edizione moderna Farmacia Rinetti Corso Lecce 31, Torino'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Demo',
+                url: 'https://farmacia-rinetti-demo.grivetto.eu/',
+                tooltip: 'V2 — Versione demo completa servizi e prenotazioni Farmacia Rinetti'
+            }
+        ],
         desc: {
-            it: 'Esami strumentali, analisi, prenotazioni e ordini farmaci a Torino',
-            en: 'Diagnostics, lab tests, online bookings & pharmacy orders in Turin',
-            es: 'Análisis clínicos, pruebas, citas y pedidos de farmacia en Turín',
+            it: 'Esami strumentali, analisi, prenotazioni e ordini farmaci a Torino (Corso Lecce 31)',
+            en: 'Diagnostics, lab tests, online bookings & pharmacy orders in Turin (Corso Lecce 31)',
+            es: 'Análisis clínicos, pruebas, citas y pedidos de farmacia en Turín (Corso Lecce 31)',
             th: 'บริการตรวจสุขภาพ ตรวจเลือด จองคิว และสั่งยาออนไลน์ในตูริน'
         }
     },
@@ -718,18 +808,34 @@ const PROJECTS_DATA = [
     },
     {
         id: 'grivetto_pages',
-        title: 'Grivetto Editorial',
+        title: 'Grivetto Digital & Editorial',
         icon: '🐧',
         category: 'showcase',
-        badge: 'CF Pages',
+        badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://grivetto-eu.pages.dev/',
+        url: 'https://grivetto-digital.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Digital',
+                url: 'https://grivetto-digital.grivetto.eu/',
+                tooltip: 'V1 — Digital Resilience & IT Architecture su Cloud Run (grivetto-digital.grivetto.eu)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'CF Pages',
+                url: 'https://grivetto-eu.pages.dev/',
+                tooltip: 'V2 — Portfolio editoriale minimalista su Cloudflare Pages'
+            }
+        ],
         desc: {
-            it: 'Portfolio editoriale minimalista: infrastrutture, sistemi e frontend',
-            en: 'Minimalist editorial portfolio: infrastructure, systems & frontend',
-            es: 'Portfolio editorial minimalista: infra, sistemas y frontend',
-            th: 'พอร์ตโฟลิโอสไตล์เอดิทอเรียล ระบบ โครงสร้างพื้นฐาน และฟรอนต์เอนด์'
+            it: 'Digital Resilience & IT Architecture: portfolio editoriale tra Cloud Run e Cloudflare Pages',
+            en: 'Digital Resilience & IT Architecture: editorial portfolio across Cloud Run & Cloudflare Pages',
+            es: 'Digital Resilience & IT Architecture: portfolio editorial en Cloud Run y Cloudflare Pages',
+            th: 'พอร์ตโฟลิโอสถาปัตยกรรมไอทีและฟรอนต์เอนด์บน Cloud Run และ Cloudflare Pages'
         }
     },
     {
@@ -766,18 +872,34 @@ const PROJECTS_DATA = [
     },
     {
         id: 'dedonato',
-        title: 'Bike 2026',
+        title: 'Dedonato Cicli Torino',
         icon: '🚲',
         category: 'business',
-        badge: 'Next.js / Cloud',
+        badge: 'Next.js mc2',
         badgeType: 'cloud',
-        url: 'https://dedonato-cicli-1001602950918.europe-west1.run.app/',
+        url: 'https://dedonato.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Next.js mc2',
+                url: 'https://dedonato.grivetto.eu/',
+                tooltip: 'V1 — Dedonato Cicli Next.js self-hosted su nodo mc2'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Cloud Run',
+                url: 'https://dedonato-cicli.grivetto.eu/',
+                tooltip: 'V2 — Edizione Cloud Run Dedonato Cicli Torino'
+            }
+        ],
         desc: {
-            it: 'Showroom digitale e catalogo bici da corsa 2026',
-            en: 'Digital showroom & 2026 race bike catalog',
-            es: 'Showroom digital y catálogo ciclista 2026',
-            th: 'โชว์รูมจักรยานดิจิทัลและแคตตาล็อกปี 2026'
+            it: 'Negozio bici, officina e biomeccanica 3D a Torino dal 1985: catalogo corsa, gravel ed e-bike',
+            en: 'Bike shop, workshop & 3D biomechanics in Turin since 1985: road, gravel & e-bike catalog',
+            es: 'Tienda de bicicletas, taller y biomecánica 3D en Turín desde 1985: carretera, gravel y e-bike',
+            th: 'ร้านจักรยาน ศูนย์ซ่อม และไบโอเมคานิกส์ 3 มิติในตูรินตั้งแต่ปี 1985: เสือหมอบ กราเวล และอีไบค์'
         }
     },
     {
@@ -787,13 +909,61 @@ const PROJECTS_DATA = [
         category: 'business',
         badge: 'Cloud Run',
         badgeType: 'cloud',
-        url: 'https://lessenza-salon-1001602950918.europe-west1.run.app/',
+        url: 'https://lessenza-salon.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Cloud Run',
+                url: 'https://lessenza-salon.grivetto.eu/',
+                tooltip: "V1 — L'Essenza Salone di Parrucchieri di Lusso (Cloud Run)"
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Static',
+                url: 'https://barbe.grivetto.eu/',
+                tooltip: "V2 — Edizione statica L'Essenza su barbe.grivetto.eu"
+            }
+        ],
         desc: {
             it: 'Salone di parrucchieri di lusso e prenotazioni online',
             en: 'Luxury hair salon & online booking experience',
             es: 'Salón de peluquería de lujo y reservas online',
             th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
+        }
+    },
+    {
+        id: 'gigi_decoratore',
+        title: 'Gigi il Decoratore',
+        icon: '🖌️',
+        category: 'business',
+        badge: 'grivetto.eu',
+        badgeType: 'heritage',
+        url: 'https://gigi.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Artigiano decoratore di lusso tra Torino, Milano e Roma: finiture d’interni e restauri decorativi',
+            en: 'Luxury artisanal interior decorator across Turin, Milan & Rome: bespoke finishes & restoration',
+            es: 'Artesano decorador de lujo en Turín, Milán y Roma: acabados de interiores y restauración',
+            th: 'ช่างตกแต่งภายในระดับหรูในตูริน มิลาน และโรม: งานศิลปะผนังและบูรณะตกแต่งพิเศษ'
+        }
+    },
+    {
+        id: 'customer_busico',
+        title: 'Busico — Beauty & Spa',
+        icon: '🧖‍♀️',
+        category: 'business',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://customer-busico.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Centro benessere e spa: trattamenti viso personalizzati, percorsi relax e prenotazione consulenze',
+            en: 'Wellness & spa center: bespoke facial treatments, relaxation rituals & consultation booking',
+            es: 'Centro de bienestar y spa: tratamientos faciales personalizados, relax y reserva de consultas',
+            th: 'ศูนย์สุขภาพและสปา: ทรีตเมนต์ดูแลผิวหน้าเฉพาะบุคคล ผ่อนคลาย และจองคิวรับคำปรึกษา'
         }
     },
     {
@@ -845,51 +1015,90 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'soms',
-        title: 'SOMS 1888',
-        icon: '🏛️',
-        category: 'business',
-        badge: 'Archivio',
-        badgeType: 'heritage',
-        url: 'https://grivetto.github.io/soms/',
+        id: 'serena_acrobatics',
+        title: 'Serena Franceri — Acrobatics',
+        icon: '🤸‍♀️',
+        category: 'showcase',
+        badge: 'grivetto.eu',
+        badgeType: 'showcase',
+        url: 'https://serenissa99.grivetto.eu/',
+        featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Tessuti Aerei',
+                url: 'https://serenissa99.grivetto.eu/',
+                tooltip: 'V1 — Serena Franceri: Tessuti Aerei, gallery e diario sportivo'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Bungee',
+                url: 'https://serena.grivetto.eu/',
+                tooltip: 'V2 — Serena Franceri: Bungee Acrobatics & protocolli di volo'
+            },
+            {
+                id: 'v3',
+                code: 'V3',
+                sub: 'Full Edition',
+                url: 'https://serenissa99-it.grivetto.eu/',
+                tooltip: 'V3 — Edizione completa Bungee Acrobatics & Tessuti Aerei'
+            }
+        ],
+        desc: {
+            it: 'Portfolio digitale Serena Franceri: tessuti aerei, bungee acrobatics, gallery e diario sportivo',
+            en: 'Serena Franceri digital portfolio: aerial silks, bungee acrobatics, gallery & training journal',
+            es: 'Portfolio digital de Serena Franceri: telas aéreas, bungee acrobatics, galería y diario deportivo',
+            th: 'พอร์ตโฟลิโอดิจิทัล Serena Franceri: กายกรรมผ้าแพรและบันจี้ แกลเลอรี และบันทึกการฝึกซ้อม'
+        }
+    },
+    {
+        id: 'bottega_del_sordo',
+        title: 'La Bottega del Sordo',
+        icon: '🦾',
+        category: 'showcase',
+        badge: 'Cyberpunk',
+        badgeType: 'showcase',
+        url: 'https://labottegadelsordo.grivetto.eu/',
         featured: true,
         desc: {
-            it: 'Archivio storico Società Operaia di Mutuo Soccorso',
-            en: 'Historical archive & society portal',
-            es: 'Archivo histórico y portal asociativo',
-            th: 'หอจดหมายเหตุประวัติศาสตร์และสมาคม'
+            it: 'Neo-Torino Cyber-Hardware & Neural Repairs: laboratorio riparazione cyber-deck, comm-link e impianti acustici',
+            en: 'Neo-Turin Cyber-Hardware & Neural Repairs: cyberpunk concept lab for cyber-decks & acoustic implants',
+            es: 'Neo-Turín Cyber-Hardware & Neural Repairs: laboratorio cyberpunk de cyber-decks e implantes acústicos',
+            th: 'Neo-Turin Cyber-Hardware & Neural Repairs: โชว์เคสไซเบอร์พังก์ซ่อมไซเบอร์เด็คและอุปกรณ์ประสาทเสียง'
         }
     },
     {
         id: 'ballerina',
-        title: 'Ballerina',
+        title: 'Ballerina — Il Movimento',
         icon: '🩰',
         category: 'showcase',
-        badge: 'Creative',
+        badge: 'grivetto.eu',
         badgeType: 'showcase',
-        url: 'https://grivetto.github.io/ballerina/',
+        url: 'https://ballerina.grivetto.eu/',
         featured: true,
         desc: {
-            it: 'Portfolio dinamico danza classica e performativa',
-            en: 'Performing arts & classical dance portfolio',
-            es: 'Portfolio de danza clásica y artes escénicas',
-            th: 'พอร์ตโฟลิโอศิลปะการแสดงและการเต้นบัลเลต์'
+            it: 'Portfolio dinamico danza classica e performativa in 4 atti',
+            en: 'Performing arts & classical dance portfolio in 4 acts',
+            es: 'Portfolio de danza clásica y artes escénicas en 4 actos',
+            th: 'พอร์ตโฟลิโอศิลปะการแสดงและการเต้นบัลเลต์ 4 องก์'
         }
     },
     {
         id: 'estetica',
-        title: 'Estetica & Beauty',
+        title: 'Aura Beauty & Wellness',
         icon: '💅',
         category: 'business',
-        badge: 'Landing',
+        badge: 'grivetto.eu',
         badgeType: 'app',
-        url: 'https://grivetto.github.io/estetista/',
-        featured: false,
+        url: 'https://estetista.grivetto.eu/',
+        featured: true,
         desc: {
-            it: 'Sito vetrina centro benessere e trattamenti estetici',
-            en: 'Beauty clinic & wellness center showcase',
-            es: 'Portal para centro estético y tratamientos',
-            th: 'เว็บไซต์คลินิกเสริมความงามและสุขภาพ'
+            it: 'Centro estetico, trattamenti benessere e prenotazioni online',
+            en: 'Beauty clinic, wellness treatments & online bookings',
+            es: 'Centro de estética, tratamientos de bienestar y reservas',
+            th: 'คลินิกเสริมความงาม ทรีตเมนต์สุขภาพ และระบบจองคิวออนไลน์'
         }
     },
     {
@@ -958,82 +1167,98 @@ const PROJECTS_DATA = [
     },
     {
         id: 'autoscuola_gh',
-        title: 'Autoscuola Classic',
+        title: 'Autoscuola Guido Benissimo',
         icon: '🚘',
         category: 'business',
-        badge: 'Portal',
+        badge: 'grivetto.eu',
         badgeType: 'app',
-        url: 'https://grivetto.github.io/autoscuola/',
-        featured: false,
+        url: 'https://autoscuola.grivetto.eu/',
+        featured: true,
         desc: {
-            it: 'Portale didattico e quiz per patenti',
-            en: 'Driving license quizzes & educational portal',
-            es: 'Portal de autoescuela y preparación teórica',
-            th: 'พอร์ทัลข้อสอบและบทเรียนใบขับขี่'
-        }
-    },
-    {
-        id: 'caf',
-        title: 'CAF & Fiscale',
-        icon: '🏢',
-        category: 'business',
-        badge: 'Services',
-        badgeType: 'app',
-        url: 'https://grivetto.github.io/caf/',
-        featured: false,
-        desc: {
-            it: 'Assistenza fiscale, dichiarazioni e pratiche CAF',
-            en: 'Tax advisory, fiscal services and filing support',
-            es: 'Servicios de asesoría fiscal y declaraciones',
-            th: 'บริการที่ปรึกษาภาษีและงานเอกสาร'
-        }
-    },
-    {
-        id: 'nena',
-        title: 'Nena Portfolio',
-        icon: '✨',
-        category: 'showcase',
-        badge: 'Showcase',
-        badgeType: 'showcase',
-        url: 'https://grivetto.github.io/nena/',
-        featured: false,
-        desc: {
-            it: 'Spazio creativo ed esperienza visiva personalizzata',
-            en: 'Creative visual space & tailored branding',
-            es: 'Espacio creativo y marca visual personalizada',
-            th: 'พื้นที่สร้างสรรค์และแบรนด์เฉพาะตัว'
-        }
-    },
-    {
-        id: 'michi',
-        title: 'Michi Space',
-        icon: '👤',
-        category: 'showcase',
-        badge: 'Showcase',
-        badgeType: 'showcase',
-        url: 'https://grivetto.github.io/michi/',
-        featured: false,
-        desc: {
-            it: 'Showcase personale e galleria interattiva',
-            en: 'Personal showcase & interactive gallery',
-            es: 'Showcase personal y galería interactiva',
-            th: 'แกลเลอรีส่วนตัวและการนำเสนอผลงาน'
+            it: '30 anni di esperienza a Torino: corsi patente auto/moto e prenotazione lezioni',
+            en: '30 years of driving school experience in Turin: car/bike licenses & free lesson booking',
+            es: '30 años de experiencia en Turín: cursos de conducir coche/moto y reserva de clases',
+            th: 'โรงเรียนสอนขับรถในตูรินกว่า 30 ปี: หลักสูตรใบขับขี่รถยนต์/มอเตอร์ไซค์และจองเรียน'
         }
     },
     {
         id: 'guida',
-        title: 'Guida Territoriale',
-        icon: '📍',
-        category: 'showcase',
-        badge: 'Local',
-        badgeType: 'showcase',
-        url: 'https://grivetto.github.io/guida/',
+        title: 'Quiz Guida & Sicurezza',
+        icon: '🚦',
+        category: 'business',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://guida.grivetto.eu/',
         featured: false,
         desc: {
-            it: 'Mappa e guida interattiva per punti di interesse locali',
-            en: 'Interactive map & local points of interest guide',
-            es: 'Guía y mapa interactivo de lugares locales',
-            th: 'แผนที่และคู่มือท่องเที่ยวชุมชนท้องถิ่น'
+            it: 'Allenamento interattivo su precedenze, distanza di sicurezza e norme di guida',
+            en: 'Interactive driving rules quiz covering right-of-way, safe distance & road safety',
+            es: 'Cuestionario interactivo sobre normas de tráfico, distancia de seguridad y conducción',
+            th: 'แบบฝึกหัดกฎจราจรแบบโต้ตอบ ระยะปลอดภัย และการขับขี่อย่างปลอดภัย'
+        }
+    },
+    {
+        id: 'caf',
+        title: 'CAF Italia — 3 Stili',
+        icon: '🏢',
+        category: 'business',
+        badge: '3 Stili',
+        badgeType: 'app',
+        url: 'https://caf.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Centro di Assistenza Fiscale in 3 versioni selezionabili: Moderna, Multietnica e Istituzionale',
+            en: 'Tax advisory & CAF portal with 3 live selectable editions: Modern, Multi-ethnic & Institutional',
+            es: 'Asesoría fiscal CAF en 3 versiones seleccionables: Moderna, Multiétnica e Institucional',
+            th: 'พอร์ทัลที่ปรึกษาภาษี CAF เลือกสลับได้ 3 รูปแบบ: โมเดิร์น พหุวัฒนธรรม และสถาบัน'
+        }
+    },
+    {
+        id: 'nena',
+        title: 'Nena & Aerial Arts',
+        icon: '✨',
+        category: 'showcase',
+        badge: 'grivetto.eu',
+        badgeType: 'showcase',
+        url: 'https://nena.grivetto.eu/',
+        featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Selvanea',
+                url: 'https://nena.grivetto.eu/',
+                tooltip: 'V1 — Selvanea Artvintage & spazio creativo Nena'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Aerial Arts',
+                url: 'https://nena99.grivetto.eu/',
+                tooltip: 'V2 — Aura Aerial Arts: aerial silk training & performance'
+            }
+        ],
+        desc: {
+            it: 'Spazio creativo Selvanea Artvintage e portfolio Aura Aerial Arts',
+            en: 'Selvanea Artvintage creative space & Aura Aerial Arts performance showcase',
+            es: 'Espacio creativo Selvanea Artvintage y portfolio Aura Aerial Arts',
+            th: 'พื้นที่สร้างสรรค์ Selvanea Artvintage และโชว์เคสศิลปะผ้าแพร Aura Aerial Arts'
+        }
+    },
+    {
+        id: 'redlight_showcase',
+        title: 'Isabella — Private Concept',
+        icon: '🌹',
+        category: 'showcase',
+        badge: '18+ Concept',
+        badgeType: 'showcase',
+        url: 'https://redlight.grivetto.eu/',
+        featured: false,
+        desc: {
+            it: 'Concept luxury showcase con age-gate 18+, estetica dark editorial e area riservata',
+            en: 'Luxury private showcase concept featuring 18+ age-gate & dark editorial aesthetic',
+            es: 'Concepto showcase privado de lujo con control 18+ y estética editorial oscura',
+            th: 'คอนเซปต์เว็บไซต์โชว์เคสหรูโทนดาร์กเอดิทอเรียลพร้อมระบบยืนยันอายุ 18+'
         }
     }
 ];

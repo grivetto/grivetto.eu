@@ -1,3 +1,9 @@
+## [1.3.50] - 2026-12-12
+### Changed & Added
+- Migrated all **53 `*.grivetto.eu` custom subdomains** (`31` Cloud Run apps, `21` static sites, and `1` Next.js app on `mc2`) across `src/components/WebProjectsShowcase.jsx` and `src/pages/Portfolio.jsx`, replacing legacy `*.run.app` and `grivetto.github.io/*` URLs.
+- Added newly mapped `*.grivetto.eu` projects: **Gelateria d'Antan — 3 Stili** (`gelato.grivetto.eu`), **Gigi il Decoratore** (`gigi.grivetto.eu`), **Busico — Beauty & Spa** (`customer-busico.grivetto.eu`), **Serena Franceri — Acrobatics** (`serenissa99.grivetto.eu` / `serena.grivetto.eu` / `serenissa99-it.grivetto.eu`), **La Bottega del Sordo** (`labottegadelsordo.grivetto.eu`), and **Isabella — Private Concept** (`redlight.grivetto.eu`).
+- Grouped multi-edition `.grivetto.eu` deployments into single cards with inline **Versioni** switcher pills: **Marco Immobiliare** (`+CR1/CR2`), **Dedonato Cicli Torino** (`Next.js mc2` + `Cloud Run`), **Farmacia Rinetti** (`Moderno` + `Demo`), **Ottica Ferrari** (`Restyling` + `Classic`), **L'Essenza Salon** (`Cloud Run` + `Static`), **Grivetto Digital & Editorial** (`Digital` + `CF Pages`), **Nena & Aerial Arts**, and **Namaste India**.
+
 ## [1.3.49] - 2026-12-12
 ### Added & Changed
 - Added **Vetraio Arcangeli** (`https://vetraio-arcangeli-1001602950918.europe-west1.run.app/`) to the featured **Web Project Examples** (`business`) in `src/components/WebProjectsShowcase.jsx`.

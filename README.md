@@ -5,7 +5,7 @@
 **Digital Resilience, Distributed Infrastructure & Full-Stack Engineering — Shaping the Web Since 1993**
 
 [![Live Site](https://img.shields.io/badge/Live-www.grivetto.eu-00f2ff?style=for-the-badge&logo=googlechrome&logoColor=0b0f19)](https://www.grivetto.eu/)
-[![Release](https://img.shields.io/badge/Version-v1.3.49-fbbf24?style=for-the-badge)](./CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-v1.3.50-fbbf24?style=for-the-badge)](./CHANGELOG.md)
 [![React 19](https://img.shields.io/badge/React-19.2-61dafb?style=for-the-badge&logo=react&logoColor=0b0f19)](https://react.dev/)
 [![Vite 7](https://img.shields.io/badge/Rolldown_Vite-7.2-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![i18n](https://img.shields.io/badge/i18n-EN_%7C_IT_%7C_ES_%7C_TH-10b981?style=for-the-badge)](#quad-language-i18n--technical-seo)
@@ -42,9 +42,9 @@ flowchart LR
         WebLab["web.grivetto.eu · lab.html\neurobet.grivetto.eu"]
     end
 
-    subgraph Cloud["Cloud Showcase Portfolio (50+ Live Apps)"]
-        CR["Google Cloud Run\n(europe-west1 & europe-west8)"]
-        Edge["Cloudflare Pages · AI Studio · GitHub Pages"]
+    subgraph Cloud["Unified *.grivetto.eu Custom Subdomain Mesh (53+ Live Apps)"]
+        CR["31 Cloud Run Apps\n(*.grivetto.eu · europe-west1 / west8)"]
+        Edge["21 Static Sites + mc2 Next.js\n(*.grivetto.eu · Cloudflare · AI Studio)"]
     end
 
     subgraph CICD["Automated Release Pipeline"]
@@ -74,11 +74,10 @@ An operational cyberdesk embedded directly on the homepage:
 A curated, filterable showcase of **50+ live production & demo web applications** across Google Cloud Run, Google AI Studio, Cloudflare Pages, Netlify, and GitHub Pages:
 - **Smart Categories**: `🌟 Tutti` (8 curated flagship cards + expandable full catalog), `🍽️ Ristoranti`, `⚡ AI & Cloud`, `💼 Business & Servizi`, and `🎨 Showcase & Web`.
 - **Dedicated `🍽️ Ristoranti` Sub-Filters**: Organized by cuisine & purpose — *Pizzerie & Italiani*, *Indiani*, *Burger, Sushi & Mondo*, and *Demo & AI*.
-- **Inline Multi-Version Switcher (`V1` / `V2` / `V3`)**: Multi-edition projects are grouped into a single semantic card with touch-friendly inline pills:
-  - **Marco Immobiliare** (`marcoimmobiliare.it` → `V1 · Realevate`, `V2 · Privy`, `V3 · 12-Cap.`)
-  - **Dù Cesari** (`V1 · Redesign`, `V2 · Dark & Gold`)
-  - **Namaste India** (`V1 · Sito`, `V2 · Ordini`, `V3 · Delivery`)
-  - **Il Tuo Ristorante (Suite)** (`V1 · App Ordini`, `V2 · Personalizza`)
+- **Inline Multi-Version Switcher (`V1` / `V2` / `V3`)**: Multi-edition projects are grouped into a single semantic card with touch-friendly inline pills across the unified `*.grivetto.eu` subdomain mesh:
+  - **Marco Immobiliare** (`marcoimmobiliare.it` → `V1 · Realevate`, `V2 · Privy`, `V3 · 12-Cap.`, `CR1 · Torino`, `CR2 · Clone`)
+  - **Dedonato Cicli Torino** (`dedonato.grivetto.eu` Next.js on `mc2` + `dedonato-cicli.grivetto.eu` Cloud Run)
+  - **Dù Cesari**, **Namaste India**, **Il Tuo Ristorante (Suite)**, **Farmacia Rinetti**, **Ottica Ferrari**, **L'Essenza Salon**, **Serena Franceri — Acrobatics**, **Grivetto Digital & Editorial**, **Nena & Aerial Arts**.
 
 ### ☎️ 3. 1992 Internet Dial-Up & Lynx 2.0 Simulator (`/vintage`)
 A playable historical tribute to the birth of the Italian & European web (`src/components/Lynx1992Simulator.jsx`, `src/pages/VintagePortal.jsx`):
@@ -160,7 +159,7 @@ grivetto.eu/
 │   ├── App.jsx                     # Router, lazy modules, JSON-LD & hreflang SEO
 │   └── translations.js             # Complete EN / IT / ES / TH dictionary
 ├── CHANGELOG.md                    # Full semantic version history
-├── package.json                    # Dependencies & scripts (v1.3.49)
+├── package.json                    # Dependencies & scripts (v1.3.50)
 └── vite.config.js                  # Vite configuration
 ```
 
@@ -202,6 +201,7 @@ Every push to `work-in-progress` or `main` triggers [`.github/workflows/deploy.y
 
 Full version history is maintained in [**CHANGELOG.md**](./CHANGELOG.md).
 
+- **`v1.3.50`** — Migrated all **53 `*.grivetto.eu` custom subdomains** (`31` Cloud Run + `21` Static + `1` Next.js on `mc2`) across the Showcase & Portfolio, added 6 new `.grivetto.eu` projects, and unified multi-edition cards.
 - **`v1.3.49`** — Added **Vetraio Arcangeli**, grouped multi-version restaurant projects (**Dù Cesari**, **Namaste India**, **Il Tuo Ristorante Suite**) into inline `V1`/`V2`/`V3` cards, and overhauled `README.md`.
 - **`v1.3.48`** — Unified **Marco Immobiliare** (`marcoimmobiliare.it`) with inline `V1 · Realevate`, `V2 · Privy`, `V3 · 12-Cap.` pills.
 - **`v1.3.44–46`** — Launched the dedicated **🍽️ Ristoranti** showcase with 4 cuisine sub-filters + **RADICE** & **ATRIO**.
