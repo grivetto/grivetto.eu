@@ -682,9 +682,10 @@ const PROJECTS_DATA = [
         title: 'TeoriaB — Quiz Patente',
         icon: '🚗',
         category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://teoriab-631255852704.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/teoriab/',
+        migrated: true,
         featured: true,
         defaultFeatured: true,
         desc: {
