@@ -105,9 +105,10 @@ const PROJECTS_DATA = [
         icon: '🌿',
         category: 'restaurants',
         subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://radice-631255852704.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/radice/',
+        migrated: true,
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -1327,6 +1328,7 @@ const CATEGORIES = [
 ];
 
 const isCloudRunProject = (p) =>
+    p.migrated === true ||
     /run\.app|netlify\.app/.test(p.url || '') ||
     (p.variants || []).some((v) => /run\.app|netlify\.app/.test(v.url || ''));
 
