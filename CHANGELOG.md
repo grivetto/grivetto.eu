@@ -1,3 +1,7 @@
+## [1.3.51] - 2026-12-13
+### Changed
+- Migrated all remaining static `*.run.app` and `*.netlify.app` projects onto `https://www.grivetto.eu/<slug>/` (`radice`, `teoriab`, `ristoai`, `ortiga`, `ducesari`, `ducesari-dark`, `namaste`, `drpaws`, `omni`) in `src/components/WebProjectsShowcase.jsx`, marking them with `badge: 'grivetto.eu'` and `migrated: true`.
+
 ## [1.3.50] - 2026-12-12
 ### Changed & Added
 - Migrated all **53 `*.grivetto.eu` custom subdomains** (`31` Cloud Run apps, `21` static sites, and `1` Next.js app on `mc2`) across `src/components/WebProjectsShowcase.jsx` and `src/pages/Portfolio.jsx`, replacing legacy `*.run.app` and `grivetto.github.io/*` URLs.

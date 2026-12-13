@@ -105,9 +105,10 @@ const PROJECTS_DATA = [
         icon: '🌿',
         category: 'restaurants',
         subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://radice-631255852704.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/radice/',
+        migrated: true,
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -192,9 +193,10 @@ const PROJECTS_DATA = [
         icon: '🍕',
         category: 'restaurants',
         subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://ortiga-redesign-631255852704.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/ortiga/',
+        migrated: true,
         featured: true,
         desc: {
             it: 'Pizza d’autore e cucina italiana contemporanea a Torino dal 2020: menù e specialità',
@@ -209,23 +211,24 @@ const PROJECTS_DATA = [
         icon: '🍷',
         category: 'restaurants',
         subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/ducesari/',
+        migrated: true,
         featured: true,
         variants: [
             {
                 id: 'v1',
                 code: 'V1',
                 sub: 'Redesign',
-                url: 'https://ducesari-redesign-1001602950918.europe-west8.run.app/',
+                url: 'https://www.grivetto.eu/ducesari/',
                 tooltip: 'V1 — Proposta Redesign trattoria romana Dù Cesari (Torino e Lissone)'
             },
             {
                 id: 'v2',
                 code: 'V2',
                 sub: 'Dark & Gold',
-                url: 'https://ducesari-177793533760.europe-west1.run.app/',
+                url: 'https://www.grivetto.eu/ducesari-dark/',
                 tooltip: 'V2 — Concept Dark & Gold per Dù Cesari (Torino e Lissone)'
             }
         ],
@@ -484,9 +487,10 @@ const PROJECTS_DATA = [
         icon: '🪷',
         category: 'restaurants',
         subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
         url: 'https://namaste-india.grivetto.eu/',
+        migrated: true,
         featured: true,
         variants: [
             {
@@ -500,7 +504,7 @@ const PROJECTS_DATA = [
                 id: 'v2',
                 code: 'V2',
                 sub: 'Sito Redesign',
-                url: 'https://namaste-redesign-631255852704.europe-west8.run.app/',
+                url: 'https://www.grivetto.eu/namaste/',
                 tooltip: 'V2 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
             }
         ],
@@ -661,9 +665,10 @@ const PROJECTS_DATA = [
         icon: '👨‍🍳',
         category: 'restaurants',
         subGroup: 'suite',
-        badge: 'AI Suite',
-        badgeType: 'ai',
-        url: 'https://stalwart-gecko-91ab91.netlify.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/ristoai/',
+        migrated: true,
         featured: true,
         desc: {
             it: 'Assistente AI per ordini e ristorazione smart',
@@ -681,9 +686,10 @@ const PROJECTS_DATA = [
         title: 'TeoriaB — Quiz Patente',
         icon: '🚗',
         category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://teoriab-631255852704.europe-west8.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/teoriab/',
+        migrated: true,
         featured: true,
         defaultFeatured: true,
         desc: {
@@ -859,9 +865,10 @@ const PROJECTS_DATA = [
         title: 'Dr. Paws',
         icon: '🐾',
         category: 'ai',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://gestione-clinica-veterinaria-prenotazioni-244018943158.europe-west1.run.app/',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/drpaws/',
+        migrated: true,
         featured: true,
         desc: {
             it: 'Gestionale clinica veterinaria & prenotazioni',
@@ -1154,15 +1161,16 @@ const PROJECTS_DATA = [
         title: 'Omni Landing (VI Made)',
         icon: '😊',
         category: 'ai',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://omni-landing-244018943158.europe-west1.run.app',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/omni/',
+        migrated: true,
         featured: false,
         desc: {
-            it: 'Landing page omnicanale su Google Cloud Run',
-            en: 'Omnichannel landing page on Google Cloud Run',
-            es: 'Landing page omnicanal en Google Cloud Run',
-            th: 'หน้าแลนดิ้งเพจบน Google Cloud Run'
+            it: 'Landing page omnicanale su grivetto.eu',
+            en: 'Omnichannel landing page on grivetto.eu',
+            es: 'Landing page omnicanal en grivetto.eu',
+            th: 'หน้าแลนดิ้งเพจบน grivetto.eu'
         }
     },
     {
@@ -1327,6 +1335,7 @@ const CATEGORIES = [
 ];
 
 const isCloudRunProject = (p) =>
+    p.migrated === true ||
     /run\.app|netlify\.app/.test(p.url || '') ||
     (p.variants || []).some((v) => /run\.app|netlify\.app/.test(v.url || ''));
 
