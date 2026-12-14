@@ -1,3 +1,8 @@
+## [1.3.52] - 2026-12-14
+### Changed
+- Reorganized the **Ristoranti** showcase into two clean subgroups: **Siti Ristoranti & Concept Su Misura (10)** and **App Delivery — Concept "Pizza da Omar" (20)**.
+- In the default **Ristoranti → Tutti** view, the 20 delivery apps built on the Pizza da Omar concept collapse to show only the flagship **Pizza da Omar** (`https://pizza-da-omar.grivetto.eu/`) with an inline expand toggle (+19 variants), and are also browsable directly via the dedicated sub-filter tab.
+
 ## [1.3.51] - 2026-12-13
 ### Changed
 - Migrated all remaining static `*.run.app` and `*.netlify.app` projects onto `https://www.grivetto.eu/<slug>/` (`radice`, `teoriab`, `ristoai`, `ortiga`, `ducesari`, `ducesari-dark`, `namaste`, `drpaws`, `omni`) in `src/components/WebProjectsShowcase.jsx`, marking them with `badge: 'grivetto.eu'` and `migrated: true`.

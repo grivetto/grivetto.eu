@@ -97,14 +97,14 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Pizzerie & Cucina Italiana (13)
+    // RISTORANTI — Siti Su Misura & Concept Unici (10)
     // =========================================================================
     {
         id: 'radice_torino',
         title: 'RADICE — Fine Dining',
         icon: '🌿',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'app',
         url: 'https://www.grivetto.eu/radice/',
@@ -119,103 +119,17 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'da_pecchia',
-        title: 'Da Pecchia',
-        icon: '🍕',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://da-pecchia.grivetto.eu/',
-        featured: true,
-        defaultFeatured: true,
-        desc: {
-            it: 'Da Pecchia Pizza e Sfizi (Via Genova 63, Torino): pizza a lunga lievitazione a domicilio',
-            en: 'Da Pecchia Pizza & Sfizi (Via Genova 63, Turin): long-fermentation pizza delivery app',
-            es: 'Da Pecchia Pizza y Sfizi (Via Genova 63, Turín): pizza de larga fermentación a domicilio',
-            th: 'Da Pecchia Pizza & Sfizi (ตูริน): เว็บแอปสั่งพิซซ่าแป้งหมักนานพร้อมจัดส่งถึงบ้าน'
-        }
-    },
-    {
-        id: 'la_margherita',
-        title: 'La Margherita',
-        icon: '🍕',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://la-margherita.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Pizzeria La Margherita (Via Vespucci 53/D, Crocetta): ordini online e consegna diretta',
-            en: 'Pizzeria La Margherita (Crocetta, Turin): online pizza ordering & direct courier delivery',
-            es: 'Pizzeria La Margherita (Crocetta, Turín): pedidos online de pizza y entrega directa',
-            th: 'Pizzeria La Margherita (โครเชตตา ตูริน): สั่งพิซซ่าออนไลน์และจัดส่งโดยตรง'
-        }
-    },
-    {
-        id: 'baita_7_nani',
-        title: 'Baita dei 7 Nani',
-        icon: '🥘',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://baita-dei-7-nani.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Via Andrea Doria 5, Torino Centro: cucina piemontese, paste fresche e brasati a domicilio',
-            en: 'Via Andrea Doria 5, Downtown Turin: Piedmontese cuisine, fresh pasta & braised dishes delivery',
-            es: 'Via Andrea Doria 5, Turín Centro: cocina piamontesa, pastas frescas y estofados a domicilio',
-            th: 'ร้านอาหารพื้นเมืองพีดมอนต์ใจกลางตูริน พาสต้าเส้นสดและเนื้อตุ๋นพร้อมบริการเดลิเวอรี'
-        }
-    },
-    {
-        id: 'da_irene',
-        title: 'Da Irene',
-        icon: '🍕',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://da-irene.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Pizzeria Da Irene a Torino: pizza a lunga lievitazione, vassoio online e consegna calda',
-            en: 'Pizzeria Da Irene in Turin: long-fermentation pizza, online tray & hot home delivery',
-            es: 'Pizzeria Da Irene en Turín: pizza de larga fermentación, pedido online y entrega caliente',
-            th: 'Pizzeria Da Irene ตูริน: พิซซ่าแป้งหมักนาน สั่งออนไลน์และจัดส่งร้อนถึงบ้าน'
-        }
-    },
-    {
-        id: 'ortiga_ristorante',
-        title: 'Ortiga — Ristorante Pizzeria',
-        icon: '🍕',
-        category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://www.grivetto.eu/ortiga/',
-        migrated: true,
-        featured: true,
-        desc: {
-            it: 'Pizza d’autore e cucina italiana contemporanea a Torino dal 2020: menù e specialità',
-            en: 'Artisanal pizza & contemporary Italian cuisine in Turin since 2020: menu & specialties',
-            es: 'Pizza de autor y cocina italiana contemporánea en Turín desde 2020: menú y especialidades',
-            th: 'พิซซ่าสูตรพิเศษและอาหารอิตาเลียนร่วมสมัยในตูรินตั้งแต่ปี 2020 เมนูและเมนูซิกเนเจอร์'
-        }
-    },
-    {
         id: 'du_cesari',
         title: 'Dù Cesari',
         icon: '🍷',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'app',
         url: 'https://www.grivetto.eu/ducesari/',
         migrated: true,
         featured: true,
+        defaultFeatured: true,
         variants: [
             {
                 id: 'v1',
@@ -240,37 +154,55 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'campanella_delivery',
-        title: 'Campanella — Delivery',
-        icon: '🥙',
+        id: 'ortiga_ristorante',
+        title: 'Ortiga — Ristorante Pizzeria',
+        icon: '🍕',
         category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://campanella-pizza-kebab.grivetto.eu/',
+        subGroup: 'custom',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/ortiga/',
+        migrated: true,
         featured: true,
         desc: {
-            it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
-            en: 'Online delivery ordering web app for Pizza Kebab Campanella Turin: 39 pizzas in 3 sizes, kebab, tacos & kitchen KDS',
-            es: 'Web app de pedidos a domicilio para Pizza Kebab Campanella Turín: 39 pizzas en 3 tamaños, kebab, tacos y KDS cocina',
-            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Pizza Kebab Campanella ตูริน พิซซ่า 39 หน้า 3 ขนาด เคบับ ทาโก้ และระบบครัว KDS'
+            it: 'Pizza d’autore e cucina italiana contemporanea a Torino dal 2020: menù e specialità',
+            en: 'Artisanal pizza & contemporary Italian cuisine in Turin since 2020: menu & specialties',
+            es: 'Pizza de autor y cocina italiana contemporánea en Turín desde 2020: menú y especialidades',
+            th: 'พิซซ่าสูตรพิเศษและอาหารอิตาเลียนร่วมสมัยในตูรินตั้งแต่ปี 2020 เมนูและเมนูซิกเนเจอร์'
         }
     },
     {
-        id: 'pizza_da_omar',
-        title: 'Pizza da Omar',
-        icon: '🍕',
+        id: 'namaste_india',
+        title: 'Namaste India',
+        icon: '🪷',
         category: 'restaurants',
-        subGroup: 'italiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://pizza-da-omar.grivetto.eu/',
+        subGroup: 'custom',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/namaste/',
+        migrated: true,
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Sito Redesign',
+                url: 'https://www.grivetto.eu/namaste/',
+                tooltip: 'V1 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'App Ordini',
+                url: 'https://namaste-india.grivetto.eu/',
+                tooltip: 'V2 — Web app ordini online e consegna diretta Namaste India (grivetto.eu)'
+            }
+        ],
         desc: {
-            it: 'Ordini online pizza, tegamino e kebab a domicilio a Torino',
-            en: 'Online ordering for pizza, tegamino & kebab delivery in Turin',
-            es: 'Pedidos online de pizza, tegamino y kebab a domicilio en Turín',
-            th: 'สั่งพิซซ่าและเคบับออนไลน์พร้อมบริการจัดส่งในตูริน'
+            it: 'Cucina indiana a Torino dal 2003 (Corso Monte Cucco 26/B): sito ristorante e web app ordini a domicilio',
+            en: 'Authentic Indian restaurant in Turin since 2003: dining showcase & online home-delivery ordering app',
+            es: 'Cocina india en Turín desde 2003: web del restaurante y app de pedidos a domicilio',
+            th: 'ร้านอาหารอินเดียแท้ในตูรินตั้งแต่ปี 2003: เว็บไซต์ร้านและระบบสั่งอาหารเดลิเวอรีออนไลน์'
         }
     },
     {
@@ -278,7 +210,7 @@ const PROJECTS_DATA = [
         title: "Gelateria d'Antan — 3 Stili",
         icon: '🍦',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: '3 Stili',
         badgeType: 'heritage',
         url: 'https://gelato.grivetto.eu/',
@@ -295,7 +227,7 @@ const PROJECTS_DATA = [
         title: 'Circolo Ristorante SOMS',
         icon: '🏛️',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'heritage',
         url: 'https://soms.grivetto.eu/',
@@ -312,7 +244,7 @@ const PROJECTS_DATA = [
         title: 'Ristorante Da Michi',
         icon: '🍝',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'app',
         url: 'https://michi.grivetto.eu/',
@@ -329,7 +261,7 @@ const PROJECTS_DATA = [
         title: 'The Gastronomic Hub',
         icon: '🍽️',
         category: 'restaurants',
-        subGroup: 'italiani',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'app',
         url: 'https://ristorante.grivetto.eu/',
@@ -341,276 +273,12 @@ const PROJECTS_DATA = [
             th: 'ศูนย์รวมประสบการณ์อาหาร 4 สไตล์ เมนูหลายภาษา และระบบจองโต๊ะออนไลน์'
         }
     },
-
-    // =========================================================================
-    // RISTORANTI — Indiani (9)
-    // =========================================================================
-    {
-        id: 'gandhi',
-        title: 'Gandhi',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://gandhi.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Gandhi Ristorante Indiano a Torino: curry, specialità tandoori e naan a domicilio',
-            en: 'Gandhi Indian Restaurant in Turin: curry, tandoori specialties & fresh naan delivery',
-            es: 'Gandhi Restaurante Indio en Turín: curry, especialidades tandoori y naan a domicilio',
-            th: 'ร้านอาหารอินเดีย Gandhi ตูริน: แกง ทันดูรี และแป้งนานอบสดส่งตรงถึงบ้าน'
-        }
-    },
-    {
-        id: 'shri_ganesh',
-        title: 'Shri Ganesh',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://shri-ganesh.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Shri Ganesh Torino: cucina indiana autentica a domicilio, curry speziati e forno tandoor',
-            en: 'Shri Ganesh Turin: authentic Indian home delivery, spiced curries & tandoor oven dishes',
-            es: 'Shri Ganesh Turín: cocina india auténtica a domicilio, currys especiados y horno tandoor',
-            th: 'Shri Ganesh ตูริน: อาหารอินเดียแท้เดลิเวอรี แกงเครื่องเทศและเมนูเตาทันดูร์'
-        }
-    },
-    {
-        id: 'zaika',
-        title: 'Zaika',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://zaika.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Zaika Ristorante Indiano a Torino: ordini online di curry, biryani, tandoori e pane naan',
-            en: 'Zaika Indian Restaurant in Turin: online ordering for curry, biryani, tandoori & naan',
-            es: 'Zaika Restaurante Indio en Turín: pedidos online de curry, biryani, tandoori y naan',
-            th: 'Zaika ร้านอาหารอินเดียตูริน: สั่งแกง ข้าวหมกบริยานี ทันดูรี และนานออนไลน์'
-        }
-    },
-    {
-        id: 'jaipur',
-        title: 'Jaipur',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://jaipur.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Jaipur Ristorante Indiano a Torino: sapori del Rajasthan, curry e tandoori a domicilio',
-            en: 'Jaipur Indian Restaurant in Turin: Rajasthan flavors, curries & tandoori delivery',
-            es: 'Jaipur Restaurante Indio en Turín: sabores de Rajastán, currys y tandoori a domicilio',
-            th: 'Jaipur ร้านอาหารอินเดียตูริน: รสชาติสไตล์ราชาสถาน แกงและทันดูรีเดลิเวอรี'
-        }
-    },
-    {
-        id: 'karmacola',
-        title: 'Karmacola',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://karmacola.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Karmacola Torino: cucina indiana contemporanea, curry aromatici e naan con consegna diretta',
-            en: 'Karmacola Turin: contemporary Indian kitchen, aromatic curries & naan direct delivery',
-            es: 'Karmacola Turín: cocina india contemporánea, currys aromáticos y naan con entrega directa',
-            th: 'Karmacola ตูริน: อาหารอินเดียร่วมสมัย แกงหอมกรุ่นและนานพร้อมจัดส่งโดยตรง'
-        }
-    },
-    {
-        id: 'taj_mahal',
-        title: 'Taj Mahal',
-        icon: '🕌',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://taj-mahal.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Taj Mahal Torino: classici della tradizione indiana, tandoori e pane caldo a domicilio',
-            en: 'Taj Mahal Turin: classic Indian specialties, tandoori dishes & warm naan delivery',
-            es: 'Taj Mahal Turín: clásicos de la cocina india, platos tandoori y naan caliente a domicilio',
-            th: 'Taj Mahal ตูริน: อาหารอินเดียต้นตำรับ เมนูทันดูรีและแป้งนานร้อนๆ เดลิเวอรี'
-        }
-    },
-    {
-        id: 'dawat',
-        title: 'Dawat',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://dawat.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Dawat Torino: cucina indiana espressa a domicilio con curry, biryani e forno tandoor',
-            en: 'Dawat Turin: freshly prepared Indian delivery with curry, biryani & tandoor specialties',
-            es: 'Dawat Turín: cocina india recién hecha a domicilio con curry, biryani y horno tandoor',
-            th: 'Dawat ตูริน: อาหารอินเดียปรุงสดเดลิเวอรี แกง บริยานี และเมนูเตาทันดูร์'
-        }
-    },
-    {
-        id: 'haveli',
-        title: 'Haveli',
-        icon: '🍛',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://haveli.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Haveli Ristorante Indiano a Torino: menù tradizionale, tandoori e consegna rapida a casa',
-            en: 'Haveli Indian Restaurant in Turin: traditional menu, tandoori & fast home delivery',
-            es: 'Haveli Restaurante Indio en Turín: menú tradicional, tandoori y entrega rápida a casa',
-            th: 'Haveli ร้านอาหารอินเดียตูริน: เมนูดั้งเดิม ทันดูรี และบริการจัดส่งด่วนถึงบ้าน'
-        }
-    },
-    {
-        id: 'namaste_india',
-        title: 'Namaste India',
-        icon: '🪷',
-        category: 'restaurants',
-        subGroup: 'indiani',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://namaste-india.grivetto.eu/',
-        migrated: true,
-        featured: true,
-        variants: [
-            {
-                id: 'v1',
-                code: 'V1',
-                sub: 'App Ordini',
-                url: 'https://namaste-india.grivetto.eu/',
-                tooltip: 'V1 — Web app ordini online e consegna diretta Namaste India (grivetto.eu)'
-            },
-            {
-                id: 'v2',
-                code: 'V2',
-                sub: 'Sito Redesign',
-                url: 'https://www.grivetto.eu/namaste/',
-                tooltip: 'V2 — Sito ristorante redesign Namaste (Corso Monte Cucco 26/B, Torino)'
-            }
-        ],
-        desc: {
-            it: 'Cucina indiana a Torino dal 2003 (Corso Monte Cucco 26/B): web app ordini a domicilio e sito ristorante',
-            en: 'Authentic Indian restaurant in Turin since 2003: online home-delivery ordering app & dining showcase',
-            es: 'Cocina india en Turín desde 2003: app de pedidos a domicilio y web del restaurante',
-            th: 'ร้านอาหารอินเดียแท้ในตูรินตั้งแต่ปี 2003: ระบบสั่งอาหารเดลิเวอรีออนไลน์และเว็บไซต์ร้าน'
-        }
-    },
-
-    // =========================================================================
-    // RISTORANTI — Burger, Sushi & Cucine dal Mondo (6)
-    // =========================================================================
-    {
-        id: 'east_asian_kitchen',
-        title: 'East Asian Kitchen',
-        icon: '🥢',
-        category: 'restaurants',
-        subGroup: 'mondo',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://east-asian-kitchen.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Cucina asiatica a domicilio a Torino: noodles, piatti al wok e antipasti cotti al momento',
-            en: 'Asian kitchen home delivery in Turin: wok dishes, noodles & freshly cooked starters',
-            es: 'Cocina asiática a domicilio en Turín: noodles, platos al wok y entrantes al momento',
-            th: 'อาหารเอเชียเดลิเวอรีในตูริน ก๋วยเตี๋ยว ผัดกระทะร้อน และอาหารเรียกน้ำย่อยปรุงสด'
-        }
-    },
-    {
-        id: 'qualeaty',
-        title: 'Qualeaty',
-        icon: '🍔',
-        category: 'restaurants',
-        subGroup: 'mondo',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://qualeaty.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Qualeaty Torino: burger gourmet e panini a domicilio con carne selezionata e pane tostato',
-            en: 'Qualeaty Turin: gourmet burgers & sandwiches delivered hot with selected beef & toasted buns',
-            es: 'Qualeaty Turín: hamburguesas gourmet y sándwiches a domicilio con carne seleccionada',
-            th: 'Qualeaty ตูริน: เบอร์เกอร์กูร์เมต์และแซนด์วิชเดลิเวอรี เนื้อคัดพิเศษและขนมปังปิ้งสด'
-        }
-    },
-    {
-        id: 'ritual_brasileiro',
-        title: 'Ritual Brasileiro',
-        icon: '🥩',
-        category: 'restaurants',
-        subGroup: 'mondo',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://ritual-brasileiro.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Ritual Brasileiro Torino: carni alla brace, churrasco e specialità brasiliane a domicilio',
-            en: 'Ritual Brasileiro Turin: charcoal-grilled meats, churrasco & Brazilian specialties delivery',
-            es: 'Ritual Brasileiro Turín: carnes a la brasa, churrasco y especialidades brasileñas a domicilio',
-            th: 'Ritual Brasileiro ตูริน: เนื้อย่างเตาถ่าน ชูร์ราสโก และอาหารบราซิลแท้เดลิเวอรี'
-        }
-    },
-    {
-        id: 'taiyo_sushi',
-        title: 'Taiyo Sushi',
-        icon: '🍣',
-        category: 'restaurants',
-        subGroup: 'mondo',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://taiyo-sushi.grivetto.eu/',
-        featured: true,
-        defaultFeatured: true,
-        desc: {
-            it: 'Taiyo Sushi Torino: sushi, uramaki, sashimi e cucina giapponese preparati al momento',
-            en: 'Taiyo Sushi Turin: sushi, uramaki, sashimi & Japanese dishes freshly prepared for delivery',
-            es: 'Taiyo Sushi Turín: sushi, uramaki, sashimi y cocina japonesa preparada al momento',
-            th: 'Taiyo Sushi ตูริน: ซูชิ อุรามากิ ซาชิมิ และอาหารญี่ปุ่นปั้นสดพร้อมจัดส่ง'
-        }
-    },
-    {
-        id: 'rock_burger',
-        title: 'Rock Burger',
-        icon: '🎸',
-        category: 'restaurants',
-        subGroup: 'mondo',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://rock-burger.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Rock Burger Torino: burger artigianali, patatine croccanti e panini caldi a domicilio',
-            en: 'Rock Burger Turin: handcrafted burgers, crispy fries & hot sandwiches home delivery',
-            es: 'Rock Burger Turín: hamburguesas artesanas, patatas crujientes y bocadillos a domicilio',
-            th: 'Rock Burger ตูริน: เบอร์เกอร์ทำมือ เฟรนช์ฟรายส์กรอบ และแซนด์วิชร้อนเดลิเวอรี'
-        }
-    },
     {
         id: 'thay',
         title: 'Thay Street Food',
         icon: '🍜',
         category: 'restaurants',
-        subGroup: 'mondo',
+        subGroup: 'custom',
         badge: 'grivetto.eu',
         badgeType: 'showcase',
         url: 'https://thay.grivetto.eu/',
@@ -622,16 +290,53 @@ const PROJECTS_DATA = [
             th: 'เว็บไซต์อาหารริมทางไทยแท้'
         }
     },
+    {
+        id: 'ristoai',
+        title: 'RistoAI',
+        icon: '👨‍🍳',
+        category: 'restaurants',
+        subGroup: 'custom',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://www.grivetto.eu/ristoai/',
+        migrated: true,
+        featured: true,
+        desc: {
+            it: 'Assistente AI per ordini e ristorazione smart',
+            en: 'AI assistant for smart restaurant workflows',
+            es: 'Asistente de IA para hostelería inteligente',
+            th: 'ระบบปัญญาประดิษฐ์สำหรับร้านอาหารอัจฉริยะ'
+        }
+    },
 
     // =========================================================================
-    // RISTORANTI — Demo, Configuratore & AI Ristorazione (2)
+    // RISTORANTI — App Delivery · Concept "Pizza da Omar" (20)
     // =========================================================================
+    {
+        id: 'pizza_da_omar',
+        title: 'Pizza da Omar',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Concept #1',
+        badgeType: 'cloud',
+        url: 'https://pizza-da-omar.grivetto.eu/',
+        featured: true,
+        defaultFeatured: true,
+        isConceptLead: true,
+        desc: {
+            it: 'Concept capostipite ordini a domicilio: pizza, tegamino e kebab online a Torino (base di tutte le 20 app delivery)',
+            en: 'Flagship delivery ordering concept: online pizza, tegamino & kebab in Turin (template powering all 20 delivery apps)',
+            es: 'Concepto original de pedidos a domicilio: pizza, tegamino y kebab online en Turín (base de las 20 apps delivery)',
+            th: 'ต้นแบบเว็บแอปสั่งอาหารเดลิเวอรี Pizza da Omar ตูริน (โครงสร้างหลักของเว็บสั่งอาหารทั้ง 20 ร้าน)'
+        }
+    },
     {
         id: 'risto_generico_demo',
         title: 'Il Tuo Ristorante (Suite)',
-        icon: '🍝',
+        icon: '🎛️',
         category: 'restaurants',
-        subGroup: 'suite',
+        subGroup: 'omar_concept',
         badge: 'Cloud Run',
         badgeType: 'cloud',
         url: 'https://risto-generico.grivetto.eu/',
@@ -660,21 +365,309 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'ristoai',
-        title: 'RistoAI',
-        icon: '👨‍🍳',
+        id: 'campanella_delivery',
+        title: 'Campanella — Delivery',
+        icon: '🥙',
         category: 'restaurants',
-        subGroup: 'suite',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://www.grivetto.eu/ristoai/',
-        migrated: true,
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://campanella-pizza-kebab.grivetto.eu/',
         featured: true,
         desc: {
-            it: 'Assistente AI per ordini e ristorazione smart',
-            en: 'AI assistant for smart restaurant workflows',
-            es: 'Asistente de IA para hostelería inteligente',
-            th: 'ระบบปัญญาประดิษฐ์สำหรับร้านอาหารอัจฉริยะ'
+            it: 'Web app ordini a domicilio per Pizza Kebab Campanella Torino: 39 pizze in 3 formati, kebab, tacos e KDS cucina',
+            en: 'Online delivery ordering web app for Pizza Kebab Campanella Turin: 39 pizzas in 3 sizes, kebab, tacos & kitchen KDS',
+            es: 'Web app de pedidos a domicilio para Pizza Kebab Campanella Turín: 39 pizzas en 3 tamaños, kebab, tacos y KDS cocina',
+            th: 'เว็บแอปสั่งอาหารเดลิเวอรีสำหรับ Pizza Kebab Campanella ตูริน พิซซ่า 39 หน้า 3 ขนาด เคบับ ทาโก้ และระบบครัว KDS'
+        }
+    },
+    {
+        id: 'da_pecchia',
+        title: 'Da Pecchia',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://da-pecchia.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Da Pecchia Pizza e Sfizi (Via Genova 63, Torino): pizza a lunga lievitazione a domicilio',
+            en: 'Da Pecchia Pizza & Sfizi (Via Genova 63, Turin): long-fermentation pizza delivery app',
+            es: 'Da Pecchia Pizza y Sfizi (Via Genova 63, Turín): pizza de larga fermentación a domicilio',
+            th: 'Da Pecchia Pizza & Sfizi (ตูริน): เว็บแอปสั่งพิซซ่าแป้งหมักนานพร้อมจัดส่งถึงบ้าน'
+        }
+    },
+    {
+        id: 'la_margherita',
+        title: 'La Margherita',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://la-margherita.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Pizzeria La Margherita (Via Vespucci 53/D, Crocetta): ordini online e consegna diretta',
+            en: 'Pizzeria La Margherita (Crocetta, Turin): online pizza ordering & direct courier delivery',
+            es: 'Pizzeria La Margherita (Crocetta, Turín): pedidos online de pizza y entrega directa',
+            th: 'Pizzeria La Margherita (โครเชตตา ตูริน): สั่งพิซซ่าออนไลน์และจัดส่งโดยตรง'
+        }
+    },
+    {
+        id: 'baita_7_nani',
+        title: 'Baita dei 7 Nani',
+        icon: '🥘',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://baita-dei-7-nani.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Via Andrea Doria 5, Torino Centro: cucina piemontese, paste fresche e brasati a domicilio',
+            en: 'Via Andrea Doria 5, Downtown Turin: Piedmontese cuisine, fresh pasta & braised dishes delivery',
+            es: 'Via Andrea Doria 5, Turín Centro: cocina piamontesa, pastas frescas y estofados a domicilio',
+            th: 'ร้านอาหารพื้นเมืองพีดมอนต์ใจกลางตูริน พาสต้าเส้นสดและเนื้อตุ๋นพร้อมบริการเดลิเวอรี'
+        }
+    },
+    {
+        id: 'da_irene',
+        title: 'Da Irene',
+        icon: '🍕',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://da-irene.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Pizzeria Da Irene a Torino: pizza a lunga lievitazione, vassoio online e consegna calda',
+            en: 'Pizzeria Da Irene in Turin: long-fermentation pizza, online tray & hot home delivery',
+            es: 'Pizzeria Da Irene en Turín: pizza de larga fermentación, pedido online y entrega caliente',
+            th: 'Pizzeria Da Irene ตูริน: พิซซ่าแป้งหมักนาน สั่งออนไลน์และจัดส่งร้อนถึงบ้าน'
+        }
+    },
+    {
+        id: 'gandhi',
+        title: 'Gandhi',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://gandhi.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Gandhi Ristorante Indiano a Torino: curry, specialità tandoori e naan a domicilio',
+            en: 'Gandhi Indian Restaurant in Turin: curry, tandoori specialties & fresh naan delivery',
+            es: 'Gandhi Restaurante Indio en Turín: curry, especialidades tandoori y naan a domicilio',
+            th: 'ร้านอาหารอินเดีย Gandhi ตูริน: แกง ทันดูรี และแป้งนานอบสดส่งตรงถึงบ้าน'
+        }
+    },
+    {
+        id: 'shri_ganesh',
+        title: 'Shri Ganesh',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://shri-ganesh.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Shri Ganesh Torino: cucina indiana autentica a domicilio, curry speziati e forno tandoor',
+            en: 'Shri Ganesh Turin: authentic Indian home delivery, spiced curries & tandoor oven dishes',
+            es: 'Shri Ganesh Turín: cocina india auténtica a domicilio, currys especiados y horno tandoor',
+            th: 'Shri Ganesh ตูริน: อาหารอินเดียแท้เดลิเวอรี แกงเครื่องเทศและเมนูเตาทันดูร์'
+        }
+    },
+    {
+        id: 'zaika',
+        title: 'Zaika',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://zaika.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Zaika Ristorante Indiano a Torino: ordini online di curry, biryani, tandoori e pane naan',
+            en: 'Zaika Indian Restaurant in Turin: online ordering for curry, biryani, tandoori & naan',
+            es: 'Zaika Restaurante Indio en Turín: pedidos online de curry, biryani, tandoori y naan',
+            th: 'Zaika ร้านอาหารอินเดียตูริน: สั่งแกง ข้าวหมกบริยานี ทันดูรี และนานออนไลน์'
+        }
+    },
+    {
+        id: 'jaipur',
+        title: 'Jaipur',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://jaipur.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Jaipur Ristorante Indiano a Torino: sapori del Rajasthan, curry e tandoori a domicilio',
+            en: 'Jaipur Indian Restaurant in Turin: Rajasthan flavors, curries & tandoori delivery',
+            es: 'Jaipur Restaurante Indio en Turín: sabores de Rajastán, currys y tandoori a domicilio',
+            th: 'Jaipur ร้านอาหารอินเดียตูริน: รสชาติสไตล์ราชาสถาน แกงและทันดูรีเดลิเวอรี'
+        }
+    },
+    {
+        id: 'karmacola',
+        title: 'Karmacola',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://karmacola.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Karmacola Torino: cucina indiana contemporanea, curry aromatici e naan con consegna diretta',
+            en: 'Karmacola Turin: contemporary Indian kitchen, aromatic curries & naan direct delivery',
+            es: 'Karmacola Turín: cocina india contemporánea, currys aromáticos y naan con entrega directa',
+            th: 'Karmacola ตูริน: อาหารอินเดียร่วมสมัย แกงหอมกรุ่นและนานพร้อมจัดส่งโดยตรง'
+        }
+    },
+    {
+        id: 'taj_mahal',
+        title: 'Taj Mahal',
+        icon: '🕌',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://taj-mahal.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Taj Mahal Torino: classici della tradizione indiana, tandoori e pane caldo a domicilio',
+            en: 'Taj Mahal Turin: classic Indian specialties, tandoori dishes & warm naan delivery',
+            es: 'Taj Mahal Turín: clásicos de la cocina india, platos tandoori y naan caliente a domicilio',
+            th: 'Taj Mahal ตูริน: อาหารอินเดียต้นตำรับ เมนูทันดูรีและแป้งนานร้อนๆ เดลิเวอรี'
+        }
+    },
+    {
+        id: 'dawat',
+        title: 'Dawat',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://dawat.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Dawat Torino: cucina indiana espressa a domicilio con curry, biryani e forno tandoor',
+            en: 'Dawat Turin: freshly prepared Indian delivery with curry, biryani & tandoor specialties',
+            es: 'Dawat Turín: cocina india recién hecha a domicilio con curry, biryani y horno tandoor',
+            th: 'Dawat ตูริน: อาหารอินเดียปรุงสดเดลิเวอรี แกง บริยานี และเมนูเตาทันดูร์'
+        }
+    },
+    {
+        id: 'haveli',
+        title: 'Haveli',
+        icon: '🍛',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://haveli.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Haveli Ristorante Indiano a Torino: menù tradizionale, tandoori e consegna rapida a casa',
+            en: 'Haveli Indian Restaurant in Turin: traditional menu, tandoori & fast home delivery',
+            es: 'Haveli Restaurante Indio en Turín: menú tradicional, tandoori y entrega rápida a casa',
+            th: 'Haveli ร้านอาหารอินเดียตูริน: เมนูดั้งเดิม ทันดูรี และบริการจัดส่งด่วนถึงบ้าน'
+        }
+    },
+    {
+        id: 'east_asian_kitchen',
+        title: 'East Asian Kitchen',
+        icon: '🥢',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://east-asian-kitchen.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Cucina asiatica a domicilio a Torino: noodles, piatti al wok e antipasti cotti al momento',
+            en: 'Asian kitchen home delivery in Turin: wok dishes, noodles & freshly cooked starters',
+            es: 'Cocina asiática a domicilio en Turín: noodles, platos al wok y entrantes al momento',
+            th: 'อาหารเอเชียเดลิเวอรีในตูริน ก๋วยเตี๋ยว ผัดกระทะร้อน และอาหารเรียกน้ำย่อยปรุงสด'
+        }
+    },
+    {
+        id: 'qualeaty',
+        title: 'Qualeaty',
+        icon: '🍔',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://qualeaty.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Qualeaty Torino: burger gourmet e panini a domicilio con carne selezionata e pane tostato',
+            en: 'Qualeaty Turin: gourmet burgers & sandwiches delivered hot with selected beef & toasted buns',
+            es: 'Qualeaty Turín: hamburguesas gourmet y sándwiches a domicilio con carne seleccionada',
+            th: 'Qualeaty ตูริน: เบอร์เกอร์กูร์เมต์และแซนด์วิชเดลิเวอรี เนื้อคัดพิเศษและขนมปังปิ้งสด'
+        }
+    },
+    {
+        id: 'ritual_brasileiro',
+        title: 'Ritual Brasileiro',
+        icon: '🥩',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://ritual-brasileiro.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Ritual Brasileiro Torino: carni alla brace, churrasco e specialità brasiliane a domicilio',
+            en: 'Ritual Brasileiro Turin: charcoal-grilled meats, churrasco & Brazilian specialties delivery',
+            es: 'Ritual Brasileiro Turín: carnes a la brasa, churrasco y especialidades brasileñas a domicilio',
+            th: 'Ritual Brasileiro ตูริน: เนื้อย่างเตาถ่าน ชูร์ราสโก และอาหารบราซิลแท้เดลิเวอรี'
+        }
+    },
+    {
+        id: 'taiyo_sushi',
+        title: 'Taiyo Sushi',
+        icon: '🍣',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://taiyo-sushi.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Taiyo Sushi Torino: sushi, uramaki, sashimi e cucina giapponese preparati al momento',
+            en: 'Taiyo Sushi Turin: sushi, uramaki, sashimi & Japanese dishes freshly prepared for delivery',
+            es: 'Taiyo Sushi Turín: sushi, uramaki, sashimi y cocina japonesa preparada al momento',
+            th: 'Taiyo Sushi ตูริน: ซูชิ อุรามากิ ซาชิมิ และอาหารญี่ปุ่นปั้นสดพร้อมจัดส่ง'
+        }
+    },
+    {
+        id: 'rock_burger',
+        title: 'Rock Burger',
+        icon: '🎸',
+        category: 'restaurants',
+        subGroup: 'omar_concept',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://rock-burger.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Rock Burger Torino: burger artigianali, patatine croccanti e panini caldi a domicilio',
+            en: 'Rock Burger Turin: handcrafted burgers, crispy fries & hot sandwiches home delivery',
+            es: 'Rock Burger Turín: hamburguesas artesanas, patatas crujientes y bocadillos a domicilio',
+            th: 'Rock Burger ตูริน: เบอร์เกอร์ทำมือ เฟรนช์ฟรายส์กรอบ และแซนด์วิชร้อนเดลิเวอรี'
         }
     },
 
@@ -1341,67 +1334,36 @@ const isCloudRunProject = (p) =>
 
 const RESTAURANT_GROUPS = [
     {
-        id: 'italiani',
+        id: 'custom',
+        icon: '🍽️',
+        shortLabel: {
+            it: 'Siti Su Misura',
+            en: 'Custom Sites',
+            es: 'Sitios a Medida',
+            th: 'เว็บไซต์เฉพาะแบรนด์'
+        },
+        heading: {
+            it: 'Siti Ristoranti & Concept Su Misura',
+            en: 'Custom Restaurant Sites & Concepts',
+            es: 'Sitios de Restaurantes y Conceptos a Medida',
+            th: 'เว็บไซต์ร้านอาหารและคอนเซ็ปต์เฉพาะแบรนด์'
+        }
+    },
+    {
+        id: 'omar_concept',
         icon: '🍕',
+        collapsible: true,
         shortLabel: {
-            it: 'Pizzerie & Italiani',
-            en: 'Pizza & Italian',
-            es: 'Pizzerías e Italianos',
-            th: 'พิซซ่าและอิตาเลียน'
+            it: 'Concept "Pizza da Omar"',
+            en: '"Pizza da Omar" Concept',
+            es: 'Concepto "Pizza da Omar"',
+            th: 'คอนเซ็ปต์ "Pizza da Omar"'
         },
         heading: {
-            it: 'Pizzerie & Cucina Italiana',
-            en: 'Pizzerias & Italian Cuisine',
-            es: 'Pizzerías y Cocina Italiana',
-            th: 'ร้านพิซซ่าและอาหารอิตาเลียน'
-        }
-    },
-    {
-        id: 'indiani',
-        icon: '🍛',
-        shortLabel: {
-            it: 'Indiani',
-            en: 'Indian',
-            es: 'Indios',
-            th: 'อาหารอินเดีย'
-        },
-        heading: {
-            it: 'Ristoranti Indiani',
-            en: 'Indian Restaurants',
-            es: 'Restaurantes Indios',
-            th: 'ร้านอาหารอินเดีย'
-        }
-    },
-    {
-        id: 'mondo',
-        icon: '🍣',
-        shortLabel: {
-            it: 'Burger, Sushi & Mondo',
-            en: 'Burgers, Sushi & World',
-            es: 'Burgers, Sushi y Mundo',
-            th: 'เบอร์เกอร์ ซูชิ & นานาชาติ'
-        },
-        heading: {
-            it: 'Burger, Sushi & Cucine dal Mondo',
-            en: 'Burgers, Sushi & World Cuisines',
-            es: 'Burgers, Sushi y Cocinas del Mundo',
-            th: 'เบอร์เกอร์ ซูชิ และอาหารนานาชาติ'
-        }
-    },
-    {
-        id: 'suite',
-        icon: '🎛️',
-        shortLabel: {
-            it: 'Demo & AI',
-            en: 'Demo & AI',
-            es: 'Demo e IA',
-            th: 'เดโม & AI'
-        },
-        heading: {
-            it: 'Suite, Configuratore & AI Ristorazione',
-            en: 'Suite, Configurator & Restaurant AI',
-            es: 'Suite, Configurador e IA Hostelería',
-            th: 'ชุดเครื่องมือปรับแต่งและ AI ร้านอาหาร'
+            it: 'App Delivery — Concept "Pizza da Omar"',
+            en: 'Delivery Apps — "Pizza da Omar" Concept',
+            es: 'Apps Delivery — Concepto "Pizza da Omar"',
+            th: 'เว็บแอปเดลิเวอรี — คอนเซ็ปต์ "Pizza da Omar"'
         }
     }
 ];
@@ -1497,6 +1459,7 @@ export default function WebProjectsShowcase() {
     const [selectedCategory, setSelectedCategory] = useState('all');
     const [restaurantSubGroup, setRestaurantSubGroup] = useState('all');
     const [isExpanded, setIsExpanded] = useState(false);
+    const [showAllOmarConcept, setShowAllOmarConcept] = useState(false);
 
     const lang = useMemo(() => {
         if (['it', 'en', 'es', 'th'].includes(language)) return language;
@@ -1628,15 +1591,45 @@ export default function WebProjectsShowcase() {
                     {RESTAURANT_GROUPS.map((grp) => {
                         const groupItems = restaurantProjects.filter((p) => p.subGroup === grp.id);
                         if (groupItems.length === 0) return null;
+                        const isOmarCollapsed = grp.collapsible && !showAllOmarConcept;
+                        const visibleItems = isOmarCollapsed
+                            ? groupItems.filter((p) => p.isConceptLead || p.id === 'pizza_da_omar')
+                            : groupItems;
+                        const hiddenCount = groupItems.length - visibleItems.length;
+                        const omarToggleLabel = showAllOmarConcept
+                            ? (lang === 'it'
+                                ? 'Mostra solo Pizza da Omar ▲'
+                                : lang === 'es'
+                                    ? 'Mostrar solo Pizza da Omar ▲'
+                                    : lang === 'th'
+                                        ? 'แสดงเฉพาะ Pizza da Omar ▲'
+                                        : 'Show only Pizza da Omar ▲')
+                            : (lang === 'it'
+                                ? `Mostra tutte le ${groupItems.length} declinazioni (+${hiddenCount}) ▼`
+                                : lang === 'es'
+                                    ? `Ver las ${groupItems.length} variantes (+${hiddenCount}) ▼`
+                                    : lang === 'th'
+                                        ? `ดูทั้ง ${groupItems.length} ร้าน (+${hiddenCount}) ▼`
+                                        : `Show all ${groupItems.length} variants (+${hiddenCount}) ▼`);
+
                         return (
                             <div key={grp.id} className="wps-group-section">
                                 <div className="wps-group-heading">
                                     <span className="wps-group-icon">{grp.icon}</span>
                                     <span className="wps-group-title">{grp.heading[lang] || grp.heading.en}</span>
                                     <span className="wps-group-count">{groupItems.length}</span>
+                                    {grp.collapsible && (
+                                        <button
+                                            type="button"
+                                            className="wps-group-toggle-btn"
+                                            onClick={() => setShowAllOmarConcept((prev) => !prev)}
+                                        >
+                                            {omarToggleLabel}
+                                        </button>
+                                    )}
                                 </div>
                                 <div className="wps-grid">
-                                    {groupItems.map((proj) => (
+                                    {visibleItems.map((proj) => (
                                         <ProjectCard key={proj.id} proj={proj} lang={lang} />
                                     ))}
                                 </div>

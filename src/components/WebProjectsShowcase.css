@@ -613,6 +613,7 @@
 
 .wps-group-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   padding-bottom: 0.4rem;
@@ -654,6 +655,38 @@
   background: rgba(251, 191, 36, 0.15);
   color: #fbbf24;
   border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.wps-group-toggle-btn {
+  margin-left: auto;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  background: rgba(255, 255, 255, 0.65);
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.wps-group-toggle-btn:hover {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.6);
+  transform: translateY(-1px);
+}
+
+.modern-home.cyberpunk .wps-group-toggle-btn {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+.modern-home.cyberpunk .wps-group-toggle-btn:hover {
+  background: rgba(251, 191, 36, 0.18);
+  border-color: #fbbf24;
+  color: #ffffff;
 }
 
 @media (max-width: 640px) {
