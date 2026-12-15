@@ -97,7 +97,7 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // RISTORANTI — Siti Su Misura & Concept Unici (10)
+    // RISTORANTI — Siti Su Misura & Concept Unici (9)
     // =========================================================================
     {
         id: 'radice_torino',
@@ -271,23 +271,6 @@ const PROJECTS_DATA = [
             en: 'Four culinary identities in one hub: gastronomic experiences, multilingual menus & table booking',
             es: 'Cuatro almas gastronómicas en un solo hub: experiencias culinarias, menú multilingüe y reservas',
             th: 'ศูนย์รวมประสบการณ์อาหาร 4 สไตล์ เมนูหลายภาษา และระบบจองโต๊ะออนไลน์'
-        }
-    },
-    {
-        id: 'thay',
-        title: 'Thay Street Food',
-        icon: '🍜',
-        category: 'restaurants',
-        subGroup: 'custom',
-        badge: 'grivetto.eu',
-        badgeType: 'showcase',
-        url: 'https://thay.grivetto.eu/',
-        featured: false,
-        desc: {
-            it: 'Portale street food autentico thailandese',
-            en: 'Authentic Thai street food web showcase',
-            es: 'Showcase de comida callejera tailandesa',
-            th: 'เว็บไซต์อาหารริมทางไทยแท้'
         }
     },
     {
@@ -1212,6 +1195,22 @@ const PROJECTS_DATA = [
             en: 'Tax advisory & CAF portal with 3 live selectable editions: Modern, Multi-ethnic & Institutional',
             es: 'Asesoría fiscal CAF en 3 versiones seleccionables: Moderna, Multiétnica e Institucional',
             th: 'พอร์ทัลที่ปรึกษาภาษี CAF เลือกสลับได้ 3 รูปแบบ: โมเดิร์น พหุวัฒนธรรม และสถาบัน'
+        }
+    },
+    {
+        id: 'thay',
+        title: 'Secret Thai — Travel',
+        icon: '🏝️',
+        category: 'showcase',
+        badge: 'grivetto.eu',
+        badgeType: 'showcase',
+        url: 'https://thay.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Esperienze di viaggio di lusso in Thailandia: spiagge segrete, snorkeling, yacht e itinerari esclusivi',
+            en: 'Luxury Thailand travel showcase: secret beaches, private yacht tours, snorkeling & curated escapes',
+            es: 'Viajes de lujo a Tailandia: playas secretas, yates privados, snorkel e itinerarios exclusivos',
+            th: 'พอร์ทัลท่องเที่ยวไทยระดับลักชัวรี: ชายหาดลับ ดำน้ำตื้น ทัวร์เรือยอชต์ และเส้นทางเอ็กซ์คลูซีฟ'
         }
     },
     {
