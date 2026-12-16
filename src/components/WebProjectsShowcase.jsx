@@ -655,6 +655,106 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
+    // BELLEZZA — Parrucchieri, Centri Estetici & Wellness (5)
+    // =========================================================================
+    {
+        id: 'naturaletre',
+        title: 'Natural Etre — Centro Estetico',
+        icon: '🌸',
+        category: 'beauty',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://naturaletre.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Centro estetico a Torino dal 2009 (Via Borgosesia 50): epilazione laser e con filo, podologia, dermopigmentazione e trattamenti viso/corpo',
+            en: 'Beauty & aesthetic clinic in Turin since 2009: laser & threading hair removal, podology, dermopigmentation & face/body treatments',
+            es: 'Centro de estética en Turín desde 2009: depilación láser y con hilo, podología, dermopigmentación y tratamientos faciales y corporales',
+            th: 'ศูนย์ความงามในตูรินตั้งแต่ปี 2009: กำจัดขนด้วยเลเซอร์และเส้นด้าย ดูแลเท้า สักเพื่อความงาม และทรีตเมนต์ผิวหน้า/ผิวกาย'
+        }
+    },
+    {
+        id: 'naturaletre_card',
+        title: 'Natural Etre — Fiorellini Card',
+        icon: '🌺',
+        category: 'beauty',
+        badge: 'Fidelity App',
+        badgeType: 'app',
+        url: 'https://naturaletre-card.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Tessera fedeltà digitale a fiorellini per il centro estetico Natural Etre: raccolta timbri, premi e vantaggi clienti',
+            en: 'Digital flower-stamp loyalty card web app for Natural Etre beauty clinic: stamps, rewards & client perks',
+            es: 'Tarjeta de fidelidad digital de flores para el centro de estética Natural Etre: sellos, premios y ventajas',
+            th: 'บัตรสะสมแต้มดิจิทัลรูปดอกไม้สำหรับศูนย์ความงาม Natural Etre: สะสมแต้ม รับรางวัล และสิทธิพิเศษลูกค้า'
+        }
+    },
+    {
+        id: 'lessenza',
+        title: "L'Essenza Salon",
+        icon: '💇‍♀️',
+        category: 'beauty',
+        badge: 'Cloud Run',
+        badgeType: 'cloud',
+        url: 'https://lessenza-salon.grivetto.eu/',
+        featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Cloud Run',
+                url: 'https://lessenza-salon.grivetto.eu/',
+                tooltip: "V1 — L'Essenza Salone di Parrucchieri di Lusso (Cloud Run)"
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Static',
+                url: 'https://barbe.grivetto.eu/',
+                tooltip: "V2 — Edizione statica L'Essenza su barbe.grivetto.eu"
+            }
+        ],
+        desc: {
+            it: 'Salone di parrucchieri di lusso e prenotazioni online',
+            en: 'Luxury hair salon & online booking experience',
+            es: 'Salón de peluquería de lujo y reservas online',
+            th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
+        }
+    },
+    {
+        id: 'customer_busico',
+        title: 'Busico — Beauty & Spa',
+        icon: '🧖‍♀️',
+        category: 'beauty',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://customer-busico.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Centro benessere e spa: trattamenti viso personalizzati, percorsi relax e prenotazione consulenze',
+            en: 'Wellness & spa center: bespoke facial treatments, relaxation rituals & consultation booking',
+            es: 'Centro de bienestar y spa: tratamientos faciales personalizados, relax y reserva de consultas',
+            th: 'ศูนย์สุขภาพและสปา: ทรีตเมนต์ดูแลผิวหน้าเฉพาะบุคคล ผ่อนคลาย และจองคิวรับคำปรึกษา'
+        }
+    },
+    {
+        id: 'estetica',
+        title: 'Aura Beauty & Wellness',
+        icon: '💅',
+        category: 'beauty',
+        badge: 'grivetto.eu',
+        badgeType: 'app',
+        url: 'https://estetista.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Centro estetico, trattamenti benessere e prenotazioni online',
+            en: 'Beauty clinic, wellness treatments & online bookings',
+            es: 'Centro de estética, tratamientos de bienestar y reservas',
+            th: 'คลินิกเสริมความงาม ทรีตเมนต์สุขภาพ และระบบจองคิวออนไลน์'
+        }
+    },
+
+    // =========================================================================
     // ALTRI PROGETTI — AI & Cloud, Business & Servizi, Showcase & Web
     // =========================================================================
     {
@@ -886,38 +986,6 @@ const PROJECTS_DATA = [
         }
     },
     {
-        id: 'lessenza',
-        title: "L'Essenza Salon",
-        icon: '💇‍♀️',
-        category: 'business',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
-        url: 'https://lessenza-salon.grivetto.eu/',
-        featured: true,
-        variants: [
-            {
-                id: 'v1',
-                code: 'V1',
-                sub: 'Cloud Run',
-                url: 'https://lessenza-salon.grivetto.eu/',
-                tooltip: "V1 — L'Essenza Salone di Parrucchieri di Lusso (Cloud Run)"
-            },
-            {
-                id: 'v2',
-                code: 'V2',
-                sub: 'Static',
-                url: 'https://barbe.grivetto.eu/',
-                tooltip: "V2 — Edizione statica L'Essenza su barbe.grivetto.eu"
-            }
-        ],
-        desc: {
-            it: 'Salone di parrucchieri di lusso e prenotazioni online',
-            en: 'Luxury hair salon & online booking experience',
-            es: 'Salón de peluquería de lujo y reservas online',
-            th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
-        }
-    },
-    {
         id: 'gigi_decoratore',
         title: 'Gigi il Decoratore',
         icon: '🖌️',
@@ -931,22 +999,6 @@ const PROJECTS_DATA = [
             en: 'Luxury artisanal interior decorator across Turin, Milan & Rome: bespoke finishes & restoration',
             es: 'Artesano decorador de lujo en Turín, Milán y Roma: acabados de interiores y restauración',
             th: 'ช่างตกแต่งภายในระดับหรูในตูริน มิลาน และโรม: งานศิลปะผนังและบูรณะตกแต่งพิเศษ'
-        }
-    },
-    {
-        id: 'customer_busico',
-        title: 'Busico — Beauty & Spa',
-        icon: '🧖‍♀️',
-        category: 'business',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://customer-busico.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Centro benessere e spa: trattamenti viso personalizzati, percorsi relax e prenotazione consulenze',
-            en: 'Wellness & spa center: bespoke facial treatments, relaxation rituals & consultation booking',
-            es: 'Centro de bienestar y spa: tratamientos faciales personalizados, relax y reserva de consultas',
-            th: 'ศูนย์สุขภาพและสปา: ทรีตเมนต์ดูแลผิวหน้าเฉพาะบุคคล ผ่อนคลาย และจองคิวรับคำปรึกษา'
         }
     },
     {
@@ -1066,22 +1118,6 @@ const PROJECTS_DATA = [
             en: 'Performing arts & classical dance portfolio in 4 acts',
             es: 'Portfolio de danza clásica y artes escénicas en 4 actos',
             th: 'พอร์ตโฟลิโอศิลปะการแสดงและการเต้นบัลเลต์ 4 องก์'
-        }
-    },
-    {
-        id: 'estetica',
-        title: 'Aura Beauty & Wellness',
-        icon: '💅',
-        category: 'business',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://estetista.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Centro estetico, trattamenti benessere e prenotazioni online',
-            en: 'Beauty clinic, wellness treatments & online bookings',
-            es: 'Centro de estética, tratamientos de bienestar y reservas',
-            th: 'คลินิกเสริมความงาม ทรีตเมนต์สุขภาพ และระบบจองคิวออนไลน์'
         }
     },
     {
@@ -1295,6 +1331,16 @@ const CATEGORIES = [
         icon: '🍽️'
     },
     {
+        id: 'beauty',
+        label: {
+            it: 'Bellezza',
+            en: 'Beauty',
+            es: 'Belleza',
+            th: 'ความงาม'
+        },
+        icon: '💆‍♀️'
+    },
+    {
         id: 'ai',
         label: {
             it: 'AI & Cloud',
@@ -1474,6 +1520,7 @@ export default function WebProjectsShowcase() {
         all: PROJECTS_DATA.length,
         cloud: PROJECTS_DATA.filter(isCloudRunProject).length,
         restaurants: restaurantProjects.length,
+        beauty: PROJECTS_DATA.filter((p) => p.category === 'beauty').length,
         ai: PROJECTS_DATA.filter((p) => p.category === 'ai').length,
         business: PROJECTS_DATA.filter((p) => p.category === 'business').length,
         showcase: PROJECTS_DATA.filter((p) => p.category === 'showcase').length
