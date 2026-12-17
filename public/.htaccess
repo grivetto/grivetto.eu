@@ -1,10 +1,21 @@
 DirectoryIndex index.html index.php
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
-  # Rotte SPA valide (con o senza prefisso lingua en/it/es/th)
+  # /menu senza slash -> /menu/ (DirectorySlash Off)
+  RewriteRule ^menu$ /menu/ [R=301,L]
+  # Directory con index.html (pagine prerenderizzate): servi senza redirect trailing slash
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ /$1/index.html [L]
+  # Directory con index.php (es. /menu)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.php -f
+  RewriteRule ^(.+?)/?$ /$1/index.php [L]
+  # Rotte SPA valide (fallback se il prerender non e' presente)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^((en|it|es|th)/?)?(resume|portfolio|app|links|terminal|contact)?/?$ /index.html [L]
@@ -15,6 +26,7 @@ DirectoryIndex index.html index.php
 </IfModule>
 
 ErrorDocument 404 /404.html
+RedirectMatch 301 ^/menu$ /menu/
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -45,4 +57,9 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(png|jpe?g|gif|svg|webp|avif|ico|woff2?)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
+</IfModule>
+
+# CSP in modalita' Report-Only (non blocca nulla, raccoglie violazioni)
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://flagcdn.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://prod.spline.design https://*.spline.design; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
 </IfModule>

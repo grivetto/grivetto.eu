@@ -3,6 +3,9 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # /menu senza slash -> /menu/ (solo se l'URI non ha gia' lo slash)
+  RewriteCond %{REQUEST_URI} ^/menu$
+  RewriteRule ^ /menu/ [R=301,L]
   # Blocca l'accesso diretto a config.php e file nascosti
   RewriteRule ^config\.php$ - [F,L]
   RewriteRule ^uploads/\. - [F,L]
