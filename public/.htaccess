@@ -4,10 +4,17 @@ DirectoryIndex index.html index.php
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
+  # Rotte SPA valide (con o senza prefisso lingua en/it/es/th)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^((en|it|es|th)/?)?(resume|portfolio|app|links|terminal|contact)?/?$ /index.html [L]
+  # Tutto il resto: 404 reale (niente soft 404)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

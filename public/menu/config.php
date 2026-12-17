@@ -13,7 +13,7 @@ date_default_timezone_set('Europe/Rome');
 // Per cambiare il PIN in futuro:
 // Calcola sha256(MENU_PIN_SALT . NUOVO_PIN) e sostituisci MENU_PIN_HASH,
 // oppure imposta temporaneamente una stringa non vuota in MENU_PIN_OVERRIDE.
-define('MENU_PUBLIC_URL', 'https://grivetto.eu/menu/');
+define('MENU_PUBLIC_URL', 'https://www.grivetto.eu/menu/');
 define('MENU_PIN_SALT', 'grivetto_menu_2026_s9x4k');
 define('MENU_PIN_HASH', 'd9f20eb42691529b1b60148b23cb98faaa58f40071082dd69ed4bf19d599da66');
 define('MENU_PIN_OVERRIDE', ''); // Lascia vuoto per usare MENU_PIN_HASH

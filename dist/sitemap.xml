@@ -2,62 +2,322 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.grivetto.eu/</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/" />
   </url>
   <url>
     <loc>https://www.grivetto.eu/resume</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/resume" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/resume" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/resume" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/resume" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it/resume</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/resume" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/resume" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/resume" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/resume" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/resume</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/resume" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/resume" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/resume" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/resume" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/resume</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/resume" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/resume" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/resume" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/resume" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/resume" />
   </url>
   <url>
     <loc>https://www.grivetto.eu/portfolio</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/portfolio" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/portfolio" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/portfolio" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/portfolio" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it/portfolio</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/portfolio" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/portfolio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/portfolio" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/portfolio" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/portfolio</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/portfolio" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/portfolio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/portfolio" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/portfolio" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/portfolio</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/portfolio" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/portfolio" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/portfolio" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/portfolio" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/portfolio" />
   </url>
   <url>
     <loc>https://www.grivetto.eu/app</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/app" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/app" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/app" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/app" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it/app</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/app" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/app" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/app" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/app" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/app</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/app" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/app" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/app" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/app" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/app</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/app" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/app" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/app" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/app" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/app" />
   </url>
   <url>
     <loc>https://www.grivetto.eu/links</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/links" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/links" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/links" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/links" />
   </url>
   <url>
-    <loc>https://www.grivetto.eu/aura-quiet-living/index.html</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://www.grivetto.eu/it/links</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/links" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/links" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/links" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/links" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/links</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/links" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/links" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/links" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/links" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/links</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/links" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/links" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/links" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/links" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/links" />
   </url>
   <url>
     <loc>https://www.grivetto.eu/terminal</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/terminal" />
     <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/terminal" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/terminal" />
     <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/terminal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/terminal" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it/terminal</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/terminal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/terminal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/terminal" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/terminal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/terminal" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/terminal</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/terminal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/terminal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/terminal" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/terminal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/terminal" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/terminal</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/terminal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/terminal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/terminal" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/terminal" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/terminal" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/contact</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/contact" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/contact" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/it/contact</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/contact" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/contact" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/es/contact</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/contact" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/contact" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/th/contact</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.grivetto.eu/contact" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.grivetto.eu/it/contact" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.grivetto.eu/es/contact" />
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.grivetto.eu/th/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.grivetto.eu/contact" />
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/menu/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.grivetto.eu/aura-quiet-living/index.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>

@@ -57,6 +57,33 @@
 
   <link rel="canonical" href="https://www.grivetto.eu/" />
 
+  <!-- lang + hreflang dinamici in base al percorso (en/it/es/th) -->
+  <script>
+    (function () {
+      var langs = ['en', 'it', 'es', 'th'];
+      var segs = location.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+      var hasLang = langs.indexOf(segs[0]) >= 0;
+      var lang = hasLang ? segs[0] : 'en';
+      document.documentElement.lang = lang;
+      var rest = (hasLang ? segs.slice(1) : segs).join('/');
+      var base = 'https://www.grivetto.eu/';
+      var map = {
+        en: base + rest,
+        it: base + 'it' + (rest ? '/' + rest : ''),
+        es: base + 'es' + (rest ? '/' + rest : ''),
+        th: base + 'th' + (rest ? '/' + rest : '')
+      };
+      map['x-default'] = map.en;
+      Object.keys(map).forEach(function (k) {
+        var l = document.createElement('link');
+        l.rel = 'alternate';
+        l.hreflang = k;
+        l.href = map[k];
+        document.head.appendChild(l);
+      });
+    })();
+  </script>
+
   <!-- Localized JSON-LD schemas are dynamically injected by React App.jsx based on active language and view -->
 </head>
 
