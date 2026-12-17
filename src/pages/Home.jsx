@@ -515,6 +515,11 @@ export default function Home({ onNavigate }) {
                         <p className="footer-copyright">© {new Date().getFullYear()} Sergio Grivetto. {t('footer', 'rights')}</p>
                         <p className="footer-tagline">{t('footer', 'tagline')}</p>
                         <p className="footer-updated" style={{ fontSize: '0.8rem', opacity: 0.6, marginTop: '0.5rem' }}>{t('footer', 'last_updated')}</p>
+                        <p className="footer-legal" style={{ fontSize: '0.8rem', opacity: 0.75, marginTop: '0.5rem' }}>
+                            <a href={(language === 'en' ? '' : '/' + language) + '/privacy'} className="footer-link" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }}>Privacy</a>
+                            {' · '}
+                            <a href="#" className="footer-link" onClick={(e) => { e.preventDefault(); if (window.__grivettoConsent) window.__grivettoConsent(); }}>{language === 'it' ? 'Gestisci cookie' : 'Manage cookies'}</a>
+                        </p>
                     </div>
                 </div>
             </footer>

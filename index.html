@@ -2,14 +2,75 @@
 <html lang="en">
 
 <head>
-  <!-- Google tag (gtag.js) -->
+  <!-- Google tag (gtag.js) + Consent Mode v2 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VYHFV0QQPJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
     gtag('config', 'G-VYHFV0QQPJ');
+  </script>
+  <!-- Consent banner (IT/EN) -->
+  <script>
+    (function () {
+      var KEY = 'grivetto-consent';
+      function lang() {
+        var seg = location.pathname.split('/').filter(Boolean)[0];
+        return seg === 'it' ? 'it' : 'en';
+      }
+      function apply(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        var g = v === 'granted' ? 'granted' : 'denied';
+        gtag('consent', 'update', { 'analytics_storage': g, 'ad_storage': g, 'ad_user_data': g, 'ad_personalization': g });
+        var b = document.getElementById('consent-banner');
+        if (b) b.remove();
+      }
+      function show() {
+        var old = document.getElementById('consent-banner');
+        if (old) old.remove();
+        var oldS = document.getElementById('consent-banner-style');
+        if (oldS) oldS.remove();
+        var it = lang() === 'it';
+        var t = it
+          ? { msg: 'Usiamo cookie tecnici e, con il tuo consenso, Google Analytics per statistiche anonime.', ok: 'Accetta', no: 'Rifiuta', priv: 'Privacy' }
+          : { msg: 'We use essential cookies and, with your consent, Google Analytics for anonymous statistics.', ok: 'Accept', no: 'Reject', priv: 'Privacy' };
+        var d = document.createElement('div');
+        d.id = 'consent-banner';
+        d.setAttribute('role', 'dialog');
+        d.setAttribute('aria-live', 'polite');
+        d.innerHTML = '<span class="cb-msg"></span><span class="cb-actions"><a class="cb-link"></a><button type="button" class="cb-btn cb-no"></button><button type="button" class="cb-btn cb-ok"></button></span>';
+        d.querySelector('.cb-msg').textContent = t.msg;
+        var link = d.querySelector('.cb-link');
+        link.textContent = t.priv;
+        link.href = (it ? '/it' : '') + '/privacy';
+        d.querySelector('.cb-ok').textContent = t.ok;
+        d.querySelector('.cb-no').textContent = t.no;
+        d.querySelector('.cb-ok').addEventListener('click', function () { apply('granted'); });
+        d.querySelector('.cb-no').addEventListener('click', function () { apply('denied'); });
+        var s = document.createElement('style');
+        s.id = 'consent-banner-style';
+        s.textContent = '#consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:880px;margin:0 auto;padding:14px 18px;border-radius:14px;background:rgba(13,18,26,.96);color:#e6edf3;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}#consent-banner .cb-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#consent-banner .cb-btn{cursor:pointer;border:0;border-radius:999px;padding:8px 16px;font-weight:600;font-size:13px}#consent-banner .cb-ok{background:linear-gradient(135deg,#22d3ee,#e879f9);color:#0b0f14}#consent-banner .cb-no{background:transparent;color:#9fb0c0;border:1px solid rgba(255,255,255,.2)}#consent-banner .cb-link{color:#9fb0c0;font-size:13px;text-decoration:underline}';
+        document.head.appendChild(s);
+        document.body.appendChild(d);
+      }
+      window.__grivettoConsent = show;
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (saved === 'granted' || saved === 'denied') {
+        gtag('consent', 'update', { 'analytics_storage': saved, 'ad_storage': saved, 'ad_user_data': saved, 'ad_personalization': saved });
+      } else if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', show);
+      } else {
+        show();
+      }
+    })();
   </script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />

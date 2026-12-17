@@ -20,6 +20,7 @@ const HeskWrapper = lazy(() => import('./components/HeskWrapper'));
 const TerminalDemo = lazy(() => import('./components/TerminalDemo'));
 const VintagePortal = lazy(() => import('./pages/VintagePortal'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 const LoadingFallback = () => (
   <div style={{
@@ -134,7 +135,7 @@ const LinksView = ({ isVisible, handleNavigate }) => {
 };
 
 const SUPPORTED_LANGS = ['en', 'it', 'es', 'th'];
-const VALID_PAGES = ['home', 'links', 'app', 'grid', 'resume', 'quiz', 'portfolio', 'asciinema-demo', 'curiosity', 'terminal', 'vintage', 'hesk', 'rubiks', 'tictactoe', 'tetris', 'terminal-demo'];
+const VALID_PAGES = ['home', 'links', 'app', 'grid', 'resume', 'quiz', 'portfolio', 'asciinema-demo', 'curiosity', 'terminal', 'vintage', 'hesk', 'rubiks', 'tictactoe', 'tetris', 'terminal-demo', 'privacy'];
 
 function parseUrl() {
   const path = window.location.pathname;
@@ -488,6 +489,7 @@ function App() {
           {view === 'hesk' && <HeskWrapper onNavigate={handleNavigate} />}
           {view === 'terminal-demo' && <TerminalDemo onNavigate={handleNavigate} />}
           {view === 'vintage' && <VintagePortal onNavigate={handleNavigate} />}
+          {view === 'privacy' && <Privacy onNavigate={handleNavigate} />}
           {view === 'not-found' && <NotFound onNavigate={handleNavigate} />}
         </Suspense>
       </div>

@@ -18,7 +18,7 @@ DirectorySlash Off
   # Rotte SPA valide (fallback se il prerender non e' presente)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^((en|it|es|th)/?)?(resume|portfolio|app|links|terminal|contact)?/?$ /index.html [L]
+  RewriteRule ^((en|it|es|th)/?)?(resume|portfolio|app|links|terminal|contact|privacy)?/?$ /index.html [L]
   # Tutto il resto: 404 reale (niente soft 404)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

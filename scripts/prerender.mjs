@@ -18,7 +18,7 @@ const execFileP = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.resolve(ROOT, process.argv.includes('--dist') ? process.argv[process.argv.indexOf('--dist') + 1] : 'dist');
 
-const ROUTES = ['', 'resume', 'portfolio', 'app', 'links', 'terminal', 'contact'];
+const ROUTES = ['', 'resume', 'portfolio', 'app', 'links', 'terminal', 'contact', 'privacy'];
 const LANGS = ['en', 'it', 'es', 'th'];
 const BASE = 'https://www.grivetto.eu';
 
@@ -115,8 +115,8 @@ function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const out = ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
-  const prio = { '': '1.0', resume: '0.95', portfolio: '0.90', app: '0.75', links: '0.70', terminal: '0.70', contact: '0.60' };
-  const freq = { '': 'weekly', resume: 'monthly', portfolio: 'monthly', app: 'monthly', links: 'monthly', terminal: 'monthly', contact: 'monthly' };
+  const prio = { '': '1.0', resume: '0.95', portfolio: '0.90', app: '0.75', links: '0.70', terminal: '0.70', contact: '0.60', privacy: '0.30' };
+  const freq = { '': 'weekly', resume: 'monthly', portfolio: 'monthly', app: 'monthly', links: 'monthly', terminal: 'monthly', contact: 'monthly', privacy: 'yearly' };
   for (const route of ROUTES) {
     for (const lang of LANGS) {
       out.push('  <url>');
