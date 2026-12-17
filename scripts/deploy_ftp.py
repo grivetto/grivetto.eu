@@ -16,7 +16,7 @@ if os.path.exists(env_path):
 FTP_HOST = os.environ.get("FTP_HOST", "ftp.grivetto.eu")
 FTP_USER = os.environ.get("FTP_USER", "6539170@aruba.it")
 FTP_PASS = os.environ.get("FTP_PASS", "") # Usa le variabili d'ambiente per la password in locale
-LOCAL_DIST_DIR = r"c:\dev\grivetto.eu\dist"
+LOCAL_DIST_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist")
 
 def upload_file(ftp, local_path, remote_path):
     try:
