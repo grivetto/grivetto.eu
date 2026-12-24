@@ -655,38 +655,45 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // BELLEZZA — Parrucchieri, Centri Estetici & Wellness (5)
+    // BELLEZZA — Parrucchieri, Centri Estetici & Wellness (4)
     // =========================================================================
     {
         id: 'naturaletre',
-        title: 'Natural Etre — Centro Estetico',
+        title: 'Natural Etre — Suite',
         icon: '🌸',
         category: 'beauty',
-        badge: 'grivetto.eu',
+        badge: '3-in-1 Suite',
         badgeType: 'app',
-        url: 'https://naturaletre.grivetto.eu/',
+        url: 'https://naturaledue.grivetto.eu/',
         featured: true,
+        variants: [
+            {
+                id: 'v1',
+                code: 'V1',
+                sub: 'Sito',
+                url: 'https://naturaletre.grivetto.eu/',
+                tooltip: 'V1 — Sito vetrina Natural Etre Torino (naturaletre.grivetto.eu)'
+            },
+            {
+                id: 'v2',
+                code: 'V2',
+                sub: 'Redesign',
+                url: 'https://naturaledue.grivetto.eu/',
+                tooltip: 'V2 — Nuovo redesign editoriale Natural Etre (naturaledue.grivetto.eu)'
+            },
+            {
+                id: 'card',
+                code: 'Card',
+                sub: 'Fiorellini',
+                url: 'https://naturaletre-card.grivetto.eu/',
+                tooltip: 'Card — Tessera fedeltà digitale a fiorellini & Google Wallet (naturaletre-card.grivetto.eu)'
+            }
+        ],
         desc: {
-            it: 'Centro estetico a Torino dal 2009 (Via Borgosesia 50): epilazione laser e con filo, podologia, dermopigmentazione e trattamenti viso/corpo',
-            en: 'Beauty & aesthetic clinic in Turin since 2009: laser & threading hair removal, podology, dermopigmentation & face/body treatments',
-            es: 'Centro de estética en Turín desde 2009: depilación láser y con hilo, podología, dermopigmentación y tratamientos faciales y corporales',
-            th: 'ศูนย์ความงามในตูรินตั้งแต่ปี 2009: กำจัดขนด้วยเลเซอร์และเส้นด้าย ดูแลเท้า สักเพื่อความงาม และทรีตเมนต์ผิวหน้า/ผิวกาย'
-        }
-    },
-    {
-        id: 'naturaletre_card',
-        title: 'Natural Etre — Fiorellini Card',
-        icon: '🌺',
-        category: 'beauty',
-        badge: 'Fidelity App',
-        badgeType: 'app',
-        url: 'https://naturaletre-card.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Tessera fedeltà digitale a fiorellini per il centro estetico Natural Etre: raccolta timbri, premi e vantaggi clienti',
-            en: 'Digital flower-stamp loyalty card web app for Natural Etre beauty clinic: stamps, rewards & client perks',
-            es: 'Tarjeta de fidelidad digital de flores para el centro de estética Natural Etre: sellos, premios y ventajas',
-            th: 'บัตรสะสมแต้มดิจิทัลรูปดอกไม้สำหรับศูนย์ความงาม Natural Etre: สะสมแต้ม รับรางวัล และสิทธิพิเศษลูกค้า'
+            it: 'Ecosistema digitale per Natural Etre Torino (dal 2009): sito vetrina, nuovo redesign editoriale e tessera fedeltà digitale a fiorellini',
+            en: 'Complete digital suite for Natural Etre beauty clinic in Turin (since 2009): showcase website, editorial redesign & Fiorellini digital loyalty card',
+            es: 'Suite digital para Natural Etre en Turín (desde 2009): web escaparate, nuevo rediseño editorial y tarjeta de fidelidad digital Fiorellini',
+            th: 'ชุดเว็บและแอปสำหรับศูนย์ความงาม Natural Etre ตูริน (ตั้งแต่ปี 2009): เว็บไซต์หลัก ดีไซน์ใหม่ และบัตรสะสมแต้มดิจิทัล Fiorellini'
         }
     },
     {
