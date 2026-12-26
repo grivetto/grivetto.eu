@@ -800,6 +800,22 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'giusy_stefano',
+        title: 'Giusy & Stefano — Formaggi e Salumi',
+        icon: '🧀',
+        category: 'business',
+        badge: 'Sito + Fidelity',
+        badgeType: 'app',
+        url: 'https://giusyestefano.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Eccellenze di Formaggi e Salumi dal 1984 (Mercato di Corso Svizzera, Torino): mini sito vetrina e tessera punti digitale da 18 timbri',
+            en: 'Artisanal cheeses & cured meats in Turin since 1984 (Mercato di Corso Svizzera): storefront showcase & 18-stamp digital loyalty card',
+            es: 'Quesos y embutidos artesanales en Turín desde 1984 (Mercato di Corso Svizzera): web escaparate y tarjeta digital de 18 sellos',
+            th: 'ชีสและซาลูมีอิตาเลียนต้นตำรับในตูรินตั้งแต่ปี 1984 (Mercato di Corso Svizzera): เว็บไซต์ร้านและบัตรสะสมแต้มดิจิทัล 18 ดวง'
+        }
+    },
+    {
         id: 'ottica_ferrari',
         title: 'Ottica Ferrari',
         icon: '👓',
