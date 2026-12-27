@@ -800,6 +800,22 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'officina_olfattiva',
+        title: 'Officina Olfattiva — Profumeria',
+        icon: '🧴',
+        category: 'business',
+        badge: 'PWA + Ordini',
+        badgeType: 'app',
+        url: 'https://profumi.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Profumeria d’atelier in PWA installabile: catalogo fragranze con piramide olfattiva, scelta formato e ordini diretti dal telefono',
+            en: 'Installable PWA boutique perfumery: curated fragrance catalog with scent pyramid, bottle size selector & direct mobile ordering',
+            es: 'Perfumería de autor en PWA instalable: catálogo de fragancias con pirámide olfativa, selección de formato y pedidos directos desde el móvil',
+            th: 'ร้านน้ำหอมอาเตอลิเยร์แบบ PWA ติดตั้งได้: แค็ตตาล็อกน้ำหอมพร้อมพีระมิดกลิ่น เลือกขนาดขวด และสั่งซื้อได้ทันทีจากมือถือ'
+        }
+    },
+    {
         id: 'giusy_stefano',
         title: 'Giusy & Stefano — Formaggi e Salumi',
         icon: '🧀',
