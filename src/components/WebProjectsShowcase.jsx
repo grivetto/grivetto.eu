@@ -823,19 +823,51 @@ const PROJECTS_DATA = [
         }
     },
     {
+        id: 'stac_co2',
+        title: 'STAC Ricambi — Tessera CO₂',
+        icon: '🫧',
+        category: 'business',
+        badge: 'PWA + Wallet',
+        badgeType: 'app',
+        url: 'https://stac.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Ricambi Elettrodomestici (4 sedi a Torino): tessera digitale Ricariche CO₂ da 10 timbri integrata con Google Wallet LIVE e QR al banco',
+            en: 'Appliance spare parts (4 stores in Turin): 10-stamp digital CO₂ refill loyalty card with live Google Wallet pass & counter QR scanner',
+            es: 'Recambios de electrodomésticos (4 tiendas en Turín): tarjeta digital de recargas CO₂ de 10 sellos con Google Wallet en vivo y QR en caja',
+            th: 'ร้านอะไหล่เครื่องใช้ไฟฟ้า STAC (4 สาขาในตูริน): บัตรสะสมแต้มเติมแก๊ส CO₂ ดิจิทัล 10 ดวง รองรับ Google Wallet และสแกน QR หน้าเคาน์เตอร์'
+        }
+    },
+    {
         id: 'giusy_stefano',
         title: 'Giusy & Stefano — Formaggi e Salumi',
         icon: '🧀',
         category: 'business',
-        badge: 'Sito + Fidelity',
+        badge: 'PWA + Wallet',
         badgeType: 'app',
         url: 'https://giusyestefano.grivetto.eu/',
         featured: true,
         desc: {
-            it: 'Eccellenze di Formaggi e Salumi dal 1984 (Mercato di Corso Svizzera, Torino): mini sito vetrina e tessera punti digitale da 18 timbri',
-            en: 'Artisanal cheeses & cured meats in Turin since 1984 (Mercato di Corso Svizzera): storefront showcase & 18-stamp digital loyalty card',
-            es: 'Quesos y embutidos artesanales en Turín desde 1984 (Mercato di Corso Svizzera): web escaparate y tarjeta digital de 18 sellos',
-            th: 'ชีสและซาลูมีอิตาเลียนต้นตำรับในตูรินตั้งแต่ปี 1984 (Mercato di Corso Svizzera): เว็บไซต์ร้านและบัตรสะสมแต้มดิจิทัล 18 ดวง'
+            it: 'Eccellenze di Formaggi e Salumi dal 1984 (Mercato di Corso Svizzera, Torino): sito vetrina, tessera da 18 timbri e Google Wallet LIVE',
+            en: 'Artisanal cheeses & cured meats in Turin since 1984 (Mercato di Corso Svizzera): storefront, 18-stamp loyalty card & live Google Wallet',
+            es: 'Quesos y embutidos artesanales en Turín desde 1984 (Mercato di Corso Svizzera): web, tarjeta de 18 sellos y Google Wallet en vivo',
+            th: 'ชีสและซาลูมีอิตาเลียนต้นตำรับในตูรินตั้งแต่ปี 1984 (Mercato di Corso Svizzera): เว็บไซต์ บัตรสะสมแต้ม 18 ดวง และ Google Wallet'
+        }
+    },
+    {
+        id: 'fidelity_card_pwa',
+        title: 'Fidelity Card — Suite Wallet',
+        icon: '🎟️',
+        category: 'business',
+        badge: 'White-Label',
+        badgeType: 'app',
+        url: 'https://fidelity.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Piattaforma white-label per tessere fedeltà digitali installabili (PWA + Google Wallet LIVE): QR scanner, Area Admin con PIN e timbri in tempo reale',
+            en: 'White-label digital loyalty card platform (installable PWA + live Google Wallet): QR scanner, PIN-protected counter admin & real-time stamps',
+            es: 'Plataforma white-label de tarjetas de fidelidad digitales (PWA + Google Wallet): escáner QR, caja admin con PIN y sellos en tiempo real',
+            th: 'แพลตฟอร์มบัตรสะสมแต้มดิจิทัลแบบ White-Label (PWA + Google Wallet): สแกน QR ระบบเคาน์เตอร์รหัส PIN และสะสมแต้มเรียลไทม์'
         }
     },
     {
