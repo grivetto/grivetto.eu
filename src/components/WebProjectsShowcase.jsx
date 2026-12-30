@@ -655,109 +655,116 @@ const PROJECTS_DATA = [
     },
 
     // =========================================================================
-    // BELLEZZA — Parrucchieri, Centri Estetici & Wellness (4)
+    // BELLEZZA — Natural Etre (Uno, Due, Tre) & Combo Specialità Beauty (4)
     // =========================================================================
     {
+        id: 'naturaleuno',
+        title: 'Natural Etre — Uno',
+        icon: '🌿',
+        category: 'beauty',
+        badge: 'Restyling V1',
+        badgeType: 'app',
+        url: 'https://naturaleuno.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Prima edizione restyling Natural Etre Torino (dal 2009): epilazione laser e filo, podologia, dermopigmentazione, gallery e FAQ',
+            en: 'First restyling edition for Natural Etre Turin (since 2009): diode laser & threading, podology, dermopigmentation, gallery & FAQ',
+            es: 'Primera edición de rediseño para Natural Etre Turín (desde 2009): láser de diodo, podología, dermopigmentación, galería y FAQ',
+            th: 'เวอร์ชันรีดีไซน์แรกของ Natural Etre ตูริน (ตั้งแต่ปี 2009): เลเซอร์กำจัดขน ดูแลเท้า สักคิ้วกึ่งถาวร แกลเลอรี และคำถามพบบ่อย'
+        }
+    },
+    {
+        id: 'naturaledue',
+        title: 'Natural Etre — Due',
+        icon: '✨',
+        category: 'beauty',
+        badge: 'Editoriale V2',
+        badgeType: 'showcase',
+        url: 'https://naturaledue.grivetto.eu/',
+        featured: true,
+        desc: {
+            it: 'Redesign editoriale spa per Natural Etre Torino: estetica sensoriale, percorsi viso e corpo e prenotazione rapida',
+            en: 'Editorial luxury spa redesign for Natural Etre Turin: botanical aesthetics, face & body rituals & direct booking',
+            es: 'Rediseño editorial spa para Natural Etre Turín: estética sensorial, rituales faciales y corporales y reserva rápida',
+            th: 'รีดีไซน์สไตล์สปาหรูสำหรับ Natural Etre ตูริน: ความงามเชิงพฤกษศาสตร์ ทรีตเมนต์ผิวหน้า-ผิวกาย และจองคิวทันที'
+        }
+    },
+    {
         id: 'naturaletre',
-        title: 'Natural Etre — Suite',
+        title: 'Natural Etre — Tre & Card',
         icon: '🌸',
         category: 'beauty',
-        badge: '3-in-1 Suite',
+        badge: 'Sito + PWA PRO',
         badgeType: 'app',
-        url: 'https://naturaledue.grivetto.eu/',
+        url: 'https://naturaletre.grivetto.eu/',
         featured: true,
         variants: [
             {
-                id: 'v1',
-                code: 'V1',
-                sub: 'Sito',
+                id: 'v3',
+                code: 'Sito',
+                sub: 'Naturaletre',
                 url: 'https://naturaletre.grivetto.eu/',
-                tooltip: 'V1 — Sito vetrina Natural Etre Torino (naturaletre.grivetto.eu)'
-            },
-            {
-                id: 'v2',
-                code: 'V2',
-                sub: 'Redesign',
-                url: 'https://naturaledue.grivetto.eu/',
-                tooltip: 'V2 — Nuovo redesign editoriale Natural Etre (naturaledue.grivetto.eu)'
+                tooltip: 'Sito Natural Etre Torino + accesso tessera fedeltà (naturaletre.grivetto.eu)'
             },
             {
                 id: 'card',
                 code: 'Card',
-                sub: 'Fiorellini',
+                sub: 'Fiorellini PRO',
                 url: 'https://naturaletre-card.grivetto.eu/',
-                tooltip: 'Card — Tessera fedeltà digitale a fiorellini & Google Wallet (naturaletre-card.grivetto.eu)'
+                tooltip: 'PWA tessera fedeltà digitale a fiorellini, QR in cassa e reportistica PRO (naturaletre-card.grivetto.eu)'
             }
         ],
         desc: {
-            it: 'Ecosistema digitale per Natural Etre Torino (dal 2009): sito vetrina, nuovo redesign editoriale e tessera fedeltà digitale a fiorellini',
-            en: 'Complete digital suite for Natural Etre beauty clinic in Turin (since 2009): showcase website, editorial redesign & Fiorellini digital loyalty card',
-            es: 'Suite digital para Natural Etre en Turín (desde 2009): web escaparate, nuevo rediseño editorial y tarjeta de fidelidad digital Fiorellini',
-            th: 'ชุดเว็บและแอปสำหรับศูนย์ความงาม Natural Etre ตูริน (ตั้งแต่ปี 2009): เว็บไซต์หลัก ดีไซน์ใหม่ และบัตรสะสมแต้มดิจิทัล Fiorellini'
+            it: 'Sito Natural Etre integrato con App PRO tessera fedeltà a fiorellini, QR scanner in cassa, compleanni e reportistica',
+            en: 'Natural Etre website integrated with PRO Fiorellini digital loyalty PWA, counter QR scanner, birthdays & analytics',
+            es: 'Web Natural Etre integrada con PWA PRO de fidelización Fiorellini, escáner QR en caja, cumpleaños y analítica',
+            th: 'เว็บไซต์ Natural Etre ผสานเว็บแอปบัตรสะสมแต้ม Fiorellini ระดับ PRO สแกน QR หน้าเคาน์เตอร์ วันเกิด และรายงานสถิติ'
         }
     },
     {
-        id: 'lessenza',
-        title: "L'Essenza Salon",
-        icon: '💇‍♀️',
+        id: 'beauty_specialties_combo',
+        title: 'Beauty & Wellness — Combo Specialità',
+        icon: '💆‍♀️',
         category: 'beauty',
-        badge: 'Cloud Run',
-        badgeType: 'cloud',
+        badge: '4 Specialità',
+        badgeType: 'heritage',
         url: 'https://lessenza-salon.grivetto.eu/',
         featured: true,
         variants: [
             {
-                id: 'v1',
-                code: 'V1',
-                sub: 'Cloud Run',
+                id: 'hair',
+                code: 'Hair',
+                sub: "L'Essenza",
                 url: 'https://lessenza-salon.grivetto.eu/',
-                tooltip: "V1 — L'Essenza Salone di Parrucchieri di Lusso (Cloud Run)"
+                tooltip: "Hair Salon — L'Essenza Salone di Parrucchieri di Lusso (Cloud Run)"
             },
             {
-                id: 'v2',
-                code: 'V2',
-                sub: 'Static',
+                id: 'barber',
+                code: 'Barber',
+                sub: 'Barbe',
                 url: 'https://barbe.grivetto.eu/',
-                tooltip: "V2 — Edizione statica L'Essenza su barbe.grivetto.eu"
+                tooltip: "Barber & Hair — Edizione statica su barbe.grivetto.eu"
+            },
+            {
+                id: 'spa',
+                code: 'Spa',
+                sub: 'Busico',
+                url: 'https://customer-busico.grivetto.eu/',
+                tooltip: 'Beauty & Spa — Centro benessere Busico: trattamenti viso e percorsi relax'
+            },
+            {
+                id: 'estetica',
+                code: 'Estetica',
+                sub: 'Aura',
+                url: 'https://estetista.grivetto.eu/',
+                tooltip: 'Estetica & Wellness — Aura Beauty & Wellness: trattamenti e prenotazioni online'
             }
         ],
         desc: {
-            it: 'Salone di parrucchieri di lusso e prenotazioni online',
-            en: 'Luxury hair salon & online booking experience',
-            es: 'Salón de peluquería de lujo y reservas online',
-            th: 'ซาลอนทำผมระดับหรูและระบบจองคิวออนไลน์'
-        }
-    },
-    {
-        id: 'customer_busico',
-        title: 'Busico — Beauty & Spa',
-        icon: '🧖‍♀️',
-        category: 'beauty',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://customer-busico.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Centro benessere e spa: trattamenti viso personalizzati, percorsi relax e prenotazione consulenze',
-            en: 'Wellness & spa center: bespoke facial treatments, relaxation rituals & consultation booking',
-            es: 'Centro de bienestar y spa: tratamientos faciales personalizados, relax y reserva de consultas',
-            th: 'ศูนย์สุขภาพและสปา: ทรีตเมนต์ดูแลผิวหน้าเฉพาะบุคคล ผ่อนคลาย และจองคิวรับคำปรึกษา'
-        }
-    },
-    {
-        id: 'estetica',
-        title: 'Aura Beauty & Wellness',
-        icon: '💅',
-        category: 'beauty',
-        badge: 'grivetto.eu',
-        badgeType: 'app',
-        url: 'https://estetista.grivetto.eu/',
-        featured: true,
-        desc: {
-            it: 'Centro estetico, trattamenti benessere e prenotazioni online',
-            en: 'Beauty clinic, wellness treatments & online bookings',
-            es: 'Centro de estética, tratamientos de bienestar y reservas',
-            th: 'คลินิกเสริมความงาม ทรีตเมนต์สุขภาพ และระบบจองคิวออนไลน์'
+            it: "Combo di specialità beauty e benessere: parrucchiere L'Essenza, barberia Barbe, spa Busico e centro estetico Aura Wellness",
+            en: "Beauty & wellness specialties combo: L'Essenza luxury hair salon, Barbe barbering, Busico spa & Aura esthetics clinic",
+            es: "Combo de especialidades beauty y bienestar: peluquería L'Essenza, barbería Barbe, spa Busico y estética Aura Wellness",
+            th: "รวมเว็บไซต์เฉพาะทางด้านความงามและสปา: ซาลอน L'Essenza บาร์เบอร์ Barbe สปา Busico และคลินิกความงาม Aura Wellness"
         }
     },
 
