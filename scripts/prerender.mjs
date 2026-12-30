@@ -80,6 +80,9 @@ function escapeAttr(s) {
 
 function postProcess(html, lang, route) {
   const loc = BASE + urlPath(lang, route);
+  // Rimuovi il banner cookie iniettato a runtime durante il prerender (altrimenti resta nel DOM statico senza listener)
+  html = html.replace(/<style\s+id="consent-banner-style"[^>]*>[\s\S]*?<\/style>/gi, '');
+  html = html.replace(/<div\s+id="consent-banner"[^>]*>[\s\S]*?<\/div>/gi, '');
   // lang
   html = html.replace(/<html[^>]*>/i, `<html lang="${lang}">`);
   // canonical
