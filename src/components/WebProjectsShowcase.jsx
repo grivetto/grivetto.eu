@@ -144,6 +144,13 @@ const PROJECTS_DATA = [
                 sub: 'Dark & Gold',
                 url: 'https://www.grivetto.eu/ducesari-dark/',
                 tooltip: 'V2 — Concept Dark & Gold per Dù Cesari (Torino e Lissone)'
+            },
+            {
+                id: 'v3',
+                code: 'V3',
+                sub: 'Nuovo Sito',
+                url: 'https://test_risto1.grivetto.eu/',
+                tooltip: 'V3 — Anteprima nuovo sito Dù Cesari (test_risto1.grivetto.eu)'
             }
         ],
         desc: {
